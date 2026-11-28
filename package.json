@@ -56,6 +56,7 @@
     "dev:home-management": "soul-runner all --project home-management --kill-port",
     "dev:home-management:client": "soul-runner all --project home-management --client-only --kill-port",
     "dev:home-management:server": "soul-runner all --project home-management --server-only --kill-port",
+    "dev:indikart": "npm run dev --prefix Soul-DevPortal-Projects/indikart/client",
     "build:all": "soul-runner build --all --clean",
     "lint": "soul-runner lint",
     "lint:all": "soul-runner lint --all",

@@ -98,6 +98,17 @@
     "db_info": "SQLite (server/data/paperless.db)",
     "ai_engine": "Household & Inventory Engine"
   },
+  "indikart": {
+    "title": "INDIKART — LOCALIZED E-COMMERCE SUPER-APP",
+    "frontend_port": 5183,
+    "backend_port": null,
+    "frontend_cmd": ["npm", "run", "dev", "--prefix", "client"],
+    "backend_cmd": [],
+    "framework": "React 19 + Vite 8 + Tailwind CSS v4 (Client-Only)",
+    "server_stack": "Client-Only SPA (localStorage)",
+    "db_info": "Browser localStorage",
+    "ai_engine": "Client-Side AI Shopping Concierge"
+  },
   "devportal": {
     "title": "Soul Developer Portal",
     "frontend_port": 5181,
