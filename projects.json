@@ -109,6 +109,39 @@
     "db_info": "Browser localStorage",
     "ai_engine": "Client-Side AI Shopping Concierge"
   },
+  "blogs": {
+    "title": "BLOGS — PERSONAL & EDITORIAL PUBLISHING PLATFORM",
+    "frontend_port": 5184,
+    "backend_port": null,
+    "frontend_cmd": ["npm", "run", "dev", "--prefix", "client"],
+    "backend_cmd": [],
+    "framework": "React 19 + Vite + Tailwind CSS v4 (Client-Only)",
+    "server_stack": "Client-Only SPA (localStorage)",
+    "db_info": "Browser localStorage",
+    "ai_engine": "Client-Side Niche & Idea Generator"
+  },
+  "personal-email-assistant": {
+    "title": "PERSONAL EMAIL ASSISTANT",
+    "frontend_port": 5185,
+    "backend_port": 8010,
+    "frontend_cmd": ["npm", "run", "dev", "--prefix", "client"],
+    "backend_cmd": ["python", "server/main.py", "--port", "8010", "--reload"],
+    "framework": "React 19 + Vite + Tailwind CSS v4",
+    "server_stack": "Python FastAPI + Uvicorn",
+    "db_info": "SQLite (server/data/email_assistant.db)",
+    "ai_engine": "Gemini AI + Smart Offline Fallback"
+  },
+  "daily-standup-generator": {
+    "title": "DAILY STAND-UP GENERATOR",
+    "frontend_port": 5186,
+    "backend_port": 8011,
+    "frontend_cmd": ["npm", "run", "dev", "--prefix", "client"],
+    "backend_cmd": ["python", "server/main.py", "--port", "8011", "--reload"],
+    "framework": "React 19 + Vite 8 + Tailwind CSS v4",
+    "server_stack": "Python FastAPI + Uvicorn",
+    "db_info": "SQLite (server/data/standup.db)",
+    "ai_engine": "Gemini AI + Heuristic Stand-Up & Sprint Planner"
+  },
   "devportal": {
     "title": "Soul Developer Portal",
     "frontend_port": 5181,
