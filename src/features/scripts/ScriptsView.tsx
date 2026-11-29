@@ -145,7 +145,7 @@ export default function ScriptsView({ rootScripts = {}, onNavigate }: ScriptsVie
             </button>
             <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#16161c] border border-white/[0.08] text-zinc-400 font-medium">Soul Workspace</span>
             <span className="text-zinc-600 font-bold px-0.5" aria-hidden="true">›</span>
-            <strong className="neu-tile inline-flex items-center px-2.5 py-1 rounded-full bg-[#1e1e28] border border-white/15 text-white font-semibold">Scripts &amp; Automation Runners</strong>
+            <strong className="neu-tile inline-flex items-center px-2.5 py-1 rounded-full bg-[#1c1c21] border border-white/15 text-white font-semibold">Scripts &amp; Automation Runners</strong>
           </div>
 
           <div className="flex items-center gap-2.5">

@@ -724,7 +724,7 @@ const TerminalPane = forwardRef<TerminalPaneHandle, TerminalPaneProps>(function 
 
       {/* In-Terminal Search Bar (Ctrl+F) */}
       {showSearch && (
-        <div className="flex items-center gap-2 px-3 py-1.5 bg-[#15151b] border-b border-white/[0.08]">
+        <div className="flex items-center gap-2 px-3 py-1.5 bg-[#151519] border-b border-white/[0.08]">
           <input
             ref={searchInputRef}
             type="text"

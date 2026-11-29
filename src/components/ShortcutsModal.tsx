@@ -156,13 +156,13 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
       aria-labelledby="soul-shortcuts-modal-title"
     >
       <div
-        className="relative w-full max-w-4xl max-h-[calc(100dvh-1.25rem)] sm:max-h-[min(90dvh,740px)] rounded-2xl neu-modal bg-[#0e1017] border border-white/[0.12] flex flex-col overflow-hidden portal-header-sheen"
+        className="relative w-full max-w-4xl max-h-[calc(100dvh-1.25rem)] sm:max-h-[min(90dvh,740px)] rounded-2xl neu-modal bg-[#111115] border border-white/[0.12] flex flex-col overflow-hidden portal-header-sheen"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ── Pinned Modal Header ── */}
-        <div className="shrink-0 bg-[#12141c] border-b border-white/[0.08] px-4 py-3.5 sm:px-6 flex items-center justify-between gap-3">
+        <div className="shrink-0 bg-[#111115] border-b border-white/[0.08] px-4 py-3.5 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl neu-tile bg-[#181b25] border border-white/[0.12] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl neu-tile bg-[#1c1c21] border border-white/[0.12] flex items-center justify-center shrink-0">
               <SoulLogoIcon size={22} />
             </div>
             <div className="flex flex-col min-w-0">
@@ -198,7 +198,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close desktop app and shortcuts dialog"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#181b25] border border-white/[0.12] text-xs font-mono text-zinc-300 hover:text-white hover:border-white/[0.28] hover:bg-white/[0.08] transition-all cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#1c1c21] border border-white/[0.12] text-xs font-mono text-zinc-300 hover:text-white hover:border-white/[0.28] hover:bg-white/[0.08] transition-all cursor-pointer shrink-0"
           >
             <span>Esc</span>
             <span aria-hidden="true">✕</span>
@@ -212,7 +212,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
           className="flex-1 min-h-0 overflow-y-auto sidebar-scroll overscroll-contain p-4 sm:p-5 flex flex-col gap-4 focus:outline-none"
         >
           {/* ── Standalone Desktop App Card ── */}
-          <section className="relative rounded-2xl neu-card bg-gradient-to-br from-[#161924] via-[#12141d] to-[#0f1016] border border-sky-400/25 p-4 sm:p-5 flex flex-col gap-3.5 overflow-hidden shrink-0">
+          <section className="relative rounded-2xl neu-card bg-gradient-to-br from-[#1c1c21] via-[#151519] to-[#111115] border border-sky-400/25 p-4 sm:p-5 flex flex-col gap-3.5 overflow-hidden shrink-0">
             <div
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.10),transparent_58%)]"
               aria-hidden="true"
@@ -286,7 +286,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
                           type="button"
                           disabled={shortcutBusy}
                           onClick={handleInstallShortcut}
-                          className="neu-btn inline-flex items-center gap-2 h-9 px-3.5 rounded-xl bg-[#1a1d28] border border-white/[0.14] hover:border-sky-400/45 text-white text-xs font-extrabold transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                          className="neu-btn inline-flex items-center gap-2 h-9 px-3.5 rounded-xl bg-[#212126] border border-white/[0.14] hover:border-sky-400/45 text-white text-xs font-extrabold transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap"
                         >
                           <span>{shortcutBusy ? 'Creating Shortcut...' : 'Desktop Shortcut'}</span>
                         </button>
@@ -322,7 +322,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
                               setPwaInstalling(false);
                             }
                           }}
-                          className="neu-btn inline-flex items-center gap-2 h-9 px-3.5 rounded-xl bg-[#1a1d28] border border-white/[0.14] hover:border-sky-400/45 text-white text-xs font-extrabold transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                          className="neu-btn inline-flex items-center gap-2 h-9 px-3.5 rounded-xl bg-[#212126] border border-white/[0.14] hover:border-sky-400/45 text-white text-xs font-extrabold transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap"
                         >
                           <span>{pwaInstalling ? 'Installing...' : 'Install Desktop App'}</span>
                         </button>
@@ -347,11 +347,11 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
 
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.08] text-[11px] font-mono text-zinc-300">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0b0d12] border border-white/[0.08]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#09090c] border border-white/[0.08]">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-400/80" aria-hidden="true" />
                   Isolated Local Server &amp; UI
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0b0d12] border border-white/[0.08]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#09090c] border border-white/[0.08]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80" aria-hidden="true" />
                   System Tray Support
                 </span>
@@ -372,7 +372,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
           {/* ── Balanced Keyboard Shortcuts & Quick Navigation Matrix ── */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch shrink-0">
             {/* Left Column: Global Controls + Hash Links */}
-            <section className="lg:col-span-5 rounded-2xl neu-card bg-[#13151d] border border-white/[0.08] p-4 flex flex-col justify-between gap-3 text-xs">
+            <section className="lg:col-span-5 rounded-2xl neu-card bg-[#111115] border border-white/[0.08] p-4 flex flex-col justify-between gap-3 text-xs">
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
@@ -391,7 +391,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
                     className="flex items-center justify-between py-2 text-zinc-200 hover:text-sky-300 transition-colors text-left cursor-pointer"
                   >
                     <span>Toggle Sidebar</span>
-                    <kbd className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#0b0c11] border border-white/[0.14] text-zinc-200">
+                    <kbd className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#09090c] border border-white/[0.14] text-zinc-200">
                       Ctrl + B
                     </kbd>
                   </button>
@@ -406,11 +406,11 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
                   >
                     <span>Quick Search</span>
                     <span className="flex items-center gap-1.5">
-                      <kbd className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#0b0c11] border border-white/[0.14] text-zinc-200">
+                      <kbd className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#09090c] border border-white/[0.14] text-zinc-200">
                         /
                       </kbd>
                       <span className="text-zinc-500 text-[10px]">or</span>
-                      <kbd className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#0b0c11] border border-white/[0.14] text-zinc-200">
+                      <kbd className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#09090c] border border-white/[0.14] text-zinc-200">
                         Ctrl + K
                       </kbd>
                     </span>
@@ -422,7 +422,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
                     className="flex items-center justify-between py-2 text-zinc-200 hover:text-sky-300 transition-colors text-left cursor-pointer"
                   >
                     <span>Close Modals / Search</span>
-                    <kbd className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#0b0c11] border border-white/[0.14] text-zinc-200">
+                    <kbd className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#09090c] border border-white/[0.14] text-zinc-200">
                       Esc
                     </kbd>
                   </button>
@@ -433,7 +433,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
                     className="flex items-center justify-between py-2 text-zinc-200 hover:text-sky-300 transition-colors text-left cursor-pointer"
                   >
                     <span>Desktop App &amp; Help</span>
-                    <kbd className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#0b0c11] border border-white/[0.14] text-zinc-200">
+                    <kbd className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#09090c] border border-white/[0.14] text-zinc-200">
                       ?
                     </kbd>
                   </button>
@@ -453,10 +453,10 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
                       key={item.route}
                       type="button"
                       onClick={() => handleJump(item.route)}
-                      className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-[#0b0d12] border border-white/[0.07] hover:border-sky-400/35 hover:bg-sky-500/[0.06] text-zinc-200 hover:text-sky-200 transition-all text-left cursor-pointer"
+                      className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-[#09090c] border border-white/[0.07] hover:border-sky-400/35 hover:bg-sky-500/[0.06] text-zinc-200 hover:text-sky-200 transition-all text-left cursor-pointer"
                     >
                       <span className="truncate">{item.label}</span>
-                      <kbd className="px-2 py-0.5 rounded text-[10.5px] font-mono bg-[#151822] border border-white/[0.12] text-sky-300 shrink-0">
+                      <kbd className="px-2 py-0.5 rounded text-[10.5px] font-mono bg-[#16161c] border border-white/[0.12] text-sky-300 shrink-0">
                         {item.hash}
                       </kbd>
                     </button>
@@ -466,7 +466,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
             </section>
 
             {/* Right Column: Quick View Shortcuts (Ctrl + 1..9 in balanced 2-col subgrid) */}
-            <section className="lg:col-span-7 rounded-2xl neu-card bg-[#13151d] border border-white/[0.08] p-4 flex flex-col gap-3 text-xs">
+            <section className="lg:col-span-7 rounded-2xl neu-card bg-[#111115] border border-white/[0.08] p-4 flex flex-col gap-3 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
                   Quick View Shortcuts (Ctrl + 1–9)
@@ -480,12 +480,12 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
                     key={item.route}
                     type="button"
                     onClick={() => handleJump(item.route)}
-                    className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-[#0b0d12] border border-white/[0.07] hover:border-sky-400/40 hover:bg-sky-500/[0.07] text-zinc-200 hover:text-white transition-all text-left cursor-pointer group"
+                    className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-[#09090c] border border-white/[0.07] hover:border-sky-400/40 hover:bg-sky-500/[0.07] text-zinc-200 hover:text-white transition-all text-left cursor-pointer group"
                   >
                     <span className="truncate font-medium group-hover:text-sky-200 transition-colors">
                       {item.label}
                     </span>
-                    <kbd className="px-2 py-0.5 rounded text-[10.5px] font-mono bg-[#151822] border border-white/[0.12] text-zinc-200 group-hover:border-sky-400/35 group-hover:text-sky-200 shrink-0 transition-colors">
+                    <kbd className="px-2 py-0.5 rounded text-[10.5px] font-mono bg-[#16161c] border border-white/[0.12] text-zinc-200 group-hover:border-sky-400/35 group-hover:text-sky-200 shrink-0 transition-colors">
                       {item.keys}
                     </kbd>
                   </button>
@@ -496,7 +496,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
         </div>
 
         {/* ── Pinned Modal Footer ── */}
-        <div className="shrink-0 px-4 sm:px-6 py-2.5 bg-[#0b0c11] border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
+        <div className="shrink-0 px-4 sm:px-6 py-2.5 bg-[#09090c] border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
           <span>Press ? to toggle · Ctrl + 1–9 to jump · Esc to close</span>
           <span className="text-zinc-400">Soul DevPortal v{APP_VERSION}</span>
         </div>

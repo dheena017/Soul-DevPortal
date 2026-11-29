@@ -106,10 +106,10 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
       <form
         onSubmit={handleSaveSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[calc(100dvh-1.25rem)] sm:max-h-[min(90dvh,780px)] rounded-2xl neu-modal bg-[#0e1017] border border-white/[0.1] flex flex-col overflow-hidden portal-header-sheen"
+        className="w-full max-w-2xl max-h-[calc(100dvh-1.25rem)] sm:max-h-[min(90dvh,780px)] rounded-2xl neu-modal bg-[#111115] border border-white/[0.1] flex flex-col overflow-hidden portal-header-sheen"
       >
         {/* Header */}
-        <div className="shrink-0 px-5 py-3.5 border-b border-white/[0.07] flex items-center justify-between gap-3 bg-[#12141c]">
+        <div className="shrink-0 px-5 py-3.5 border-b border-white/[0.07] flex items-center justify-between gap-3 bg-[#111115]">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
               Task Inspector
@@ -125,7 +125,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
               className={`neu-btn px-2.5 py-1 rounded-lg border text-xs cursor-pointer ${
                 draft.starred
                   ? 'bg-amber-500/15 border-amber-400/40 text-amber-300'
-                  : 'bg-[#16171e] border-white/[0.1] text-zinc-400 hover:text-white'
+                  : 'bg-[#16161c] border-white/[0.1] text-zinc-400 hover:text-white'
               }`}
             >
               {draft.starred ? '★ Starred' : '☆ Star'}
@@ -133,7 +133,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="neu-btn px-2.5 py-1 rounded-lg bg-[#16171e] border border-white/[0.1] text-xs font-mono text-zinc-300 hover:text-white cursor-pointer"
+              className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.1] text-xs font-mono text-zinc-300 hover:text-white cursor-pointer"
             >
               Esc ✕
             </button>
@@ -152,7 +152,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
               required
               value={draft.title}
               onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-              className="w-full h-10 px-3.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-semibold text-white focus:outline-none focus:border-sky-400/50"
+              className="w-full h-10 px-3.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-semibold text-white focus:outline-none focus:border-sky-400/50"
             />
           </div>
 
@@ -166,7 +166,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                   const st = e.target.value as TaskStatus;
                   setDraft({ ...draft, status: st, done: st === 'done' });
                 }}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 font-mono"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 font-mono"
               >
                 <option value="todo">📋 To Do</option>
                 <option value="doing">⚡ In Progress</option>
@@ -179,7 +179,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
               <select
                 value={draft.priority}
                 onChange={(e) => setDraft({ ...draft, priority: e.target.value as TaskPriority })}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 font-mono"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 font-mono"
               >
                 <option value="high">🔴 High</option>
                 <option value="medium">🟡 Medium</option>
@@ -192,7 +192,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
               <select
                 value={draft.category}
                 onChange={(e) => setDraft({ ...draft, category: e.target.value })}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 font-mono"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 font-mono"
               >
                 {Array.from(new Set([...categories, draft.category])).map((c) => (
                   <option key={c} value={c}>
@@ -207,7 +207,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
               <select
                 value={draft.energy || 'normal'}
                 onChange={(e) => setDraft({ ...draft, energy: e.target.value as TaskEnergy })}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 font-mono"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 font-mono"
               >
                 <option value="deep">🔥 Deep Focus</option>
                 <option value="normal">⚡ Normal</option>
@@ -224,7 +224,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                 type="date"
                 value={draft.dueDate || ''}
                 onChange={(e) => setDraft({ ...draft, dueDate: e.target.value })}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 font-mono"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 font-mono"
               />
             </label>
 
@@ -234,7 +234,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                 type="time"
                 value={draft.dueTime || ''}
                 onChange={(e) => setDraft({ ...draft, dueTime: e.target.value })}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 font-mono"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 font-mono"
               />
             </label>
 
@@ -243,7 +243,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
               <select
                 value={draft.repeat || 'none'}
                 onChange={(e) => setDraft({ ...draft, repeat: e.target.value as TaskRepeat })}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 font-mono"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 font-mono"
               >
                 <option value="none">Once</option>
                 <option value="daily">🔁 Daily</option>
@@ -261,7 +261,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                 step={5}
                 value={draft.estimateMin ?? 25}
                 onChange={(e) => setDraft({ ...draft, estimateMin: Math.max(0, Number(e.target.value) || 0) })}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 font-mono"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 font-mono"
               />
             </label>
           </div>
@@ -282,7 +282,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                 className={`px-2 py-1 rounded-lg border cursor-pointer ${
                   draft.dueDate === q.date
                     ? 'bg-sky-500/15 border-sky-400/35 text-sky-200'
-                    : 'bg-[#16171e] border-white/[0.08] text-zinc-400 hover:text-white'
+                    : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-white'
                 }`}
               >
                 {q.label}
@@ -297,7 +297,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
               <select
                 value={draft.projectId || ''}
                 onChange={(e) => setDraft({ ...draft, projectId: e.target.value || undefined })}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 font-mono"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 font-mono"
               >
                 <option value="">None (Personal / General)</option>
                 {projectEntries.map(([id, brand]) => (
@@ -313,7 +313,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
               <select
                 value={draft.blockedById || ''}
                 onChange={(e) => setDraft({ ...draft, blockedById: e.target.value || undefined })}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 font-mono"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 font-mono"
               >
                 <option value="">Not Blocked (Ready)</option>
                 {blockerCandidates.map((cand) => (
@@ -326,7 +326,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
           </div>
 
           {/* Time Spent Tracker */}
-          <div className="neu-inset p-3 rounded-xl bg-[#090a0e] border border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+          <div className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 font-mono">
               <span className="text-zinc-400">Time Logged:</span>
               <strong className="text-sky-300">{draft.spentMin || 0}m</strong>
@@ -337,7 +337,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                   key={mins}
                   type="button"
                   onClick={() => setDraft({ ...draft, spentMin: (draft.spentMin || 0) + mins })}
-                  className="neu-btn px-2 py-1 rounded-lg bg-[#16171e] border border-white/[0.08] hover:border-sky-400/40 text-zinc-200 cursor-pointer"
+                  className="neu-btn px-2 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-sky-400/40 text-zinc-200 cursor-pointer"
                 >
                   +{mins}m
                 </button>
@@ -346,7 +346,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setDraft({ ...draft, spentMin: 0 })}
-                  className="neu-btn px-2 py-1 rounded-lg bg-[#16171e] border border-white/[0.08] text-zinc-400 hover:text-rose-300 cursor-pointer"
+                  className="neu-btn px-2 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] text-zinc-400 hover:text-rose-300 cursor-pointer"
                 >
                   Reset
                 </button>
@@ -387,12 +387,12 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                   }
                 }}
                 placeholder="Add tag..."
-                className="w-28 h-7 px-2.5 rounded-lg bg-[#08090c] border border-white/[0.1] text-[11px] font-mono text-white"
+                className="w-28 h-7 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-[11px] font-mono text-white"
               />
               <button
                 type="button"
                 onClick={addTag}
-                className="neu-btn h-7 px-2.5 rounded-lg bg-[#16171e] border border-white/[0.1] text-[11px] font-mono text-zinc-200 cursor-pointer"
+                className="neu-btn h-7 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.1] text-[11px] font-mono text-zinc-200 cursor-pointer"
               >
                 + Tag
               </button>
@@ -409,12 +409,12 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
               value={draft.notes || ''}
               onChange={(e) => setDraft({ ...draft, notes: e.target.value })}
               placeholder="Links, instructions, acceptance criteria, or reminder notes..."
-              className="w-full p-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-400/50 resize-y"
+              className="w-full p-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-400/50 resize-y"
             />
           </div>
 
           {/* Subtasks */}
-          <div className="neu-inset p-3.5 rounded-xl bg-[#090a0e] border border-white/[0.08] flex flex-col gap-2.5">
+          <div className="neu-inset p-3.5 rounded-xl bg-[#09090c] border border-white/[0.08] flex flex-col gap-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
                 Sub-Steps Checklist ({draft.subtasks.filter((s) => s.done).length}/{draft.subtasks.length})
@@ -484,7 +484,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                   }
                 }}
                 placeholder="Add step..."
-                className="flex-1 h-8 px-3 rounded-lg bg-[#08090c] border border-white/[0.08] text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-sky-400/50"
+                className="flex-1 h-8 px-3 rounded-lg bg-[#09090c] border border-white/[0.08] text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-sky-400/50"
               />
               <button
                 type="button"
@@ -504,21 +504,21 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                 onDuplicate(draft);
                 onClose();
               }}
-              className="neu-btn px-3 py-1.5 rounded-lg bg-[#16171e] border border-white/[0.08] hover:border-white/[0.2] text-zinc-200 cursor-pointer"
+              className="neu-btn px-3 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-white/[0.2] text-zinc-200 cursor-pointer"
             >
               ⧉ Duplicate
             </button>
             <button
               type="button"
               onClick={() => onSaveTemplate(draft)}
-              className="neu-btn px-3 py-1.5 rounded-lg bg-[#16171e] border border-white/[0.08] hover:border-purple-400/35 text-purple-200 cursor-pointer"
+              className="neu-btn px-3 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-purple-400/35 text-purple-200 cursor-pointer"
             >
               ⚡ Save as Template
             </button>
             <button
               type="button"
               onClick={() => onSendToNotes(draft)}
-              className="neu-btn px-3 py-1.5 rounded-lg bg-[#16171e] border border-white/[0.08] hover:border-sky-400/35 text-sky-200 cursor-pointer"
+              className="neu-btn px-3 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-sky-400/35 text-sky-200 cursor-pointer"
             >
               📝 Copy to Notes
             </button>
@@ -528,7 +528,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
                 onSave({ ...draft, archived: !draft.archived });
                 onClose();
               }}
-              className="neu-btn px-3 py-1.5 rounded-lg bg-[#16171e] border border-white/[0.08] hover:border-amber-400/35 text-amber-200 cursor-pointer"
+              className="neu-btn px-3 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-amber-400/35 text-amber-200 cursor-pointer"
             >
               {draft.archived ? '📤 Unarchive' : '📦 Archive'}
             </button>
@@ -536,7 +536,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="shrink-0 px-5 py-3.5 border-t border-white/[0.08] bg-[#0b0c11] flex items-center justify-between gap-3">
+        <div className="shrink-0 px-5 py-3.5 border-t border-white/[0.08] bg-[#09090c] flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => {
@@ -552,7 +552,7 @@ export const TaskEditorModal: React.FC<TaskEditorModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="neu-btn px-4 py-2 rounded-xl bg-[#16171e] border border-white/[0.1] text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer"
+              className="neu-btn px-4 py-2 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer"
             >
               Cancel
             </button>

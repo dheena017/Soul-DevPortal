@@ -56,7 +56,7 @@ export default function DocHighlightsTab({
 
         {/* Top Audience & Compliance Card */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 portal-grid-stagger">
-          <div className="neu-inset flex flex-col p-4 rounded-xl bg-[#0d0d10] border border-[#212126] hover:border-neutral-500 gap-2 portal-card-hover">
+          <div className="neu-inset flex flex-col p-4 rounded-xl bg-[#09090c] border border-[#212126] hover:border-neutral-500 gap-2 portal-card-hover">
             <div className="flex items-center gap-2">
               <span className="text-base">🎯</span>
               <h3 className="text-xs font-bold text-neutral-200">Target Audience</h3>
@@ -66,7 +66,7 @@ export default function DocHighlightsTab({
             </p>
           </div>
 
-          <div className="neu-inset flex flex-col p-4 rounded-xl bg-[#0d0d10] border border-[#212126] hover:border-neutral-500 gap-2 portal-card-hover">
+          <div className="neu-inset flex flex-col p-4 rounded-xl bg-[#09090c] border border-[#212126] hover:border-neutral-500 gap-2 portal-card-hover">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-base">🛡️</span>
@@ -91,7 +91,7 @@ export default function DocHighlightsTab({
             {guideMeta.keyHighlights.map((hl, idx) => (
               <div
                 key={idx}
-                className="neu-inset flex items-start gap-3 p-3.5 rounded-xl bg-[#0d0d10] border border-[#212126] hover:border-amber-500/40 portal-card-hover"
+                className="neu-inset flex items-start gap-3 p-3.5 rounded-xl bg-[#09090c] border border-[#212126] hover:border-amber-500/40 portal-card-hover"
               >
                 <span className="w-5 h-5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center text-xs shrink-0 mt-0.5">
                   ✓

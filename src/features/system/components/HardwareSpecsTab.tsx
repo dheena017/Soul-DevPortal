@@ -723,7 +723,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
                 {cpu.instructionSets.map((isa) => (
                   <span
                     key={isa}
-                    className="px-1.5 py-0.5 rounded bg-[#0a0a0e] border border-white/[0.08] text-zinc-200"
+                    className="px-1.5 py-0.5 rounded bg-[#09090c] border border-white/[0.08] text-zinc-200"
                   >
                     {isa}
                   </span>
@@ -918,7 +918,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
               </>
             )}
           </div>
-          <div className="w-full sm:w-52 h-2 rounded-full bg-[#0a0a0e] border border-white/[0.06] overflow-hidden shrink-0">
+          <div className="w-full sm:w-52 h-2 rounded-full bg-[#09090c] border border-white/[0.06] overflow-hidden shrink-0">
             <div
               className="h-full bg-gradient-to-r from-purple-500 to-sky-400 rounded-full transition-all duration-300"
               style={{ width: `${Math.min(100, live.memory.percent)}%` }}
@@ -948,7 +948,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
                   </div>
                 </div>
                 {showHardwareCodes && (
-                  <code className="px-2 py-0.5 rounded bg-[#0a0a0e] border border-white/[0.08] text-[10px] font-mono text-zinc-400 shrink-0">
+                  <code className="px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08] text-[10px] font-mono text-zinc-400 shrink-0">
                     {mod.manufacturerCode}
                   </code>
                 )}
@@ -965,7 +965,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
               {/* Stylized Gold Edge Connector Contacts + Realistic Center Key Notch */}
               <div className="flex items-center gap-1.5">
                 <div className="dimm-gold-pins flex-[1.35]" />
-                <span className="w-2 h-2 rounded-xs bg-[#09090d] border border-amber-500/35 shrink-0" title="DIMM Key Notch" />
+                <span className="w-2 h-2 rounded-xs bg-[#09090c] border border-amber-500/35 shrink-0" title="DIMM Key Notch" />
                 <div className="dimm-gold-pins flex-1" />
               </div>
             </div>
@@ -974,7 +974,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
           {Array.from({ length: emptySlots }).map((_, idx) => (
             <div
               key={`empty-${idx}`}
-              className="neu-inset p-4 rounded-xl bg-[#0e0e12] border border-dashed border-white/[0.12] flex flex-col items-center justify-center text-center gap-1 min-h-[112px]"
+              className="neu-inset p-4 rounded-xl bg-[#09090c] border border-dashed border-white/[0.12] flex flex-col items-center justify-center text-center gap-1 min-h-[112px]"
             >
               <span className="text-xs font-mono font-bold text-zinc-500">Memory Slot {memory.modules.length + idx + 1}</span>
               <span className="text-[11px] text-zinc-500">Empty Expansion Slot</span>
@@ -1032,7 +1032,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
               {primaryDisplay ? (
                 <div className="neu-tile p-3.5 rounded-xl bg-[#16161c] border border-white/[0.06] flex flex-col items-center justify-center gap-2 text-center flex-1">
                   <div className="flex flex-col items-center">
-                    <div className="neu-inset w-32 aspect-video rounded-lg border-2 border-sky-400/55 bg-gradient-to-br from-sky-500/18 via-[#0b0b0f] to-purple-500/18 flex flex-col items-center justify-center gap-0.5 sys-screen-bezel">
+                    <div className="neu-inset w-32 aspect-video rounded-lg border-2 border-sky-400/55 bg-gradient-to-br from-sky-500/18 via-[#09090c] to-purple-500/18 flex flex-col items-center justify-center gap-0.5 sys-screen-bezel">
                       <span className="text-[11px] font-mono font-extrabold text-sky-200">
                         {primaryDisplay.aspectRatio || 'Display'}
                       </span>
@@ -1052,13 +1052,13 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
                   </span>
                   <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5 text-[10px] font-mono">
                     {primaryDisplay.panelModel && (
-                      <span className="px-2 py-0.5 rounded bg-[#0a0a0e] border border-white/[0.08] text-sky-300">
+                      <span className="px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08] text-sky-300">
                         {primaryDisplay.panelManufacturer ? `${primaryDisplay.panelManufacturer} ` : ''}
                         {primaryDisplay.panelModel}
                         {primaryDisplay.manufactureYear ? ` · ${primaryDisplay.manufactureYear}` : ''}
                       </span>
                     )}
-                    <span className="px-2 py-0.5 rounded bg-[#0a0a0e] border border-white/[0.08] text-amber-300">
+                    <span className="px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08] text-amber-300">
                       GPU {live.gpu.utilizationPercent !== null && live.gpu.utilizationPercent !== undefined ? `${Math.round(live.gpu.utilizationPercent)}%` : 'Ready'}
                     </span>
                   </div>
@@ -1139,7 +1139,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
                         {primaryDisk?.healthStatus || 'Healthy'} · {primaryVol.usedPercent}%
                       </span>
                     </div>
-                    <div className="neu-inset w-full h-2 rounded-full bg-[#0a0a0e] border border-white/[0.06] overflow-hidden">
+                    <div className="neu-inset w-full h-2 rounded-full bg-[#09090c] border border-white/[0.06] overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           primaryVol.usedPercent >= 90 ? 'bg-rose-500' : primaryVol.usedPercent >= 75 ? 'bg-amber-400' : 'soul-gradient-bar'
@@ -1239,7 +1239,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
                       </strong>
                     </div>
                     {live.battery && (
-                      <div className="neu-inset w-full h-1.5 rounded-full bg-[#0a0a0e] border border-white/[0.06] overflow-hidden">
+                      <div className="neu-inset w-full h-1.5 rounded-full bg-[#09090c] border border-white/[0.06] overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${
                             live.battery.percent <= 20 ? 'bg-rose-500' : 'bg-emerald-400'
@@ -1259,16 +1259,16 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
                 )}
 
                 <div className="pt-2 border-t border-white/[0.06] flex flex-wrap gap-1.5 text-[10px] font-mono text-zinc-300">
-                  <span className="neu-inset px-2 py-0.5 rounded bg-[#0a0a0e] border border-white/[0.08]">
+                  <span className="neu-inset px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08]">
                     {peripherals.audio.length} Audio
                   </span>
-                  <span className="neu-inset px-2 py-0.5 rounded bg-[#0a0a0e] border border-white/[0.08]">
+                  <span className="neu-inset px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08]">
                     {peripherals.usbDevices?.length || peripherals.usbControllers.length} USB
                   </span>
-                  <span className="neu-inset px-2 py-0.5 rounded bg-[#0a0a0e] border border-white/[0.08]">
+                  <span className="neu-inset px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08]">
                     {peripherals.cameras.length} Camera
                   </span>
-                  <span className="neu-inset px-2 py-0.5 rounded bg-[#0a0a0e] border border-white/[0.08]">
+                  <span className="neu-inset px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08]">
                     {peripherals.bluetooth.length} Bluetooth
                   </span>
                 </div>
@@ -1359,7 +1359,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
                       {dev.vendor} · {dev.pnpClass}
                     </span>
                     {showHardwareCodes && dev.vendorCode && (
-                      <code className="px-1.5 py-0.5 rounded bg-[#0a0a0e] border border-white/[0.08] text-[9.5px] text-zinc-400 shrink-0">
+                      <code className="px-1.5 py-0.5 rounded bg-[#09090c] border border-white/[0.08] text-[9.5px] text-zinc-400 shrink-0">
                         {dev.vendorCode}:{dev.deviceCode || '—'}
                       </code>
                     )}
@@ -1412,7 +1412,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
                       className={`px-2 py-1 rounded-lg border truncate ${
                         sl.inUse
                           ? 'sm:col-span-2 bg-emerald-500/15 border-emerald-500/35 text-emerald-300 font-bold'
-                          : 'bg-[#0a0a0e] border-white/[0.08] text-zinc-400'
+                          : 'bg-[#09090c] border-white/[0.08] text-zinc-400'
                       }`}
                     >
                       {sl.name} ({sl.widthLabel}) · {sl.statusLabel}
@@ -1480,7 +1480,7 @@ export default function HardwareSpecsTab({ specs, live, onSelectTab }: HardwareS
                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Motherboard Ports &amp; Headers</span>
                 <div className="flex flex-wrap gap-1.5 text-[10px] font-mono text-zinc-300">
                   {boardConnectors.map((cn, idx) => (
-                    <span key={idx} className="px-2 py-0.5 rounded bg-[#0a0a0e] border border-white/[0.08]">
+                    <span key={idx} className="px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08]">
                       {[cn.externalName, cn.internalName].filter(Boolean).join(' / ') || cn.kind}
                     </span>
                   ))}

@@ -142,15 +142,15 @@ export const CalculatorsUnitsTab: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
       {/* Unit Converter */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c1017] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/pillar-computer-silicon.jpg" alt="Unit Converter Precision Visual" opacityClass="opacity-72 sm:opacity-88" />
           <div className="relative z-10 flex items-start justify-between gap-2">
             <div>
               <h2 className="text-base font-extrabold text-white">Everyday Unit Converter</h2>
               <p className="text-xs text-zinc-300/90">Length, weight, volume, temp, storage &amp; time.</p>
             </div>
-            <span className="shrink-0 px-2.5 py-1 rounded-md neu-inset bg-[#080b12]/90 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
+            <span className="shrink-0 px-2.5 py-1 rounded-md neu-inset bg-[#09090c]/90 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
               {fromUnit} → {toUnit}
             </span>
           </div>
@@ -172,7 +172,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
                 className={`neu-btn px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                   unitCat === c.id
                     ? 'bg-sky-500/20 border-sky-400/45 text-white font-bold'
-                    : 'bg-[#11141d]/90 border-white/[0.08] text-zinc-400 hover:text-white'
+                    : 'bg-[#151519]/90 border-white/[0.08] text-zinc-400 hover:text-white'
                 }`}
               >
                 {c.label}
@@ -191,13 +191,13 @@ export const CalculatorsUnitsTab: React.FC = () => {
                   value={unitValue}
                   onChange={(e) => setUnitValue(e.target.value)}
                   aria-label="Unit input value"
-                  className="neu-inset w-28 h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-sky-400/45"
+                  className="neu-inset w-28 h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-sky-400/45"
                 />
                 <select
                   value={fromUnit}
                   onChange={(e) => setFromUnit(e.target.value)}
                   aria-label="From unit"
-                  className="neu-inset flex-1 h-9 px-2.5 rounded-xl bg-[#16171e] border border-white/[0.08] text-xs text-zinc-200 focus:outline-none"
+                  className="neu-inset flex-1 h-9 px-2.5 rounded-xl bg-[#16161c] border border-white/[0.08] text-xs text-zinc-200 focus:outline-none"
                 >
                   {unitOptions.map((u) => (
                     <option key={u.key} value={u.key}>{u.label}</option>
@@ -214,7 +214,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
                   setFromUnit(toUnit);
                   setToUnit(prevFrom);
                 }}
-                className="neu-btn px-3 py-1 rounded-lg bg-[#181922] border border-white/[0.1] hover:border-sky-400/35 text-[11px] font-mono text-zinc-300 hover:text-white cursor-pointer"
+                className="neu-btn px-3 py-1 rounded-lg bg-[#16161c] border border-white/[0.1] hover:border-sky-400/35 text-[11px] font-mono text-zinc-300 hover:text-white cursor-pointer"
               >
                 ⇅ Swap Units
               </button>
@@ -228,7 +228,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
                     }
                   });
                 }}
-                className="neu-btn px-2.5 py-1 rounded-lg bg-[#181922] border border-white/[0.08] text-[10.5px] font-mono text-zinc-300 hover:text-white cursor-pointer"
+                className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] text-[10.5px] font-mono text-zinc-300 hover:text-white cursor-pointer"
               >
                 {unitCopied ? '✓ Copied' : 'Copy Result'}
               </button>
@@ -237,14 +237,14 @@ export const CalculatorsUnitsTab: React.FC = () => {
             <div className="flex flex-col gap-1.5">
               <label className="text-[11px] font-mono text-zinc-400">Result</label>
               <div className="flex gap-2">
-                <div className="neu-inset w-28 h-9 px-3 rounded-xl bg-[#08090c] border border-sky-400/30 flex items-center text-sm font-mono font-extrabold text-sky-300 tabular-nums overflow-hidden">
+                <div className="neu-inset w-28 h-9 px-3 rounded-xl bg-[#09090c] border border-sky-400/30 flex items-center text-sm font-mono font-extrabold text-sky-300 tabular-nums overflow-hidden">
                   {convertedValue}
                 </div>
                 <select
                   value={toUnit}
                   onChange={(e) => setToUnit(e.target.value)}
                   aria-label="To unit"
-                  className="neu-inset flex-1 h-9 px-2.5 rounded-xl bg-[#16171e] border border-white/[0.08] text-xs text-zinc-200 focus:outline-none"
+                  className="neu-inset flex-1 h-9 px-2.5 rounded-xl bg-[#16161c] border border-white/[0.08] text-xs text-zinc-200 focus:outline-none"
                 >
                   {unitOptions.map((u) => (
                     <option key={u.key} value={u.key}>{u.label}</option>
@@ -254,7 +254,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
             </div>
           </div>
 
-          <div className="neu-inset p-2.5 rounded-xl bg-[#0c0d12] border border-white/[0.06] flex items-center justify-between text-[11px] font-mono">
+          <div className="neu-inset p-2.5 rounded-xl bg-[#09090c] border border-white/[0.06] flex items-center justify-between text-[11px] font-mono">
             <span className="text-zinc-400 truncate">
               {unitValue || '0'} {fromUnit}
             </span>
@@ -262,22 +262,22 @@ export const CalculatorsUnitsTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>6 unit families</span>
           <span className="text-zinc-600">6-sig-fig offline math</span>
         </div>
       </section>
 
       {/* Split Bill & Tip */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c1210] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/tab-database-wal.jpg" alt="Split Bill and Tip Visual" opacityClass="opacity-72 sm:opacity-88" />
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-extrabold text-white">Split Bill &amp; Tip Calculator</h2>
               <p className="text-xs text-zinc-300/90">Split group bills fairly with per-person breakdown.</p>
             </div>
-            <div className="neu-inset shrink-0 flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#080b0a]/90 border border-emerald-400/25">
+            <div className="neu-inset shrink-0 flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#09090c]/90 border border-emerald-400/25">
               <MiniRadialRing percent={Math.min(100, Math.round((tipPct / 30) * 100))} color="#34d399" size={32} />
               <div className="flex flex-col">
                 <span className="text-xs font-extrabold font-mono text-white tabular-nums">{tipPct}%</span>
@@ -297,7 +297,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
                   min={0}
                   value={billTotal}
                   onChange={(e) => setBillTotal(e.target.value)}
-                  className="h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-emerald-400/45"
+                  className="h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-emerald-400/45"
                 />
               </label>
               <label className="flex flex-col gap-1">
@@ -308,7 +308,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
                   max={50}
                   value={peopleCount}
                   onChange={(e) => setPeopleCount(Math.max(1, Number(e.target.value) || 1))}
-                  className="h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-emerald-400/45"
+                  className="h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-emerald-400/45"
                 />
               </label>
             </div>
@@ -325,7 +325,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
                       className={`px-1.5 py-0.5 rounded text-[10px] border cursor-pointer ${
                         tipPct === pct
                           ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200 font-bold'
-                          : 'bg-[#16171e] border-white/[0.07] text-zinc-400 hover:text-white'
+                          : 'bg-[#16161c] border-white/[0.07] text-zinc-400 hover:text-white'
                       }`}
                     >
                       {pct}%
@@ -351,11 +351,11 @@ export const CalculatorsUnitsTab: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-3 gap-2">
-            <div className="neu-tile p-2.5 rounded-xl bg-[#16171e] border border-white/[0.06]">
+            <div className="neu-tile p-2.5 rounded-xl bg-[#16161c] border border-white/[0.06]">
               <div className="text-[10px] text-zinc-400">Tip</div>
               <div className="text-sm font-bold font-mono text-amber-300 tabular-nums">{tipAmount.toFixed(2)}</div>
             </div>
-            <div className="neu-tile p-2.5 rounded-xl bg-[#16171e] border border-white/[0.06]">
+            <div className="neu-tile p-2.5 rounded-xl bg-[#16161c] border border-white/[0.06]">
               <div className="text-[10px] text-zinc-400">Total</div>
               <div className="text-sm font-bold font-mono text-white tabular-nums">{grandTotal.toFixed(2)}</div>
             </div>
@@ -366,7 +366,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>
             {peopleCount} {peopleCount === 1 ? 'person' : 'people'} split
           </span>
@@ -390,15 +390,15 @@ export const CalculatorsUnitsTab: React.FC = () => {
       </section>
 
       {/* Discount Calculator */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#110f17] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/pillar-packages-core.jpg" alt="Discount Calculator Visual" opacityClass="opacity-72 sm:opacity-88" />
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-extrabold text-white">Discount &amp; Final Price</h2>
               <p className="text-xs text-zinc-300/90">Check sale savings and net payable price.</p>
             </div>
-            <div className="neu-tile shrink-0 flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#09080e]/90 border border-amber-400/25">
+            <div className="neu-tile shrink-0 flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#09090c]/90 border border-amber-400/25">
               <MiniRadialRing percent={discNum} color="#fbbf24" size={32} />
               <div className="flex flex-col">
                 <span className="text-xs font-extrabold font-mono text-white tabular-nums">{Math.round(discNum)}%</span>
@@ -417,7 +417,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
                 min={0}
                 value={origPrice}
                 onChange={(e) => setOrigPrice(e.target.value)}
-                className="neu-inset h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-sky-400/45"
+                className="neu-inset h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-sky-400/45"
               />
             </label>
             <div className="flex flex-col gap-1.5">
@@ -432,7 +432,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
                       className={`neu-btn px-1.5 py-0.5 rounded text-[10px] border cursor-pointer ${
                         Math.round(discNum) === pct
                           ? 'bg-amber-500/20 border-amber-400/40 text-amber-200 font-bold'
-                          : 'bg-[#16171e] border-white/[0.07] text-zinc-400 hover:text-white'
+                          : 'bg-[#16161c] border-white/[0.07] text-zinc-400 hover:text-white'
                       }`}
                     >
                       {pct}%
@@ -446,7 +446,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
                 max={100}
                 value={discountPct}
                 onChange={(e) => setDiscountPct(e.target.value)}
-                className="neu-inset h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-amber-400/45"
+                className="neu-inset h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-amber-400/45"
               />
             </div>
 
@@ -458,7 +458,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="neu-tile p-3 rounded-xl bg-[#16171e] border border-white/[0.06]">
+            <div className="neu-tile p-3 rounded-xl bg-[#16161c] border border-white/[0.06]">
               <div className="text-[11px] text-zinc-400">You Save</div>
               <div className="text-base font-bold font-mono text-amber-300 tabular-nums">{savedAmt.toFixed(2)}</div>
             </div>
@@ -469,7 +469,7 @@ export const CalculatorsUnitsTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>Pay {(100 - discNum).toFixed(0)}% of list</span>
           <span className="text-amber-300/80">-{savedAmt.toFixed(2)} off</span>
         </div>
@@ -673,7 +673,7 @@ export const WorldClockTab: React.FC = () => {
   };
 
   return (
-    <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] p-5 flex flex-col gap-4">
+    <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] p-5 flex flex-col gap-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.07]">
         <div>
           <h2 className="text-base font-bold text-white">World Clock &amp; Time Zones</h2>
@@ -682,7 +682,7 @@ export const WorldClockTab: React.FC = () => {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-center p-0.5 rounded-xl neu-tray bg-[#0a0b0f] border border-white/[0.08] text-[11px] font-mono" role="tablist" aria-label="Clock format">
+          <div className="flex items-center p-0.5 rounded-xl neu-tray bg-[#09090c] border border-white/[0.08] text-[11px] font-mono" role="tablist" aria-label="Clock format">
             <button
               type="button"
               role="tab"
@@ -717,7 +717,7 @@ export const WorldClockTab: React.FC = () => {
       </div>
 
       {/* Featured Local Time Hero Banner */}
-      <div className="neu-inset relative overflow-hidden p-4 sm:p-5 rounded-xl bg-[#0c0f16] border border-sky-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="neu-inset relative overflow-hidden p-4 sm:p-5 rounded-xl bg-[#111115] border border-sky-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <HeroArtworkBackdrop src="/visuals/world-clock-globe.jpg" alt="Global Timezones Orbital Backdrop" opacityClass="opacity-85 sm:opacity-95" />
         <div className="relative z-10 flex flex-col gap-1.5">
           <div className="flex items-center gap-2 flex-wrap">
@@ -761,8 +761,8 @@ export const WorldClockTab: React.FC = () => {
               key={city.label}
               className={`neu-tile p-3.5 rounded-xl border flex flex-col justify-between gap-2.5 transition-all portal-card-hover ${
                 isSameAsLocal
-                  ? 'bg-gradient-to-br from-[#121a28] to-[#0d1017] border-sky-400/35'
-                  : 'bg-[#0d0e13] border-white/[0.07] hover:border-white/[0.16]'
+                  ? 'bg-gradient-to-br from-[#1c1c21] to-[#111115] border-sky-400/35'
+                  : 'bg-[#111115] border-white/[0.07] hover:border-white/[0.16]'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -792,7 +792,7 @@ export const WorldClockTab: React.FC = () => {
                     style={{ left: '25%', width: '50%' }}
                   />
                   <span
-                    className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full border border-[#0d0e13] ${
+                    className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full border border-[#111115] ${
                       city.isDay
                         ? 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]'
                         : 'bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.85)]'
@@ -928,15 +928,15 @@ export const BookmarksSecurityTab: React.FC = () => {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-3 gap-5 items-stretch">
       {/* Bookmarks Vault */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c1015] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/tab-api-rest.jpg" alt="Personal Quick Links Visual" opacityClass="opacity-75 sm:opacity-90" />
           <div className="relative z-10 flex items-start justify-between gap-2">
             <div>
               <h2 className="text-base font-extrabold text-white">Personal Quick Links</h2>
               <p className="text-xs text-zinc-300/90">Pin favorite sites, docs &amp; destinations.</p>
             </div>
-            <span className="shrink-0 px-2.5 py-1 rounded-md neu-inset bg-[#080b12]/90 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
+            <span className="shrink-0 px-2.5 py-1 rounded-md neu-inset bg-[#09090c]/90 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
               {bookmarks.length} pinned
             </span>
           </div>
@@ -947,12 +947,12 @@ export const BookmarksSecurityTab: React.FC = () => {
               onChange={(e) => setBmSearch(e.target.value)}
               placeholder="Filter links or tags..."
               aria-label="Filter bookmarks"
-              className="flex-1 h-8 px-2.5 rounded-lg bg-[#08090c]/90 border border-white/[0.12] text-xs text-white focus:outline-none focus:border-sky-400/45"
+              className="flex-1 h-8 px-2.5 rounded-lg bg-[#09090c]/90 border border-white/[0.12] text-xs text-white focus:outline-none focus:border-sky-400/45"
             />
           </div>
         </div>
 
-        <div className="px-4 sm:px-5 pt-3.5 pb-3 border-b border-white/[0.06] bg-[#111218] flex flex-col gap-2.5 shrink-0">
+        <div className="px-4 sm:px-5 pt-3.5 pb-3 border-b border-white/[0.06] bg-[#111115] flex flex-col gap-2.5 shrink-0">
           <form onSubmit={addBookmark} className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input
               type="text"
@@ -960,7 +960,7 @@ export const BookmarksSecurityTab: React.FC = () => {
               onChange={(e) => setBmTitle(e.target.value)}
               placeholder="Site name"
               aria-label="Bookmark name"
-              className="h-8 px-2.5 rounded-lg bg-[#08090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/45"
+              className="h-8 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/45"
             />
             <input
               type="text"
@@ -968,13 +968,13 @@ export const BookmarksSecurityTab: React.FC = () => {
               onChange={(e) => setBmUrl(e.target.value)}
               placeholder="https://..."
               aria-label="Bookmark URL"
-              className="h-8 px-2.5 rounded-lg bg-[#08090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/45"
+              className="h-8 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/45"
             />
             <select
               value={bmCategory}
               onChange={(e) => setBmCategory(e.target.value)}
               aria-label="Bookmark category"
-              className="h-8 px-2 rounded-lg bg-[#08090c] border border-white/[0.1] text-xs text-zinc-200 focus:outline-none"
+              className="h-8 px-2 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200 focus:outline-none"
             >
               {['Daily', 'Work', 'Learning', 'Finance', 'Health', 'Fun'].map((c) => (
                 <option key={c} value={c}>{c}</option>
@@ -994,7 +994,7 @@ export const BookmarksSecurityTab: React.FC = () => {
                 className={`shrink-0 px-2 py-0.5 rounded-md border cursor-pointer transition-colors ${
                   bmCatFilter === cat
                     ? 'bg-sky-500/20 border-sky-400/40 text-sky-200 font-bold'
-                    : 'bg-[#16171e] border-white/[0.07] text-zinc-400 hover:text-white'
+                    : 'bg-[#16161c] border-white/[0.07] text-zinc-400 hover:text-white'
                 }`}
               >
                 {cat}
@@ -1003,9 +1003,9 @@ export const BookmarksSecurityTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 px-4 sm:px-5 py-3 bg-[#0b0c11]/60 flex flex-col">
+        <div className="flex-1 min-h-0 px-4 sm:px-5 py-3 bg-[#09090c]/60 flex flex-col">
           {visibleBookmarks.length === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center py-8 text-center text-xs text-zinc-500 rounded-xl bg-[#08090c] border border-dashed border-white/[0.08]">
+            <div className="flex-1 flex flex-col items-center justify-center py-8 text-center text-xs text-zinc-500 rounded-xl bg-[#09090c] border border-dashed border-white/[0.08]">
               <span>No links matching filter.</span>
             </div>
           ) : (
@@ -1017,7 +1017,7 @@ export const BookmarksSecurityTab: React.FC = () => {
               {visibleBookmarks.map((b) => (
                 <div
                   key={b.id}
-                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#12141c] border border-white/[0.07] hover:border-white/[0.15] transition-colors"
+                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#111115] border border-white/[0.07] hover:border-white/[0.15] transition-colors"
                 >
                   <a
                     href={b.url}
@@ -1045,7 +1045,7 @@ export const BookmarksSecurityTab: React.FC = () => {
           )}
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>
             {visibleBookmarks.length} of {bookmarks.length} links
           </span>
@@ -1054,8 +1054,8 @@ export const BookmarksSecurityTab: React.FC = () => {
       </section>
 
       {/* Password Generator */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c1210] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/tab-env-security.jpg" alt="Password Security Studio Visual" opacityClass="opacity-75 sm:opacity-90" />
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div>
@@ -1064,7 +1064,7 @@ export const BookmarksSecurityTab: React.FC = () => {
                 Offline CSPRNG (<code className="font-mono text-emerald-300">crypto.getRandomValues</code>).
               </p>
             </div>
-            <div className="neu-inset shrink-0 flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#080b0a]/90 border border-emerald-400/25">
+            <div className="neu-inset shrink-0 flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#09090c]/90 border border-emerald-400/25">
               <MiniRadialRing percent={entropyStats.pct} color="#34d399" size={34} />
               <div className="flex flex-col">
                 <span className="text-xs font-extrabold font-mono text-white tabular-nums">
@@ -1078,7 +1078,7 @@ export const BookmarksSecurityTab: React.FC = () => {
 
         <div className="flex-1 px-4 sm:px-5 py-4 flex flex-col justify-between gap-4">
           <div className="flex flex-col gap-3">
-            <div className="neu-inset flex items-center gap-2 p-3 rounded-xl bg-[#08090c] border border-emerald-500/25">
+            <div className="neu-inset flex items-center gap-2 p-3 rounded-xl bg-[#09090c] border border-emerald-500/25">
               <input
                 type="text"
                 readOnly
@@ -1096,7 +1096,7 @@ export const BookmarksSecurityTab: React.FC = () => {
                     }
                   });
                 }}
-                className="neu-btn px-3 py-1 rounded-lg bg-[#16171e] border border-white/[0.1] hover:border-emerald-400/40 text-xs font-mono text-zinc-200 cursor-pointer shrink-0"
+                className="neu-btn px-3 py-1 rounded-lg bg-[#16161c] border border-white/[0.1] hover:border-emerald-400/40 text-xs font-mono text-zinc-200 cursor-pointer shrink-0"
               >
                 {pwCopied ? '✓ Copied' : 'Copy'}
               </button>
@@ -1104,7 +1104,7 @@ export const BookmarksSecurityTab: React.FC = () => {
 
             {/* Entropy & Character Class Breakdown */}
             <div className="flex flex-col gap-1.5">
-              <div className="w-full h-1.5 rounded-full bg-[#08090c] overflow-hidden border border-white/[0.06]">
+              <div className="w-full h-1.5 rounded-full bg-[#09090c] overflow-hidden border border-white/[0.06]">
                 <div
                   className="h-full bg-gradient-to-r from-emerald-500 to-sky-400 transition-all duration-300"
                   style={{ width: `${entropyStats.pct}%` }}
@@ -1116,7 +1116,7 @@ export const BookmarksSecurityTab: React.FC = () => {
               </div>
             </div>
 
-            <div className="neu-inset p-3 rounded-xl bg-[#0c0d12] border border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-300">
+            <div className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-300">
               <label className="flex items-center gap-2 flex-1 min-w-[160px]">
                 <span className="font-mono text-zinc-400 shrink-0">Length: {pwLength}</span>
                 <input
@@ -1128,7 +1128,7 @@ export const BookmarksSecurityTab: React.FC = () => {
                   className="flex-1 accent-emerald-400 cursor-pointer"
                 />
               </label>
-              <label className="neu-tile inline-flex items-center gap-1.5 cursor-pointer font-mono text-[11px] px-2 py-1 rounded-lg bg-[#16171e] border border-white/[0.08]">
+              <label className="neu-tile inline-flex items-center gap-1.5 cursor-pointer font-mono text-[11px] px-2 py-1 rounded-lg bg-[#16161c] border border-white/[0.08]">
                 <input
                   type="checkbox"
                   checked={pwSymbols}
@@ -1158,27 +1158,27 @@ export const BookmarksSecurityTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>Zero network · Local CSPRNG</span>
           <span className="text-emerald-300/80">{entropyStats.bits}-bit entropy</span>
         </div>
       </section>
 
       {/* Decision Picker, Tally & Scratchpad */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#100e17] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/tab-code-playground.jpg" alt="Picker and Scratchpad Visual" opacityClass="opacity-75 sm:opacity-90" />
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-extrabold text-white">Picker, Tally &amp; Scratchpad</h2>
               <p className="text-xs text-zinc-300/90">Quick decision wheel, click tally &amp; synced note pad.</p>
             </div>
-            <div className="neu-inset shrink-0 flex items-center gap-1 p-1 rounded-xl bg-[#08090c]/90 border border-amber-400/30">
+            <div className="neu-inset shrink-0 flex items-center gap-1 p-1 rounded-xl bg-[#09090c]/90 border border-amber-400/30">
               <button
                 type="button"
                 onClick={() => setScratchpad((s) => ({ text: s?.text ?? '', counter: Math.max(0, counterVal - 1) }))}
                 aria-label="Decrease tally"
-                className="neu-btn w-7 h-7 rounded-lg bg-[#16171e] border border-white/[0.1] hover:border-white/[0.25] text-white font-bold cursor-pointer"
+                className="neu-btn w-7 h-7 rounded-lg bg-[#16161c] border border-white/[0.1] hover:border-white/[0.25] text-white font-bold cursor-pointer"
               >
                 -
               </button>
@@ -1189,7 +1189,7 @@ export const BookmarksSecurityTab: React.FC = () => {
                 type="button"
                 onClick={() => setScratchpad((s) => ({ text: s?.text ?? '', counter: counterVal + 1 }))}
                 aria-label="Increase tally"
-                className="neu-btn w-7 h-7 rounded-lg bg-[#16171e] border border-white/[0.1] hover:border-white/[0.25] text-white font-bold cursor-pointer"
+                className="neu-btn w-7 h-7 rounded-lg bg-[#16161c] border border-white/[0.1] hover:border-white/[0.25] text-white font-bold cursor-pointer"
               >
                 +
               </button>
@@ -1208,7 +1208,7 @@ export const BookmarksSecurityTab: React.FC = () => {
               value={decisionInput}
               onChange={(e) => setDecisionInput(e.target.value)}
               aria-label="Decision options"
-              className="neu-inset w-full p-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] focus:border-amber-400/45 focus:outline-none text-xs text-zinc-200 custom-scrollbar resize-none"
+              className="neu-inset w-full p-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] focus:border-amber-400/45 focus:outline-none text-xs text-zinc-200 custom-scrollbar resize-none"
             />
           </div>
 
@@ -1238,12 +1238,12 @@ export const BookmarksSecurityTab: React.FC = () => {
               onChange={(e) => setScratchpad({ text: e.target.value, counter: counterVal })}
               placeholder="Quick synced scratchpad for temp notes or tracking codes..."
               aria-label="Quick scratchpad"
-              className="w-full flex-1 p-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] focus:border-purple-400/45 focus:outline-none text-xs font-mono text-zinc-200 custom-scrollbar resize-none"
+              className="w-full flex-1 p-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] focus:border-purple-400/45 focus:outline-none text-xs font-mono text-zinc-200 custom-scrollbar resize-none"
             />
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>Tally: {counterVal}</span>
           <span className="text-zinc-600">Synced live</span>
         </div>

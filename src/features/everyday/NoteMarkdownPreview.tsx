@@ -49,7 +49,7 @@ function renderInlineSpans(text: string): React.ReactNode[] {
       nodes.push(
         <code
           key={keyCounter}
-          className="px-1.5 py-0.5 rounded bg-[#1a1c26] border border-white/[0.1] font-mono text-[0.88em] text-sky-300"
+          className="px-1.5 py-0.5 rounded bg-[#1c1c21] border border-white/[0.1] font-mono text-[0.88em] text-sky-300"
         >
           {token.slice(1, -1)}
         </code>
@@ -112,9 +112,9 @@ export const NoteMarkdownPreview: React.FC<NoteMarkdownPreviewProps> = ({
       elements.push(
         <div
           key={blockKey}
-          className="neu-inset rounded-xl bg-[#07080b] border border-white/[0.09] overflow-hidden my-1"
+          className="neu-inset rounded-xl bg-[#09090c] border border-white/[0.09] overflow-hidden my-1"
         >
-          <div className="px-3 py-1.5 bg-[#12141c] border-b border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-zinc-400">
+          <div className="px-3 py-1.5 bg-[#111115] border-b border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-zinc-400">
             <span>{lang}</span>
             <button
               type="button"
@@ -161,7 +161,7 @@ export const NoteMarkdownPreview: React.FC<NoteMarkdownPreviewProps> = ({
       elements.push(
         <div key={`tbl-${startRow}`} className="neu-inset overflow-x-auto rounded-xl border border-white/[0.09] my-1">
           <table className="w-full text-left border-collapse text-xs">
-            <thead className="bg-[#161822] text-zinc-200 font-mono">
+            <thead className="bg-[#1c1c21] text-zinc-200 font-mono">
               <tr>
                 {headers.map((h, hIdx) => (
                   <th key={hIdx} className="px-3 py-2 border-b border-white/[0.08] font-bold">
@@ -172,7 +172,7 @@ export const NoteMarkdownPreview: React.FC<NoteMarkdownPreviewProps> = ({
             </thead>
             <tbody className="divide-y divide-white/[0.06]">
               {bodyRows.map((row, rIdx) => (
-                <tr key={rIdx} className="bg-[#0b0c11]">
+                <tr key={rIdx} className="bg-[#09090c]">
                   {headers.map((_, cIdx) => (
                     <td key={cIdx} className="px-3 py-2 text-zinc-300">
                       {renderInlineSpans(row[cIdx] || '')}
@@ -239,7 +239,7 @@ export const NoteMarkdownPreview: React.FC<NoteMarkdownPreviewProps> = ({
             className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 text-[10px] ${
               checked
                 ? 'bg-emerald-400 border-emerald-400 text-zinc-950 font-bold'
-                : 'border-white/30 bg-[#08090c]'
+                : 'border-white/30 bg-[#09090c]'
             }`}
           >
             {checked ? '✓' : ''}

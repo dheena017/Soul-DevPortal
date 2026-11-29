@@ -165,7 +165,7 @@ export default function SystemHeaderCard({
               <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight truncate">
                 {host.manufacturer} {host.model}
               </h1>
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#181820] border border-white/[0.1] text-zinc-300">
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#16161c] border border-white/[0.1] text-zinc-300">
                 {host.chassisType}
               </span>
               <span
@@ -316,7 +316,7 @@ export default function SystemHeaderCard({
         <button
           type="button"
           onClick={() => onSelectTab('performance')}
-          className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#0e0e13]/90 border border-white/[0.07] hover:border-sky-400/35 text-left cursor-pointer portal-card-hover"
+          className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#09090c]/90 border border-white/[0.07] hover:border-sky-400/35 text-left cursor-pointer portal-card-hover"
         >
           <div className="flex flex-col min-w-0">
             <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">CPU LOAD</span>
@@ -328,7 +328,7 @@ export default function SystemHeaderCard({
         <button
           type="button"
           onClick={() => onSelectTab('performance')}
-          className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#0e0e13]/90 border border-white/[0.07] hover:border-purple-400/35 text-left cursor-pointer portal-card-hover"
+          className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#09090c]/90 border border-white/[0.07] hover:border-purple-400/35 text-left cursor-pointer portal-card-hover"
         >
           <div className="flex flex-col min-w-0">
             <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">MEMORY</span>
@@ -340,7 +340,7 @@ export default function SystemHeaderCard({
         <button
           type="button"
           onClick={() => onSelectTab('storage-network')}
-          className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#0e0e13]/90 border border-white/[0.07] hover:border-emerald-400/35 text-left cursor-pointer portal-card-hover"
+          className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#09090c]/90 border border-white/[0.07] hover:border-emerald-400/35 text-left cursor-pointer portal-card-hover"
         >
           <div className="flex flex-col min-w-0">
             <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">VOLUMES</span>
@@ -354,7 +354,7 @@ export default function SystemHeaderCard({
         <button
           type="button"
           onClick={() => onSelectTab('power-health')}
-          className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#0e0e13]/90 border border-white/[0.07] hover:border-amber-400/35 text-left cursor-pointer portal-card-hover"
+          className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#09090c]/90 border border-white/[0.07] hover:border-amber-400/35 text-left cursor-pointer portal-card-hover"
         >
           <div className="flex flex-col min-w-0">
             <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
@@ -388,7 +388,7 @@ export default function SystemHeaderCard({
             className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs transition-all cursor-pointer border ${
               activeTab === 'performance'
                 ? 'bg-sky-500/15 text-white font-bold border-sky-400/45 shadow-[0_0_18px_rgba(56,189,248,0.18)]'
-                : 'bg-[#111218]/90 text-zinc-300 hover:text-white hover:border-white/20 border-white/[0.08] font-medium'
+                : 'bg-[#111115]/90 text-zinc-300 hover:text-white hover:border-white/20 border-white/[0.08] font-medium'
             }`}
           >
             <svg className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'performance' ? 'text-sky-300' : 'text-zinc-400'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -408,7 +408,7 @@ export default function SystemHeaderCard({
         {/* 3-Layer Tab Groups */}
         <div ref={tabsRef} role="tablist" aria-label="Computer & Performance sections" className="grid grid-cols-1 xl:grid-cols-12 gap-2.5">
           {/* Layer 1: Internal Hardware */}
-          <div className="xl:col-span-5 p-2 rounded-xl bg-[#0e1118]/90 border border-sky-500/20 flex flex-col gap-1.5">
+          <div className="xl:col-span-5 p-2 rounded-xl bg-[#111115]/90 border border-sky-500/20 flex flex-col gap-1.5">
             <span className="px-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-sky-300/90">
               1 · Internal Hardware (Inside Case)
             </span>
@@ -451,7 +451,7 @@ export default function SystemHeaderCard({
           </div>
 
           {/* Layer 2: External Peripherals */}
-          <div className="xl:col-span-2 p-2 rounded-xl bg-[#10101a]/90 border border-indigo-500/20 flex flex-col gap-1.5">
+          <div className="xl:col-span-2 p-2 rounded-xl bg-[#121216]/90 border border-indigo-500/20 flex flex-col gap-1.5">
             <span className="px-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-300/90">
               2 · External Peripherals
             </span>
@@ -470,7 +470,7 @@ export default function SystemHeaderCard({
           </div>
 
           {/* Layer 3: Software */}
-          <div className="xl:col-span-5 p-2 rounded-xl bg-[#0d1418]/90 border border-cyan-500/20 flex flex-col gap-1.5">
+          <div className="xl:col-span-5 p-2 rounded-xl bg-[#121216]/90 border border-cyan-500/20 flex flex-col gap-1.5">
             <span className="px-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-300/90">
               3 · Software (OS, Drivers &amp; Apps)
             </span>

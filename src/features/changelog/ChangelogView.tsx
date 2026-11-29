@@ -230,18 +230,18 @@ export default function ChangelogView({
     const accentTheme =
       kind === 'features'
         ? {
-            box: 'border-emerald-500/25 bg-[#0e1514] hover:border-emerald-400/45',
+            box: 'border-emerald-500/25 bg-[#111115] hover:border-emerald-400/45',
             dot: 'bg-emerald-400',
             countPill: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300',
           }
         : kind === 'improvements'
         ? {
-            box: 'border-sky-400/25 bg-[#0f141c] hover:border-sky-400/45',
+            box: 'border-sky-400/25 bg-[#151519] hover:border-sky-400/45',
             dot: 'bg-sky-400',
             countPill: 'bg-sky-500/15 border-sky-400/30 text-sky-300',
           }
         : {
-            box: 'border-amber-400/25 bg-[#17130e] hover:border-amber-400/45',
+            box: 'border-amber-400/25 bg-[#121216] hover:border-amber-400/45',
             dot: 'bg-amber-400',
             countPill: 'bg-amber-500/15 border-amber-400/30 text-amber-300',
           };
@@ -281,7 +281,7 @@ export default function ChangelogView({
         </button>
 
         {isOpen && (
-          <div className="px-4 pb-3.5 pt-2.5 border-t border-white/[0.06] flex flex-col gap-2.5 bg-[#0a0a0d]/80">
+          <div className="px-4 pb-3.5 pt-2.5 border-t border-white/[0.06] flex flex-col gap-2.5 bg-[#09090c]/80">
             {items.map((item, idx) => (
               <div key={idx} className="flex items-start justify-between gap-3 text-xs leading-relaxed">
                 <div className="flex items-start gap-2.5 min-w-0">
@@ -526,7 +526,7 @@ export default function ChangelogView({
           </div>
 
           {/* Subtle Callout / Search Filter Strip (exact Docs SCOPE style!) */}
-          <div className="neu-inset rounded-xl bg-[#0b0d13] border border-sky-400/25 px-3.5 py-2 flex flex-wrap items-center justify-between gap-3 focus-within:border-sky-400/50 transition-colors">
+          <div className="neu-inset rounded-xl bg-[#111115] border border-sky-400/25 px-3.5 py-2 flex flex-wrap items-center justify-between gap-3 focus-within:border-sky-400/50 transition-colors">
             <div className="flex items-center gap-2.5 flex-1 min-w-[200px]">
               <svg className="w-3.5 h-3.5 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="8" />
@@ -606,7 +606,7 @@ export default function ChangelogView({
 
                     {/* Right Entry Content */}
                     {rel.isAnnouncement ? (
-                      <div className="neu-card rounded-2xl bg-[#14131c] border border-purple-500/35 p-5 flex flex-col gap-3 portal-header-sheen">
+                      <div className="neu-card rounded-2xl bg-[#151519] border border-purple-500/35 p-5 flex flex-col gap-3 portal-header-sheen">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/30 text-[10px] font-mono font-bold uppercase tracking-wider text-purple-300">
                             <span aria-hidden="true">✦</span>

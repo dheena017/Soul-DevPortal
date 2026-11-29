@@ -348,7 +348,7 @@ export default function EverydayUtilitiesPage({
                   <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight truncate">
                     Everyday Utilities
                   </h1>
-                  <span className="neu-tile px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#181820] border border-white/[0.1] text-zinc-300">
+                  <span className="neu-tile px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#16161c] border border-white/[0.1] text-zinc-300">
                     {EVERYDAY_TABS.length} Tools
                   </span>
                   <span className="neu-tile inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border text-[10px] font-mono font-bold bg-emerald-500/15 border-emerald-500/35 text-emerald-300">
@@ -448,7 +448,7 @@ export default function EverydayUtilitiesPage({
             <button
               type="button"
               onClick={() => selectTab('tasks')}
-              className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#0e0e13]/90 border border-white/[0.07] hover:border-sky-400/35 text-left cursor-pointer portal-card-hover"
+              className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#09090c]/90 border border-white/[0.07] hover:border-sky-400/35 text-left cursor-pointer portal-card-hover"
             >
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">TASKS PLANNER</span>
@@ -462,7 +462,7 @@ export default function EverydayUtilitiesPage({
             <button
               type="button"
               onClick={() => selectTab('notes')}
-              className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#0e0e13]/90 border border-white/[0.07] hover:border-purple-400/35 text-left cursor-pointer portal-card-hover"
+              className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#09090c]/90 border border-white/[0.07] hover:border-purple-400/35 text-left cursor-pointer portal-card-hover"
             >
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">NOTES &amp; LISTS</span>
@@ -476,7 +476,7 @@ export default function EverydayUtilitiesPage({
             <button
               type="button"
               onClick={() => selectTab('habits')}
-              className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#0e0e13]/90 border border-white/[0.07] hover:border-emerald-400/35 text-left cursor-pointer portal-card-hover"
+              className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#09090c]/90 border border-white/[0.07] hover:border-emerald-400/35 text-left cursor-pointer portal-card-hover"
             >
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">HABITS TODAY</span>
@@ -490,7 +490,7 @@ export default function EverydayUtilitiesPage({
             <button
               type="button"
               onClick={() => selectTab(focusMinToday > 0 ? 'focus' : 'budget')}
-              className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#0e0e13]/90 border border-white/[0.07] hover:border-amber-400/35 text-left cursor-pointer portal-card-hover"
+              className="flex items-center justify-between p-2.5 rounded-xl neu-inset bg-[#09090c]/90 border border-white/[0.07] hover:border-amber-400/35 text-left cursor-pointer portal-card-hover"
             >
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">FOCUS &amp; BUDGET</span>

@@ -358,7 +358,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
           </div>
           <h2 className="text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>API Endpoints &amp; Routers</span>
-            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-[#191922] border border-white/[0.1] text-zinc-300">
+            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-[#1c1c21] border border-white/[0.1] text-zinc-300">
               {allRoutes.length} indexed
             </span>
           </h2>
@@ -390,7 +390,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
               href={`${beUrl}/docs`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold neu-btn bg-[#1d1d26] border border-white/15 text-emerald-300 hover:text-emerald-200 hover:border-emerald-400/40 hover:bg-[#16161c] transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold neu-btn bg-[#212126] border border-white/15 text-emerald-300 hover:text-emerald-200 hover:border-emerald-400/40 hover:bg-[#16161c] transition-all"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>Swagger UI</span>
@@ -412,13 +412,13 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
       />
 
       {/* ── Search & Filter Controls ── */}
-      <div className="neu-tile flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 rounded-xl bg-[#14141a] border border-white/[0.06]">
+      <div className="neu-tile flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 rounded-xl bg-[#121216] border border-white/[0.06]">
         {/* Method Chips */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           {(['ALL', 'GET', 'POST', 'PUT', 'DELETE'] as const).map((m) => {
             const count = methodStats[m] || 0;
             const isSelected = methodFilter === m;
-            let badgeColor = 'text-zinc-400 hover:text-zinc-200 bg-[#191922] border-white/[0.08]';
+            let badgeColor = 'text-zinc-400 hover:text-zinc-200 bg-[#1c1c21] border-white/[0.08]';
             if (isSelected) {
               if (m === 'GET') badgeColor = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-bold';
               else if (m === 'POST') badgeColor = 'bg-blue-500/20 text-blue-300 border-blue-500/40 font-bold';
@@ -453,7 +453,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
             onChange={(e) => setFilterQuery(e.target.value)}
             placeholder="Search by path, handler, action..."
             aria-label="Filter endpoint routes"
-            className="w-full h-8.5 pl-9 pr-8 rounded-lg bg-[#0a0a0e] border border-white/[0.1] text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all font-mono"
+            className="w-full h-8.5 pl-9 pr-8 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all font-mono"
           />
           {filterQuery && (
             <button
@@ -514,16 +514,16 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
             return (
               <div
                 key={groupTitle}
-                className="neu-card flex flex-col rounded-2xl bg-[#121217]/95 border border-white/[0.08] hover:border-white/[0.16] overflow-hidden transition-all"
+                className="neu-card flex flex-col rounded-2xl bg-[#121216]/95 border border-white/[0.08] hover:border-white/[0.16] overflow-hidden transition-all"
               >
                 {/* Group Header Banner */}
                 <button
                   type="button"
                   onClick={() => toggleGroupCollapse(groupTitle)}
-                  className="w-full flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#16161d] hover:bg-[#1a1a24] border-b border-white/[0.06] transition-all text-left group cursor-pointer"
+                  className="w-full flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#16161c] hover:bg-[#1c1c21] border-b border-white/[0.06] transition-all text-left group cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-6 h-6 rounded-lg bg-[#0d0d12] border border-white/[0.08] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-white/20 transition-colors shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[#09090c] border border-white/[0.08] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-white/20 transition-colors shrink-0">
                       <svg
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${isCollapsed ? 'rotate-0' : 'rotate-90'}`}
                         viewBox="0 0 24 24"
@@ -541,7 +541,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
                       <h3 className="text-sm font-extrabold text-white tracking-tight group-hover:text-emerald-300 transition-colors truncate">
                         {groupTitle}
                       </h3>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#1d1d27] border border-white/[0.08] text-zinc-300">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#212126] border border-white/[0.08] text-zinc-300">
                         {routes.length} {routes.length === 1 ? 'route' : 'routes'}
                       </span>
                     </div>
@@ -561,7 +561,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
                         );
                       })}
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#0f0f14] border border-white/[0.08] text-zinc-400 group-hover:text-zinc-200 group-hover:border-white/[0.18] transition-colors">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#111115] border border-white/[0.08] text-zinc-400 group-hover:text-zinc-200 group-hover:border-white/[0.18] transition-colors">
                       <span>{isCollapsed ? 'Expand' : 'Collapse'}</span>
                     </span>
                   </div>
@@ -585,7 +585,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
                       return (
                         <div
                           key={route.id}
-                          className={`neu-tile flex flex-col p-3.5 rounded-xl hover:bg-[#181821] gap-2 border border-transparent portal-row-hover ${style.border}`}
+                          className={`neu-tile flex flex-col p-3.5 rounded-xl hover:bg-[#1c1c21] gap-2 border border-transparent portal-row-hover ${style.border}`}
                         >
                           <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
                             {/* Route Path & Metadata */}
@@ -600,7 +600,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
                               <div className="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
                                 {renderRoutePath(route.path)}
                                 {route.isAsync && (
-                                  <span className="hidden sm:inline-flex items-center text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1d1d26] text-sky-300/90 border border-sky-400/20" title="Async FastAPI handler">
+                                  <span className="hidden sm:inline-flex items-center text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#212126] text-sky-300/90 border border-sky-400/20" title="Async FastAPI handler">
                                     async
                                   </span>
                                 )}
@@ -628,7 +628,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
                                 className={`neu-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border transition-all cursor-pointer ${
                                   isTesting
                                     ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                                    : 'bg-[#171720] border-white/[0.1] text-zinc-200 hover:text-white hover:border-emerald-400/40 hover:bg-emerald-500/10'
+                                    : 'bg-[#16161c] border-white/[0.1] text-zinc-200 hover:text-white hover:border-emerald-400/40 hover:bg-emerald-500/10'
                                 }`}
                                 title="Open interactive test runner"
                               >
@@ -659,7 +659,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
                                 </span>
                               )}
                               {route.handler && (
-                                <code className="text-[11px] font-mono text-zinc-400 bg-[#0d0d12] px-2 py-0.5 rounded border border-white/[0.06]">
+                                <code className="text-[11px] font-mono text-zinc-400 bg-[#09090c] px-2 py-0.5 rounded border border-white/[0.06]">
                                   {route.handler}()
                                 </code>
                               )}
@@ -673,7 +673,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
 
                           {/* ── Interactive Test Drawer ── */}
                           {isTesting && (
-                            <div className="neu-inset mt-2 p-4 rounded-xl bg-[#0c0c10] border border-emerald-500/30 flex flex-col gap-3 portal-drawer-enter">
+                            <div className="neu-inset mt-2 p-4 rounded-xl bg-[#09090c] border border-emerald-500/30 flex flex-col gap-3 portal-drawer-enter">
                               <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
                                 <div className="flex items-center gap-2 min-w-0">
                                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded shrink-0">
@@ -709,7 +709,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
                               {pathParams.length > 0 && (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                   {pathParams.map((param) => (
-                                    <label key={param} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#07070a] border border-amber-500/25 text-xs font-mono">
+                                    <label key={param} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#070708] border border-amber-500/25 text-xs font-mono">
                                       <span className="text-amber-300 shrink-0">{`{${param}}`}:</span>
                                       <input
                                         type="text"
@@ -733,7 +733,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
                                     value={testPayload}
                                     onChange={(e) => setTestPayload(e.target.value)}
                                     rows={3}
-                                    className="w-full p-2.5 rounded-lg bg-[#07070a] border border-white/[0.1] text-xs font-mono text-emerald-300 focus:outline-none focus:border-emerald-500/50 resize-y"
+                                    className="w-full p-2.5 rounded-lg bg-[#070708] border border-white/[0.1] text-xs font-mono text-emerald-300 focus:outline-none focus:border-emerald-500/50 resize-y"
                                   />
                                 </div>
                               )}
@@ -758,7 +758,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
                                     <CopyButton text={testResult.body} variant="compact" label="Copy Response" />
                                   </div>
 
-                                  <pre className="p-3 rounded-lg bg-[#07070a] border border-white/[0.08] text-xs font-mono text-zinc-300 overflow-x-auto max-h-56 scrollbar-thin">
+                                  <pre className="p-3 rounded-lg bg-[#070708] border border-white/[0.08] text-xs font-mono text-zinc-300 overflow-x-auto max-h-56 scrollbar-thin">
                                     {testResult.body}
                                   </pre>
                                 </div>
@@ -775,7 +775,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
           })}
         </div>
       ) : (
-        <div className="p-8 rounded-xl bg-[#14141a] border border-white/[0.08] text-center flex flex-col items-center gap-3">
+        <div className="p-8 rounded-xl bg-[#121216] border border-white/[0.08] text-center flex flex-col items-center gap-3">
           <p className="text-xs text-zinc-400 max-w-md">
             {filterQuery || methodFilter !== 'ALL' || activeGroupFilter !== 'ALL'
               ? 'No endpoints match your active filter criteria.'
@@ -795,7 +795,7 @@ export default function ProjectApiTab({ project, beUrl, rawEndpoints, isLoading 
             </button>
           )}
           {project.backendPort && (
-            <div className="flex items-center justify-between w-full max-w-md p-3 rounded-xl bg-[#171720] border border-white/[0.08]">
+            <div className="flex items-center justify-between w-full max-w-md p-3 rounded-xl bg-[#16161c] border border-white/[0.08]">
               <div className="flex items-center gap-2">
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
                   GET

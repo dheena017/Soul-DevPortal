@@ -702,7 +702,7 @@ export default function CodeUpdatesView({
           </div>
 
           {/* Search Filter Strip (exact ChangelogView Scope Bar) */}
-          <div className="neu-inset rounded-xl bg-[#0b0d13] border border-sky-400/25 px-3.5 py-2 flex flex-wrap items-center justify-between gap-3 focus-within:border-sky-400/50 transition-colors">
+          <div className="neu-inset rounded-xl bg-[#111115] border border-sky-400/25 px-3.5 py-2 flex flex-wrap items-center justify-between gap-3 focus-within:border-sky-400/50 transition-colors">
             <div className="flex items-center gap-2.5 flex-1 min-w-[200px]">
               <UpdateSvg className="w-3.5 h-3.5 text-sky-400">
                 <circle cx="11" cy="11" r="8" />
@@ -743,7 +743,7 @@ export default function CodeUpdatesView({
                 className={`neu-btn px-2 py-1 rounded-md text-[11px] font-mono border cursor-pointer ${
                   selectedDateKey === 'all'
                     ? 'bg-sky-500/20 border-sky-400/45 text-white font-bold'
-                    : 'bg-[#08090c] border-white/[0.08] text-zinc-400'
+                    : 'bg-[#09090c] border-white/[0.08] text-zinc-400'
                 }`}
               >
                 All ({dateFilterEntries.length})
@@ -756,7 +756,7 @@ export default function CodeUpdatesView({
                   className={`neu-btn px-2 py-1 rounded-md text-[11px] font-mono border cursor-pointer ${
                     selectedDateKey === g.dateKey
                       ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-100 font-bold'
-                      : 'bg-[#08090c] border-white/[0.08] text-zinc-300'
+                      : 'bg-[#09090c] border-white/[0.08] text-zinc-300'
                   }`}
                 >
                   {g.dateLabel} ({g.commits.length + g.workingFiles.length})
@@ -852,7 +852,7 @@ export default function CodeUpdatesView({
                             </div>
                           </div>
 
-                          <div className="rounded-xl border transition-colors overflow-hidden border-emerald-500/25 bg-[#0e1514] hover:border-emerald-400/45">
+                          <div className="rounded-xl border transition-colors overflow-hidden border-emerald-500/25 bg-[#111115] hover:border-emerald-400/45">
                             <button
                               type="button"
                               onClick={() =>
@@ -875,7 +875,7 @@ export default function CodeUpdatesView({
                             </button>
 
                             {isWorkingOpen && (
-                              <div className="px-4 pb-3.5 pt-2.5 border-t border-white/[0.06] flex flex-col gap-2 bg-[#0a0a0d]/80">
+                              <div className="px-4 pb-3.5 pt-2.5 border-t border-white/[0.06] flex flex-col gap-2 bg-[#09090c]/80">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                                   {shownWorkingFiles.map((wf) => {
                                     const meta = surfaceMeta(wf.surface);
@@ -939,7 +939,7 @@ export default function CodeUpdatesView({
                                         [grp.dateKey]: !prev[grp.dateKey],
                                       }))
                                     }
-                                    className="neu-btn w-full py-1.5 px-3 rounded-lg bg-[#0e1514] border border-emerald-500/25 hover:border-emerald-400/45 text-[11px] font-mono font-semibold text-emerald-200 hover:text-white transition-colors cursor-pointer"
+                                    className="neu-btn w-full py-1.5 px-3 rounded-lg bg-[#111115] border border-emerald-500/25 hover:border-emerald-400/45 text-[11px] font-mono font-semibold text-emerald-200 hover:text-white transition-colors cursor-pointer"
                                   >
                                     {isWorkingExpanded
                                       ? `Show top ${DEFAULT_VISIBLE_WORKING_FILES} modified files ▴`
@@ -1031,7 +1031,7 @@ export default function CodeUpdatesView({
 
                             {/* Collapsible Changed Files Accordion (exact ChangelogView Improvements box style!) */}
                             {c.files.length > 0 && (
-                              <div className="rounded-xl border transition-colors overflow-hidden border-sky-400/25 bg-[#0f141c] hover:border-sky-400/45">
+                              <div className="rounded-xl border transition-colors overflow-hidden border-sky-400/25 bg-[#151519] hover:border-sky-400/45">
                                 <button
                                   type="button"
                                   onClick={() =>
@@ -1054,7 +1054,7 @@ export default function CodeUpdatesView({
                                 </button>
 
                                 {isOpen && (
-                                  <div className="px-4 pb-3.5 pt-2.5 border-t border-white/[0.06] bg-[#0a0a0d]/80">
+                                  <div className="px-4 pb-3.5 pt-2.5 border-t border-white/[0.06] bg-[#09090c]/80">
                                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-1.5 max-h-72 overflow-y-auto pr-1 custom-scrollbar">
                                       {c.files.map((f) => {
                                         const fm = surfaceMeta(f.surface);

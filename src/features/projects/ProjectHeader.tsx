@@ -66,7 +66,7 @@ export default function ProjectHeader({
           )}
           <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-[#16161c] border border-white/[0.08] text-zinc-400 font-medium">Soul Workspace</span>
           <span className="text-zinc-600 font-bold px-0.5" aria-hidden="true">›</span>
-          <strong className="neu-tile inline-flex items-center px-2.5 py-1 rounded-full bg-[#1e1e28] border border-white/15 text-white font-semibold truncate">Pillar 1: Projects</strong>
+          <strong className="neu-tile inline-flex items-center px-2.5 py-1 rounded-full bg-[#1c1c21] border border-white/15 text-white font-semibold truncate">Pillar 1: Projects</strong>
         </div>
 
         <div className="neu-tile inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16161c] border border-white/[0.08] text-xs font-semibold text-zinc-200 select-none">

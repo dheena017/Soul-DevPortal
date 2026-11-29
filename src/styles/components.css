@@ -166,7 +166,7 @@
 
 header[role="banner"] {
   position: sticky;
-  background-color: rgba(13, 13, 16, 0.98);
+  background-color: rgba(11, 11, 14, 0.96);
 }
 
 header[role="banner"]::after {
@@ -680,7 +680,7 @@ aside svg.-rotate-90 {
 /* ── Slim Elegant Dark Scrollbars for Sidebar ── */
 .sidebar-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #212126 transparent;
+  scrollbar-color: var(--border) transparent;
 }
 
 .sidebar-scroll::-webkit-scrollbar {
@@ -692,12 +692,12 @@ aside svg.-rotate-90 {
 }
 
 .sidebar-scroll::-webkit-scrollbar-thumb {
-  background: #212126;
+  background: var(--border);
   border-radius: 9999px;
 }
 
 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: #383842;
+  background: #33333d;
 }
 
 .card-flat:hover {
@@ -727,10 +727,10 @@ button:active:not(:disabled),
 
 /* ── Glassmorphism Surface ── */
 .glass-surface {
-  background: rgba(21, 21, 25, 0.85);
+  background: rgba(17, 17, 21, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
 }
 
 /* ── Hidden Horizontal Scrollbar for Swipeable Mobile Tabs ── */

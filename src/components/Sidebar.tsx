@@ -229,7 +229,7 @@ export default function Sidebar({
   return (
     <>
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-[min(86vw,20rem)] sm:w-[336px] h-screen h-[100dvh] bg-[#0d0d10] border-r border-white/[0.08] flex flex-col justify-between portal-sidebar-drawer ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-[min(86vw,20rem)] sm:w-[336px] h-screen h-[100dvh] bg-[#09090c] border-r border-white/[0.08] flex flex-col justify-between portal-sidebar-drawer ${
           menuOpen ? 'translate-x-0 portal-sidebar-open' : '-translate-x-full'
         }`}
         aria-label="Monorepo navigation sidebar"
@@ -300,7 +300,7 @@ export default function Sidebar({
                 ✕
               </button>
             ) : (
-              <kbd className="absolute right-2.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-[#141418] border border-[#24242c] text-zinc-400 pointer-events-none" title="Press / to search">
+              <kbd className="absolute right-2.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-[#151519] border border-[#212126] text-zinc-400 pointer-events-none" title="Press / to search">
                 /
               </kbd>
             )}
@@ -308,28 +308,28 @@ export default function Sidebar({
         </div>
 
         {/* ── Scrollable Navigation ── */}
-        <nav className="flex-1 overflow-y-auto overflow-x-hidden sidebar-scroll px-3 py-3 flex flex-col gap-4 text-xs font-medium" aria-label="Monorepo navigation">
+        <nav className="flex-1 overflow-y-auto overflow-x-hidden sidebar-scroll px-3 py-2.5 flex flex-col gap-3 text-xs font-medium" aria-label="Monorepo navigation">
           {/* Top Global Hubs & Tools */}
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-0.5">
             <button
               type="button"
               aria-current={isActive('profile') ? 'page' : undefined}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
                 isActive('profile')
-                  ? 'bg-white/[0.08] text-white font-semibold border border-white/15 neu-tile'
+                  ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
                   : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
               onClick={() => onNavigate('profile')}
               title="Developer Profile & Workspace Preferences (Ctrl+0)"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="text-base" aria-hidden="true">👤</span>
-                <span className="truncate font-semibold text-zinc-100">Developer Profile</span>
+                <span className="text-sm" aria-hidden="true">👤</span>
+                <span className="truncate font-medium text-zinc-200">Developer Profile</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold border ${
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                 isActive('profile')
-                  ? 'bg-sky-500/15 text-sky-300 border-sky-400/35 font-bold'
-                  : 'bg-white/[0.04] text-zinc-400 border-white/[0.08]'
+                  ? 'bg-sky-500/15 text-sky-300 border border-sky-400/35 font-bold'
+                  : 'text-zinc-500'
               }`}>
                 Ctrl+0
               </span>
@@ -338,21 +338,21 @@ export default function Sidebar({
             <button
               type="button"
               aria-current={isActive('overview') ? 'page' : undefined}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
                 isActive('overview')
-                  ? 'bg-white/[0.08] text-white font-semibold border border-white/15 neu-tile'
+                  ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
                   : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
               onClick={() => onNavigate('overview')}
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="text-base" aria-hidden="true">🏠</span>
-                <span className="truncate font-semibold text-zinc-100">Workspace Overview</span>
+                <span className="text-sm" aria-hidden="true">🏠</span>
+                <span className="truncate font-medium text-zinc-200">Workspace Overview</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold border ${
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                 isActive('overview')
-                  ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30 font-bold'
-                  : 'bg-white/[0.04] text-zinc-400 border-white/[0.08]'
+                  ? 'bg-sky-500/15 text-sky-300 border border-sky-400/35 font-bold'
+                  : 'text-zinc-500'
               }`}>
                 Hub
               </span>
@@ -361,9 +361,9 @@ export default function Sidebar({
             <button
               type="button"
               aria-current={['changelog', 'catalog', 'portfolio', 'showcase'].includes(active) ? 'page' : undefined}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
                 ['changelog', 'catalog', 'portfolio', 'showcase'].includes(active)
-                  ? 'bg-white/[0.08] text-white font-semibold border border-white/15 neu-tile'
+                  ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
                   : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
               onClick={() => {
@@ -373,13 +373,13 @@ export default function Sidebar({
               title="Open Workspace Changelog in New Tab / Separate Panel"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="text-base" aria-hidden="true">🧾</span>
-                <span className="truncate font-semibold text-zinc-100">Changelog</span>
+                <span className="text-sm" aria-hidden="true">🧾</span>
+                <span className="truncate font-medium text-zinc-200">Changelog</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold border ${
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                 ['changelog', 'catalog', 'portfolio', 'showcase'].includes(active)
-                  ? 'bg-sky-500/15 text-sky-300 border-sky-400/35 font-bold'
-                  : 'bg-white/[0.04] text-zinc-400 border-white/[0.08]'
+                  ? 'bg-sky-500/15 text-sky-300 border border-sky-400/35 font-bold'
+                  : 'text-zinc-500'
               }`}>
                 New Tab ↗
               </span>
@@ -388,22 +388,22 @@ export default function Sidebar({
             <button
               type="button"
               aria-current={['code-updates', 'codebase-updates', 'git-updates', 'updates'].includes(active) ? 'page' : undefined}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
                 ['code-updates', 'codebase-updates', 'git-updates', 'updates'].includes(active)
-                  ? 'bg-white/[0.08] text-white font-semibold border border-white/15 neu-tile'
+                  ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
                   : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
               onClick={() => onNavigate('code-updates')}
               title="Automatic git & workspace file updates grouped by date"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="text-base" aria-hidden="true">🧬</span>
-                <span className="truncate font-semibold text-zinc-100">Codebase Updates</span>
+                <span className="text-sm" aria-hidden="true">🧬</span>
+                <span className="truncate font-medium text-zinc-200">Codebase Updates</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold border ${
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                 ['code-updates', 'codebase-updates', 'git-updates', 'updates'].includes(active)
-                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35 font-bold'
-                  : 'bg-white/[0.04] text-zinc-400 border-white/[0.08]'
+                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold'
+                  : 'text-zinc-500'
               }`}>
                 Auto
               </span>
@@ -412,9 +412,9 @@ export default function Sidebar({
             <button
               type="button"
               aria-current={isActive('terminal') ? 'page' : undefined}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
                 isActive('terminal')
-                  ? 'bg-white/[0.08] text-white font-semibold border border-white/15 neu-tile'
+                  ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
                   : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
               onClick={() => onNavigate('terminal')}
@@ -422,12 +422,12 @@ export default function Sidebar({
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="font-mono text-xs font-bold text-emerald-400" aria-hidden="true">&gt;_</span>
-                <span className="truncate font-semibold text-zinc-100">Terminal</span>
+                <span className="truncate font-medium text-zinc-200">Terminal</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold border ${
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                 isActive('terminal')
-                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35 font-bold'
-                  : 'bg-white/[0.04] text-zinc-400 border-white/[0.08]'
+                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold'
+                  : 'text-zinc-500'
               }`}>
                 Ctrl+`
               </span>
@@ -436,21 +436,21 @@ export default function Sidebar({
             <button
               type="button"
               aria-current={(isActive('scripts') || isActive('commands') || isActive('runners')) ? 'page' : undefined}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
                 (isActive('scripts') || isActive('commands') || isActive('runners'))
-                  ? 'bg-white/[0.08] text-white font-semibold border border-white/15 neu-tile'
+                  ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
                   : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
               onClick={() => onNavigate('scripts')}
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="text-base" aria-hidden="true">⚡</span>
-                <span className="truncate font-semibold text-zinc-100">Scripts &amp; Runners</span>
+                <span className="text-sm" aria-hidden="true">⚡</span>
+                <span className="truncate font-medium text-zinc-200">Scripts &amp; Runners</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold border ${
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                 (isActive('scripts') || isActive('commands') || isActive('runners'))
-                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/30 font-bold'
-                  : 'bg-white/[0.04] text-zinc-400 border-white/[0.08]'
+                  ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold'
+                  : 'text-zinc-500'
               }`}>
                 15
               </span>
@@ -459,9 +459,9 @@ export default function Sidebar({
             <button
               type="button"
               aria-current={(isActive('computer') || isActive('system')) ? 'page' : undefined}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
                 (isActive('computer') || isActive('system'))
-                  ? 'bg-white/[0.08] text-white font-semibold border border-white/15 neu-tile'
+                  ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
                   : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
               onClick={() => onNavigate('computer')}
@@ -481,20 +481,20 @@ export default function Sidebar({
                   <line x1="8" y1="21" x2="16" y2="21" />
                   <line x1="12" y1="17" x2="12" y2="21" />
                 </svg>
-                <span className="truncate font-semibold text-zinc-100">Computer &amp; Performance</span>
+                <span className="truncate font-medium text-zinc-200">Computer &amp; Performance</span>
               </div>
               <span
-                className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold border ${
+                className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                   (isActive('computer') || isActive('system'))
-                    ? 'bg-sky-500/15 text-sky-300 border-sky-400/35 font-bold'
-                    : 'bg-white/[0.04] text-zinc-400 border-white/[0.08]'
+                    ? 'bg-sky-500/15 text-sky-300 border border-sky-400/35 font-bold'
+                    : 'text-zinc-500'
                 }`}
               >
                 Live
               </span>
             </button>
 
-            <div className="pt-2 pb-1 px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">
+            <div className="pt-2 pb-0.5 px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">
               Everyday Workspace
             </div>
 
@@ -503,18 +503,22 @@ export default function Sidebar({
                 <button
                   type="button"
                   aria-current={isEverydayRoute(active) ? 'page' : undefined}
-                  className={`neu-btn flex-1 flex items-center justify-between px-3 py-2 rounded-xl transition-colors ${
+                  className={`flex-1 flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-colors ${
                     isEverydayRoute(active)
-                      ? 'bg-white/[0.08] text-white font-semibold border border-white/15'
+                      ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
                       : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
                   }`}
                   onClick={() => onNavigate('everyday')}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="text-base" aria-hidden="true">🧰</span>
-                    <span className="truncate font-semibold text-zinc-100">Everyday Utilities</span>
+                    <span className="text-sm" aria-hidden="true">🧰</span>
+                    <span className="truncate font-medium text-zinc-200">Everyday Utilities</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                    isEverydayRoute(active)
+                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 font-bold'
+                      : 'text-zinc-500'
+                  }`}>
                     {EVERYDAY_TABS.length} Tabs
                   </span>
                 </button>
@@ -522,7 +526,7 @@ export default function Sidebar({
                   type="button"
                   onClick={() => toggleSection('everyday')}
                   aria-label="Toggle Everyday Utilities tabs"
-                  className="w-8 h-9 rounded-xl bg-transparent hover:bg-white/[0.06] text-zinc-400 hover:text-white flex items-center justify-center text-xs cursor-pointer shrink-0"
+                  className="w-7 h-7 rounded-lg bg-transparent hover:bg-white/[0.06] text-zinc-400 hover:text-white flex items-center justify-center text-xs cursor-pointer shrink-0"
                 >
                   {(!collapsedSections.everyday || isEverydayRoute(active) || isFiltering) ? '▾' : '▸'}
                 </button>
@@ -613,11 +617,11 @@ export default function Sidebar({
                   <button
                     type="button"
                     aria-current={isProjectsMainActive ? 'page' : undefined}
-                    className={`flex-1 flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
+                    className={`flex-1 flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
                       isProjectsMainActive
-                        ? 'bg-white/[0.08] text-white font-bold border border-white/15 neu-tile'
+                        ? 'bg-white/[0.08] text-white font-bold border border-white/[0.12] neu-tile'
                         : isProjectsChildActive
-                        ? 'text-white font-semibold bg-white/[0.03] border border-white/[0.08]'
+                        ? 'text-white font-semibold bg-white/[0.04] border border-white/[0.08]'
                         : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
                     }`}
                     onClick={() => {
@@ -975,7 +979,7 @@ export default function Sidebar({
 
           {/* Empty Search Feedback */}
           {isFiltering && totalMatches === 0 && (
-            <div className="neu-inset flex flex-col items-center justify-center p-6 text-center rounded-xl bg-[#0d0d10] border border-white/[0.08] gap-2 mt-2">
+            <div className="neu-inset flex flex-col items-center justify-center p-6 text-center rounded-xl bg-[#09090c] border border-white/[0.08] gap-2 mt-2">
               <span className="text-xl" aria-hidden="true">🔍</span>
               <p className="text-xs text-zinc-300">No matches found for &ldquo;{commonFilter}&rdquo;</p>
               <button
@@ -1020,8 +1024,8 @@ export default function Sidebar({
           <div
             className={`neu-tile inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-[11px] font-mono border shrink-0 transition-all ${
               isBackendLive
-                ? 'bg-[#13151b] border-emerald-500/30 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.16)]'
-                : 'bg-[#13151b] border-white/[0.08] text-zinc-400'
+                ? 'bg-[#151519] border-emerald-500/30 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.16)]'
+                : 'bg-[#151519] border-white/[0.08] text-zinc-400'
             }`}
             title={
               isBackendLive

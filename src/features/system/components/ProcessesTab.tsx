@@ -593,7 +593,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
           <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#0e0e12] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+                <tr className="border-b border-white/[0.06] bg-[#09090c] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
                   <th className="py-2.5 pl-4 pr-2 w-10 text-center">+</th>
                   <th className="py-2.5 px-2 w-8 text-center">★</th>
                   <th className="py-2.5 px-3">PID / PPID</th>
@@ -683,18 +683,18 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                         </td>
                         <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs text-zinc-300">{proc.threads}</td>
                         <td className="py-2.5 pl-3 pr-5 text-right">
-                          <span className="px-2 py-0.5 rounded bg-[#181820] border border-white/[0.08] text-[10px] font-mono text-zinc-300">
+                          <span className="px-2 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-[10px] font-mono text-zinc-300">
                             {proc.status}
                           </span>
                         </td>
                       </tr>
 
                       {isOpen && (
-                        <tr className="bg-[#0b0b0f]">
+                        <tr className="bg-[#09090c]">
                           <td colSpan={9} className="p-4 border-t border-sky-400/15">
                             <div className="flex flex-col gap-3 text-xs sys-drawer-open">
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Identity &amp; Process Tree
                                   </span>
@@ -710,7 +710,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                                   )}
                                 </div>
 
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Listeners &amp; Disk I/O Footprint
                                   </span>
@@ -733,7 +733,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                                   </span>
                                 </div>
 
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <div className="flex items-center justify-between gap-2">
                                     <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                       Command Line (Redacted)
@@ -746,7 +746,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                                 </div>
                               </div>
 
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div className="flex flex-col gap-0.5 min-w-0">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Executable Image Path
@@ -823,7 +823,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#0e0e12] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+                <tr className="border-b border-white/[0.06] bg-[#09090c] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
                   <th className="py-2.5 pl-4 pr-2 w-10 text-center">+</th>
                   <th className="py-2.5 px-3">Port</th>
                   <th className="py-2.5 px-3">Protocol</th>
@@ -855,7 +855,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                         </td>
                         <td className="py-2.5 px-3 font-mono tabular-nums font-bold text-white">:{item.port}</td>
                         <td className="py-2.5 px-3">
-                          <span className="px-2 py-0.5 rounded bg-[#181820] border border-white/[0.08] text-[10px] font-mono text-zinc-300">
+                          <span className="px-2 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-[10px] font-mono text-zinc-300">
                             {item.protocol} {item.family ? `· ${item.family}` : ''}
                           </span>
                         </td>
@@ -866,7 +866,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                                 ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
                                 : item.isWorkspaceApp
                                   ? 'bg-sky-500/15 border-sky-400/35 text-sky-300'
-                                  : 'bg-[#181820] border-white/[0.1] text-zinc-200'
+                                  : 'bg-[#16161c] border-white/[0.1] text-zinc-200'
                             }`}
                           >
                             {item.serviceLabel}
@@ -892,10 +892,10 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                         <td className="py-2.5 pl-3 pr-5 text-right font-mono text-zinc-300">{item.address}</td>
                       </tr>
                       {isOpen && (
-                        <tr className="bg-[#0b0b0f]">
+                        <tr className="bg-[#09090c]">
                           <td colSpan={7} className="p-4 border-t border-emerald-400/15">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                   Owning Process &amp; Memory
                                 </span>
@@ -907,7 +907,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                                 </span>
                               </div>
 
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                   Binding &amp; Exposure Posture
                                 </span>
@@ -923,7 +923,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                                 </span>
                               </div>
 
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                 <div className="flex items-center justify-between gap-2">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Owning Image Path
@@ -960,7 +960,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#0e0e12] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+                <tr className="border-b border-white/[0.06] bg-[#09090c] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
                   <th className="py-2.5 pl-4 pr-2 w-10 text-center">+</th>
                   <th className="py-2.5 px-3">Owning Process</th>
                   <th className="py-2.5 px-3">Local Socket</th>
@@ -1028,16 +1028,16 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                         </td>
                       </tr>
                       {isOpen && (
-                        <tr className="bg-[#0b0b0f]">
+                        <tr className="bg-[#09090c]">
                           <td colSpan={6} className="p-4 border-t border-amber-400/15">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Local Socket</span>
                                 <code className="font-mono text-white">
                                   {conn.localAddress}:{conn.localPort} ({conn.protocol})
                                 </code>
                               </div>
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                 <div className="flex items-center justify-between gap-2">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Remote Endpoint</span>
                                   <CopyButton text={`${conn.remoteAddress}:${conn.remotePort}`} label="Copy" copiedLabel="Copied" />
@@ -1046,7 +1046,7 @@ export default function ProcessesTab({ live }: ProcessesTabProps) {
                                   {conn.remoteAddress}:{conn.remotePort} · {conn.remoteScope}
                                 </code>
                               </div>
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Process Binary</span>
                                 <code className="font-mono text-zinc-200 break-all">
                                   {conn.exePath || 'Closed PID / Kernel Socket Tear-Down'}

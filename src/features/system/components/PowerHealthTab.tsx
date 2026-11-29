@@ -47,7 +47,7 @@ export default function PowerHealthTab({ specs, live, historyWindowSec = 60 }: P
             <span className="text-[10px] font-mono uppercase tracking-wider opacity-80">Live Diagnostic Posture</span>
             <h2 className="text-lg font-extrabold text-white">{posture.label}</h2>
           </div>
-          <span className="px-3 py-1 rounded-lg bg-[#0d0d11] border border-white/[0.1] text-xs font-mono tabular-nums text-zinc-200">
+          <span className="px-3 py-1 rounded-lg bg-[#111115] border border-white/[0.1] text-xs font-mono tabular-nums text-zinc-200">
             System Uptime: {formatUptime(live.uptimeSeconds)}
           </span>
         </div>
@@ -56,7 +56,7 @@ export default function PowerHealthTab({ specs, live, historyWindowSec = 60 }: P
           {posture.reasons.map((r, i) => (
             <span
               key={i}
-              className="px-3 py-1.5 rounded-xl bg-[#0d0d11]/85 border border-white/[0.08] text-xs text-zinc-200"
+              className="px-3 py-1.5 rounded-xl bg-[#111115]/85 border border-white/[0.08] text-xs text-zinc-200"
             >
               {r}
             </span>
@@ -251,7 +251,7 @@ export default function PowerHealthTab({ specs, live, historyWindowSec = 60 }: P
                     )}
                   </div>
                   {batStatic?.healthPercent !== null && batStatic?.healthPercent !== undefined && (
-                    <div className="neu-inset w-full h-2 rounded-full bg-[#0a0a0e] border border-white/[0.06] overflow-hidden">
+                    <div className="neu-inset w-full h-2 rounded-full bg-[#09090c] border border-white/[0.06] overflow-hidden">
                       <div
                         className={`h-full rounded-full sys-bar-shimmer transition-all duration-500 ${
                           batStatic.healthPercent >= 80 ? 'bg-emerald-400' : batStatic.healthPercent >= 60 ? 'bg-amber-400' : 'bg-rose-500'

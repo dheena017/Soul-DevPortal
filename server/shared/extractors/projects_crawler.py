@@ -35,19 +35,20 @@ def _crawl_single_project(proj_dir: Path, idx: int, registry: Dict[str, Any]) ->
     meta = read_json_manifest(proj_dir / "metadata.json")
     pkg = read_json_manifest(proj_dir / "package.json")
 
-    fe_port = spec.get("frontend_port") or (5173 + idx)
-    be_port = spec.get("backend_port") or (8000 + idx)
+    fe_port = spec["frontend_port"] if "frontend_port" in spec else (5173 + idx)
+    has_server_dir = (proj_dir / "server").is_dir()
+    be_port = spec["backend_port"] if "backend_port" in spec else ((8000 + idx) if has_server_dir else None)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         fe_future = pool.submit(is_port_live, fe_port)
-        be_future = pool.submit(is_port_live, be_port)
+        be_future = pool.submit(is_port_live, be_port) if be_port else None
         fe_live = fe_future.result()
-        be_live = be_future.result()
+        be_live = be_future.result() if be_future else False
 
     title = spec.get("title") or meta.get("name") or pid.replace("-", " ").title()
     description = meta.get("description") or spec.get("description", "")
     framework = spec.get("framework") or "React 19 + Vite 8 + Tailwind CSS v4"
-    db_info = spec.get("db_info") or f"SQLite (server/data/{pid}.db)"
+    db_info = spec.get("db_info") or (f"SQLite (server/data/{pid}.db)" if has_server_dir else "Client-Only SPA")
     ai_engine = meta.get("aiEngine") or spec.get("ai_engine") or "N/A"
     version = pkg.get("version") or meta.get("version") or "0.0.0"
 

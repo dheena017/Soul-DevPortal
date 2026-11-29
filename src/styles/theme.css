@@ -8,17 +8,20 @@
 @source "../**/*.{js,ts,jsx,tsx}";
 
 :root {
-  /* ── Core Dark Palette ── */
+  /* ── Core Obsidian Dark Palette ── */
   --page-bg: #070708;
+  --surface-inset: #09090c;
+  --surface-card: #111115;
   --surface: #151519;
-  --surface-raised: #1c1c21;
-  --surface-hover: #212126;
-  --surface-active: #262629;
+  --surface-raised: #16161c;
+  --surface-hover: #1c1c21;
+  --surface-active: #212126;
 
   /* ── Borders ── */
   --border: #212126;
-  --border-subtle: #19191d;
-  --border-muted: #19191d;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-muted: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.14);
   --border-active: #ffffff;
 
   /* ── Typography Colors ── */
@@ -27,13 +30,13 @@
   --text-muted: #98989a;
 
   /* ── Accent & Pillar Colors ── */
-  --accent-sky: #ffffff;
-  --accent-neutral: #ffffff;
+  --accent-sky: #38bdf8;
+  --accent-indigo: #818cf8;
+  --accent-purple: #a855f7;
   --accent-emerald: #10b981;
   --accent-amber: #f59e0b;
-  --accent-purple: #a855f7;
   --accent-rose: #ef4444;
-  --accent-indigo: #ffffff;
+  --accent-neutral: #ffffff;
 
   /* ── Radii (matches Tailwind CSS v4 standard sharp scale) ── */
   --radius-xs: 0.125rem;
@@ -70,12 +73,12 @@ body {
 
 /* ── Selection & Focus ── */
 ::selection {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(56, 189, 248, 0.24);
   color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid #555555;
+  outline: 2px solid rgba(56, 189, 248, 0.55);
   outline-offset: 2px;
 }
 
@@ -86,16 +89,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #070708;
+  background: var(--page-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #212126;
+  background: var(--border);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #383842;
+  background: #33333d;
 }
 
 /* ── Custom Scrollbar Utility ── */
@@ -113,10 +116,10 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #2b2d3a;
+  background: var(--border);
   border-radius: 9999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #434659;
+  background: #33333d;
 }

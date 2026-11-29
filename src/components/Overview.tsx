@@ -9,7 +9,7 @@ import { PACKAGE_METADATA_MAP } from '../features/packages/packagesConstants';
 import { DOCUMENTATION_GUIDES_REGISTRY } from '../features/docs/docsConstants';
 import { PROJECT_LOGOS, PROJECT_BRAND_MAP, formatProjectTitle } from '../features/projects/projectsConstants';
 import { EVERYDAY_TABS } from '../features/everyday/everydayTabsRegistry';
-import { HeroArtworkBackdrop, ProjectLogoFleetStrip, ProjectLogoImage } from './PortalVisuals';
+import { HeroArtworkBackdrop, ProjectLogoImage } from './PortalVisuals';
 import { openChangelogPanel } from '../utils/openStandalonePanel';
 
 function getPackageInstallCommand(pkg: PackageData): string {
@@ -86,7 +86,7 @@ export default function Overview({
             <div className="flex items-center gap-2 text-xs">
               <span className="neu-tile inline-flex items-center px-3 py-1.5 rounded-full bg-[#16161c] border border-white/[0.08] text-zinc-300 font-medium">Soul Workspace</span>
               <span className="text-zinc-600 font-bold px-0.5" aria-hidden="true">›</span>
-              <strong className="neu-tile inline-flex items-center px-3 py-1.5 rounded-full bg-[#1a1a22] border border-white/15 text-white font-semibold">Overview Dashboard</strong>
+              <strong className="neu-tile inline-flex items-center px-3 py-1.5 rounded-full bg-[#1c1c21] border border-white/15 text-white font-semibold">Overview Dashboard</strong>
             </div>
 
             <div className="neu-tile inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16161c] border border-white/[0.1] text-xs font-semibold text-zinc-200 select-none">
@@ -102,7 +102,7 @@ export default function Overview({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Soul Workspace Developer Portal</h1>
-                <span className="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold tracking-wider uppercase bg-[#181820] border border-white/[0.1] text-zinc-200">
+                <span className="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold tracking-wider uppercase bg-[#16161c] border border-white/[0.1] text-zinc-200">
                   Enterprise Monorepo
                 </span>
               </div>
@@ -163,11 +163,6 @@ export default function Overview({
               <span className="text-xs font-semibold text-zinc-300 mt-0.5">Port Collisions</span>
             </div>
           </div>
-
-          <ProjectLogoFleetStrip
-            projects={projects}
-            onSelectProject={(projectId) => onNavigate(`projects/${projectId}`)}
-          />
         </div>
       </header>
 
@@ -187,7 +182,7 @@ export default function Overview({
                 <span className="w-12 h-12 rounded-xl neu-inset bg-[#16161c]/90 border border-white/[0.1] flex items-center justify-center text-2xl portal-emblem-hover">
                   💻
                 </span>
-                <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#181820]/90 border border-white/[0.1] text-zinc-200">
+                <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#16161c]/90 border border-white/[0.1] text-zinc-200">
                   Pillar 1
                 </span>
               </div>
@@ -217,7 +212,7 @@ export default function Overview({
                 <span className="w-12 h-12 rounded-xl neu-inset bg-[#16161c]/90 border border-white/[0.1] flex items-center justify-center text-2xl portal-emblem-hover">
                   📦
                 </span>
-                <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#181820]/90 border border-white/[0.1] text-zinc-200">
+                <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#16161c]/90 border border-white/[0.1] text-zinc-200">
                   Pillar 2
                 </span>
               </div>
@@ -247,7 +242,7 @@ export default function Overview({
                 <span className="w-12 h-12 rounded-xl neu-inset bg-[#16161c]/90 border border-white/[0.1] flex items-center justify-center text-2xl portal-emblem-hover">
                   📚
                 </span>
-                <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#181820]/90 border border-white/[0.1] text-zinc-200">
+                <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#16161c]/90 border border-white/[0.1] text-zinc-200">
                   Pillar 3
                 </span>
               </div>
@@ -332,15 +327,15 @@ export default function Overview({
 
       {/* ── Tab 1: Integrated Consumer Applications ── */}
       {activeTab === 'apps' && projects && projects.length > 0 && (
-        <section key="tab-apps" className="w-full flex flex-col gap-4 tab-content-animate" aria-label="Integrated monorepo applications">
-          <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
-            <div className="flex flex-col gap-0.5">
+        <section key="tab-apps" className="w-full flex flex-col gap-4 tab-content-animate min-w-0" aria-label="Integrated monorepo applications">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/[0.06]">
+            <div className="flex flex-col gap-0.5 min-w-0">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400">PILLAR 1: APPLICATIONS</span>
               <h2 className="text-lg font-bold text-white">Integrated Consumer Applications</h2>
             </div>
             <button
               type="button"
-              className="neu-btn group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#16161c] border border-white/[0.1] text-zinc-200 hover:text-white hover:border-white/[0.2] hover:bg-white/[0.06] transition-all cursor-pointer"
+              className="neu-btn group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#16161c] border border-white/[0.1] text-zinc-200 hover:text-white hover:border-white/[0.2] hover:bg-white/[0.06] transition-all cursor-pointer shrink-0"
               onClick={() => onNavigate('projects')}
             >
               <span>View all {projects.length} apps &amp; ports</span>
@@ -348,31 +343,33 @@ export default function Overview({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 portal-grid-stagger">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 portal-grid-stagger min-w-0">
             {previewProjects.map((p) => {
               const brand = PROJECT_BRAND_MAP[p.id];
               const displayTitle = formatProjectTitle(p.id, p.title);
               const logoSrc = p.logo || PROJECT_LOGOS[p.id];
               const hasAi = Boolean(p.aiEngine && p.aiEngine !== 'N/A');
               const aiSummary = hasAi ? p.aiEngine!.split('+')[0].trim() : null;
+              const emblemColor = brand?.themeColor || '#38bdf8';
+              const emblemBg = brand?.accentBg || 'rgba(56, 189, 248, 0.1)';
 
               return (
                 <div
                   key={p.id}
-                  className="group flex flex-col justify-between p-5 rounded-2xl neu-card neu-card-interactive bg-[#121216] border border-white/[0.08] cursor-pointer gap-4 h-full portal-card-hover"
+                  className="group flex flex-col justify-between p-5 rounded-2xl neu-card neu-card-interactive bg-[#121216] border border-white/[0.08] cursor-pointer gap-4 h-full min-w-0 portal-card-hover"
                   onClick={() => onNavigate(`projects/${p.id}`)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => { if (e.key === 'Enter') onNavigate(`projects/${p.id}`); }}
                 >
-                  <div className="flex flex-col gap-3.5">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex flex-col gap-3.5 flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-3 min-w-0">
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
                         <div
                           className="neu-inset w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border overflow-hidden portal-emblem-hover"
                           style={{
-                            borderColor: brand ? `${brand.themeColor}33` : undefined,
-                            background: brand ? brand.accentBg : undefined,
+                            borderColor: `${emblemColor}33`,
+                            background: emblemBg,
                           }}
                         >
                           <ProjectLogoImage
@@ -383,13 +380,13 @@ export default function Overview({
                             fallbackClassName="text-base"
                           />
                         </div>
-                        <div className="flex flex-col min-w-0">
+                        <div className="flex flex-col min-w-0 flex-1">
                           <strong className="text-sm font-bold text-white group-hover:text-white transition-colors truncate">
                             {displayTitle}
                           </strong>
-                          <div className="flex items-center gap-1.5">
-                            <code className="text-[11px] font-mono text-zinc-400">{p.id}</code>
-                            {brand?.tag && <span className="text-[10px] font-mono text-zinc-500">· {brand.tag}</span>}
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <code className="text-[11px] font-mono text-zinc-400 truncate">{p.id}</code>
+                            {brand?.tag && <span className="text-[10px] font-mono text-zinc-500 truncate">· {brand.tag}</span>}
                           </div>
                         </div>
                       </div>
@@ -416,18 +413,18 @@ export default function Overview({
                       </div>
                     </div>
 
-                    <div className="neu-inset flex flex-col gap-2 p-3 rounded-xl bg-[#09090c] border border-white/[0.08] text-xs">
-                      <div className="flex items-center gap-2 text-zinc-300">
-                        <span className="text-zinc-500">⚡</span>
+                    <div className="neu-inset flex flex-col justify-start gap-2 p-3 rounded-xl bg-[#09090c] border border-white/[0.08] text-xs flex-1 min-w-0">
+                      <div className="flex items-center gap-2 text-zinc-300 min-w-0">
+                        <span className="text-zinc-500 shrink-0">⚡</span>
                         <span className="truncate">{p.framework || 'React 19 + Vite 8 + Tailwind v4'}</span>
                       </div>
-                      <div className="flex items-center gap-2 text-zinc-300">
-                        <span className="text-zinc-500">🗄️</span>
+                      <div className="flex items-center gap-2 text-zinc-300 min-w-0">
+                        <span className="text-zinc-500 shrink-0">🗄️</span>
                         <span className="truncate">{p.dbInfo || 'SQLite datastore'}</span>
                       </div>
                       {hasAi && (
-                        <div className="flex items-center gap-2 text-zinc-200 font-medium">
-                          <span>✨</span>
+                        <div className="flex items-center gap-2 text-zinc-200 font-medium min-w-0">
+                          <span className="shrink-0">✨</span>
                           <span className="truncate">{aiSummary}</span>
                         </div>
                       )}
@@ -666,7 +663,7 @@ export default function Overview({
                 key={tab.id}
                 type="button"
                 onClick={() => onNavigate(tab.id === 'overview' ? 'everyday' : `everyday/${tab.id}`)}
-                className="p-3 rounded-xl neu-tile bg-[#0b0c10] border border-white/[0.07] hover:border-emerald-400/35 text-left transition-all cursor-pointer flex flex-col gap-1"
+                className="p-3 rounded-xl neu-tile bg-[#09090c] border border-white/[0.07] hover:border-emerald-400/35 text-left transition-all cursor-pointer flex flex-col gap-1"
               >
                 <span className="text-lg">{tab.icon}</span>
                 <span className="text-xs font-bold text-white leading-snug">{tab.label}</span>

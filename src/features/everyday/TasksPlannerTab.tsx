@@ -966,14 +966,14 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
         }}
         className={`neu-card rounded-2xl border p-4 transition-colors ${
           isFocusing
-            ? 'bg-[#131622] border-emerald-400/45'
+            ? 'bg-[#111115] border-emerald-400/45'
             : isSelected
-            ? 'bg-[#131622] border-sky-400/50'
+            ? 'bg-[#111115] border-sky-400/50'
             : task.done
-            ? 'bg-[#0e0f13]/80 border-white/[0.05] opacity-75'
+            ? 'bg-[#09090c]/80 border-white/[0.05] opacity-75'
             : status === 'doing'
-            ? 'bg-[#131622] border-sky-400/30'
-            : 'bg-[#121319] border-white/[0.09] hover:border-white/[0.18]'
+            ? 'bg-[#111115] border-sky-400/30'
+            : 'bg-[#111115] border-white/[0.09] hover:border-white/[0.18]'
         } ${layout === 'board' ? 'cursor-grab active:cursor-grabbing' : ''}`}
       >
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -995,7 +995,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
                 task.done
                   ? 'bg-emerald-400 border-emerald-400 text-zinc-950 font-extrabold'
-                  : 'bg-[#090a0e] border-white/25 hover:border-sky-400'
+                  : 'bg-[#09090c] border-white/25 hover:border-sky-400'
               }`}
             >
               {task.done && <span className="text-xs">✓</span>}
@@ -1013,7 +1013,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                     if (e.key === 'Escape') setInlineEditingId(null);
                   }}
                   autoFocus
-                  className="w-full px-2.5 py-1 rounded-lg bg-[#08090c] border border-sky-400/50 text-sm text-white focus:outline-none"
+                  className="w-full px-2.5 py-1 rounded-lg bg-[#09090c] border border-sky-400/50 text-sm text-white focus:outline-none"
                 />
               ) : (
                 <div className="flex items-start gap-1.5 min-w-0">
@@ -1125,7 +1125,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                   className={`px-2 py-1.5 rounded-lg border text-[11px] font-mono cursor-pointer ${
                     isFocusing
                       ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200 font-bold'
-                      : 'bg-[#181922] border-white/[0.08] text-emerald-300 hover:border-emerald-400/40'
+                      : 'bg-[#16161c] border-white/[0.08] text-emerald-300 hover:border-emerald-400/40'
                   }`}
                   title={isFocusing ? 'Stop focus timer' : 'Start live focus timer for this task'}
                 >
@@ -1137,7 +1137,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                   className={`px-2 py-1.5 rounded-lg border text-[11px] font-mono cursor-pointer ${
                     status === 'doing'
                       ? 'bg-sky-500/20 border-sky-400/40 text-sky-200 font-bold'
-                      : 'bg-[#181922] border-white/[0.08] text-zinc-400 hover:text-white'
+                      : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-white'
                   }`}
                   title="Mark as In Progress"
                 >
@@ -1146,7 +1146,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 <button
                   type="button"
                   onClick={() => snoozeTask(task.id, 1)}
-                  className="px-2 py-1.5 rounded-lg bg-[#181922] border border-white/[0.08] hover:border-amber-400/35 text-[11px] font-mono text-zinc-300 hover:text-amber-200 cursor-pointer"
+                  className="px-2 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-amber-400/35 text-[11px] font-mono text-zinc-300 hover:text-amber-200 cursor-pointer"
                   title="Snooze due date by +1 day"
                 >
                   +1d
@@ -1156,14 +1156,14 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
             <button
               type="button"
               onClick={() => setExpandedId(isExpanded ? null : task.id)}
-              className="px-2.5 py-1.5 rounded-lg bg-[#181922] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-300 hover:text-white cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-300 hover:text-white cursor-pointer"
             >
               {isExpanded ? 'Hide' : `Steps (${task.subtasks.length})`}
             </button>
             <button
               type="button"
               onClick={() => setEditingTaskId(task.id)}
-              className="px-2.5 py-1.5 rounded-lg bg-[#181922] border border-white/[0.08] hover:border-sky-400/40 text-[11px] font-mono text-zinc-200 hover:text-white cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-sky-400/40 text-[11px] font-mono text-zinc-200 hover:text-white cursor-pointer"
               title="Open full task editor"
             >
               Edit
@@ -1221,7 +1221,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                   }
                 }}
                 placeholder="Add sub-step and press Enter..."
-                className="flex-1 h-8 px-3 rounded-lg bg-[#08090c] border border-white/[0.08] text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-sky-400/50"
+                className="flex-1 h-8 px-3 rounded-lg bg-[#09090c] border border-white/[0.08] text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-sky-400/50"
               />
               <button
                 type="button"
@@ -1243,7 +1243,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
       <header
         className={
           embedded
-            ? 'neu-card relative overflow-hidden w-full bg-[#111218] border border-white/[0.09] rounded-2xl p-4 sm:p-5 portal-header-sheen'
+            ? 'neu-card relative overflow-hidden w-full bg-[#111115] border border-white/[0.09] rounded-2xl p-4 sm:p-5 portal-header-sheen'
             : 'neu-card relative overflow-hidden w-full bg-[#111115] border border-white/[0.08] rounded-2xl p-5 sm:p-6 portal-header-sheen'
         }
       >
@@ -1255,7 +1255,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
         <div className="relative z-10 flex flex-col gap-4">
           <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="neu-inset w-10 h-10 rounded-xl bg-[#161722] border border-white/[0.09] flex items-center justify-center text-emerald-300 shrink-0">
+              <div className="neu-inset w-10 h-10 rounded-xl bg-[#16161c] border border-white/[0.09] flex items-center justify-center text-emerald-300 shrink-0">
                 <TaskSvg className="w-5 h-5">
                   <path d="m9 11 3 3L22 4" />
                   <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
@@ -1332,7 +1332,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   showInsights
                     ? 'bg-sky-500/20 border-sky-400/45 text-sky-200 font-bold'
-                    : 'bg-[#161821] border-white/[0.1] hover:border-sky-400/40 text-zinc-200 hover:text-white'
+                    : 'bg-[#16161c] border-white/[0.1] hover:border-sky-400/40 text-zinc-200 hover:text-white'
                 }`}
               >
                 <TaskSvg className="w-3.5 h-3.5 text-sky-300">
@@ -1362,7 +1362,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                   <button
                     type="button"
                     onClick={() => onNavigate('notes')}
-                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#161821] border border-white/[0.1] hover:border-sky-400/40 text-xs font-semibold text-zinc-200 cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#16161c] border border-white/[0.1] hover:border-sky-400/40 text-xs font-semibold text-zinc-200 cursor-pointer whitespace-nowrap"
                   >
                     <TaskSvg className="w-3.5 h-3.5 text-sky-300">
                       <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
@@ -1387,11 +1387,11 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
 
           {/* KPI Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-3.5 border-t border-white/[0.07]">
-            <div className="p-3 rounded-xl bg-[#0b0c10]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
+            <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
               <span className="text-[11px] font-mono text-zinc-400">Active Tasks</span>
               <span className="text-xl font-extrabold font-mono text-white tabular-nums">{stats.pending}</span>
             </div>
-            <div className="p-3 rounded-xl bg-[#0b0c10]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
+            <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
               <span className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400">
                 <TaskSvg className="w-3 h-3 text-amber-300 fill-amber-300">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -1400,23 +1400,23 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               </span>
               <span className="text-xl font-extrabold font-mono text-amber-300 tabular-nums">{stats.starredOpen}</span>
             </div>
-            <div className="p-3 rounded-xl bg-[#0b0c10]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
+            <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
               <span className="text-[11px] font-mono text-zinc-400">Due Today</span>
               <span className="text-xl font-extrabold font-mono text-sky-300 tabular-nums">{stats.dueToday}</span>
             </div>
-            <div className="p-3 rounded-xl bg-[#0b0c10]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
+            <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
               <span className="text-[11px] font-mono text-zinc-400">Overdue</span>
               <span className={`text-xl font-extrabold font-mono tabular-nums ${stats.overdue > 0 ? 'text-rose-300' : 'text-zinc-300'}`}>
                 {stats.overdue}
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-[#0b0c10]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
+            <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
               <span className="text-[11px] font-mono text-zinc-400">Est. Queue Left</span>
               <span className="text-xl font-extrabold font-mono text-purple-300 tabular-nums">
                 {formatMinutes(stats.focusMinsLeft)}
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-[#0b0c10]/90 border border-white/[0.08] flex items-center justify-between gap-2.5">
+            <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex items-center justify-between gap-2.5">
               <div className="flex flex-col justify-between gap-1 min-w-0">
                 <span className="text-[11px] font-mono text-zinc-400">Completion</span>
                 <div className="flex items-baseline gap-2">
@@ -1498,7 +1498,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
       {/* Live Active Task Focus Timer Banner */}
       {focusedTask && (
         <section
-          className="neu-card w-full rounded-2xl bg-[#131622] border border-emerald-400/40 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+          className="neu-card w-full rounded-2xl bg-[#111115] border border-emerald-400/40 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
           aria-label="Active task focus timer"
         >
           <div className="flex flex-col gap-1 min-w-0 flex-1">
@@ -1507,7 +1507,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               <span>{focusRunning ? 'FOCUS TIMER ACTIVE' : 'FOCUS TIMER PAUSED'}</span>
             </div>
             <strong className="text-sm sm:text-base font-extrabold text-white truncate">{focusedTask.title}</strong>
-            <div className="w-full max-w-md h-1.5 rounded-full bg-[#08090c] overflow-hidden mt-1">
+            <div className="w-full max-w-md h-1.5 rounded-full bg-[#09090c] overflow-hidden mt-1">
               <div
                 className="h-full bg-emerald-400 transition-all duration-300"
                 style={{
@@ -1520,7 +1520,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <span className="neu-inset px-3 py-1.5 rounded-xl bg-[#08090c] border border-white/[0.12] font-mono text-lg font-extrabold text-sky-300 tabular-nums">
+            <span className="neu-inset px-3 py-1.5 rounded-xl bg-[#09090c] border border-white/[0.12] font-mono text-lg font-extrabold text-sky-300 tabular-nums">
               {String(Math.floor(focusSecLeft / 60)).padStart(2, '0')}:
               {String(focusSecLeft % 60).padStart(2, '0')}
             </span>
@@ -1537,7 +1537,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 setFocusSecLeft((s) => s + 300);
                 setFocusTotalSec((s) => s + 300);
               }}
-              className="neu-btn px-3 py-2 rounded-xl bg-[#181922] border border-white/[0.1] text-xs font-mono text-zinc-200 cursor-pointer"
+              className="neu-btn px-3 py-2 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-mono text-zinc-200 cursor-pointer"
             >
               +5m
             </button>
@@ -1554,7 +1554,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
             <button
               type="button"
               onClick={() => stopFocusTimer(true)}
-              className="neu-btn px-3 py-2 rounded-xl bg-[#181922] border border-white/[0.1] text-xs text-zinc-400 hover:text-white cursor-pointer"
+              className="neu-btn px-3 py-2 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs text-zinc-400 hover:text-white cursor-pointer"
             >
               Exit
             </button>
@@ -1565,7 +1565,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
       {/* Smart Quick Add Task Form */}
       <form
         onSubmit={handleAddTask}
-        className="neu-card w-full rounded-2xl bg-[#111218] border border-white/[0.08] p-4 sm:p-5 flex flex-col gap-3"
+        className="neu-card w-full rounded-2xl bg-[#111115] border border-white/[0.08] p-4 sm:p-5 flex flex-col gap-3"
       >
         <div className="flex flex-col lg:flex-row gap-2.5">
           <div className="relative flex-1 flex items-center">
@@ -1583,11 +1583,11 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                   : 'Add task (Press N · supports !high, @tomorrow, ~30m, *daily, ^deep, #Tag)...'
               }
               aria-label="New task title"
-              className={`w-full h-10 pl-3.5 pr-9 rounded-xl bg-[#08090c] border focus:outline-none text-sm text-white placeholder-zinc-500 ${
+              className={`w-full h-10 pl-3.5 pr-9 rounded-xl bg-[#09090c] border focus:outline-none text-sm text-white placeholder-zinc-500 ${
                 addWarning ? 'border-amber-400/70' : 'border-white/[0.1] focus:border-sky-400/50'
               }`}
             />
-            <kbd className="hidden sm:inline-block absolute right-2.5 px-1.5 py-0.5 rounded bg-[#16171e] border border-white/[0.08] text-[10px] font-mono text-zinc-400 pointer-events-none">
+            <kbd className="hidden sm:inline-block absolute right-2.5 px-1.5 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-[10px] font-mono text-zinc-400 pointer-events-none">
               N
             </kbd>
           </div>
@@ -1597,7 +1597,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               value={newPriority}
               onChange={(val) => setNewPriority(val as TaskPriority)}
               ariaLabel="Task priority"
-              className="h-10 rounded-xl bg-[#08090c] border border-white/[0.1] hover:border-white/[0.2]"
+              className="h-10 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
               selectClassName="text-xs font-mono text-zinc-100"
               leading={
                 <span
@@ -1611,20 +1611,20 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 />
               }
             >
-              <option value="high" className="bg-[#111218] text-zinc-100">High</option>
-              <option value="medium" className="bg-[#111218] text-zinc-100">Medium</option>
-              <option value="low" className="bg-[#111218] text-zinc-100">Low</option>
+              <option value="high" className="bg-[#111115] text-zinc-100">High</option>
+              <option value="medium" className="bg-[#111115] text-zinc-100">Medium</option>
+              <option value="low" className="bg-[#111115] text-zinc-100">Low</option>
             </TaskSelectBox>
 
             <TaskSelectBox
               value={newCategory}
               onChange={(val) => setNewCategory(val)}
               ariaLabel="Task category"
-              className="h-10 rounded-xl bg-[#08090c] border border-white/[0.1] hover:border-white/[0.2]"
+              className="h-10 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
               selectClassName="text-xs font-mono text-zinc-100"
             >
               {categories.map((cat) => (
-                <option key={cat} value={cat} className="bg-[#111218] text-zinc-100">
+                <option key={cat} value={cat} className="bg-[#111115] text-zinc-100">
                   {cat}
                 </option>
               ))}
@@ -1634,7 +1634,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               value={newRepeat}
               onChange={(val) => setNewRepeat(val as TaskRepeat)}
               ariaLabel="Repeat cadence"
-              className="h-10 rounded-xl bg-[#08090c] border border-white/[0.1] hover:border-white/[0.2]"
+              className="h-10 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
               selectClassName="text-xs font-mono text-zinc-100"
               leading={
                 <TaskSvg className="w-3.5 h-3.5 text-zinc-400">
@@ -1645,17 +1645,17 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 </TaskSvg>
               }
             >
-              <option value="none" className="bg-[#111218] text-zinc-100">Once</option>
-              <option value="daily" className="bg-[#111218] text-zinc-100">Daily</option>
-              <option value="weekly" className="bg-[#111218] text-zinc-100">Weekly</option>
-              <option value="monthly" className="bg-[#111218] text-zinc-100">Monthly</option>
+              <option value="none" className="bg-[#111115] text-zinc-100">Once</option>
+              <option value="daily" className="bg-[#111115] text-zinc-100">Daily</option>
+              <option value="weekly" className="bg-[#111115] text-zinc-100">Weekly</option>
+              <option value="monthly" className="bg-[#111115] text-zinc-100">Monthly</option>
             </TaskSelectBox>
 
             <TaskSelectBox
               value={newEstimate}
               onChange={(val) => setNewEstimate(Number(val))}
               ariaLabel="Estimated duration"
-              className="h-10 rounded-xl bg-[#08090c] border border-white/[0.1] hover:border-white/[0.2]"
+              className="h-10 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
               selectClassName="text-xs font-mono text-zinc-100"
               leading={
                 <TaskSvg className="w-3.5 h-3.5 text-zinc-400">
@@ -1664,12 +1664,12 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 </TaskSvg>
               }
             >
-              <option value={10} className="bg-[#111218] text-zinc-100">10m</option>
-              <option value={15} className="bg-[#111218] text-zinc-100">15m</option>
-              <option value={25} className="bg-[#111218] text-zinc-100">25m</option>
-              <option value={45} className="bg-[#111218] text-zinc-100">45m</option>
-              <option value={60} className="bg-[#111218] text-zinc-100">1h</option>
-              <option value={120} className="bg-[#111218] text-zinc-100">2h</option>
+              <option value={10} className="bg-[#111115] text-zinc-100">10m</option>
+              <option value={15} className="bg-[#111115] text-zinc-100">15m</option>
+              <option value={25} className="bg-[#111115] text-zinc-100">25m</option>
+              <option value={45} className="bg-[#111115] text-zinc-100">45m</option>
+              <option value={60} className="bg-[#111115] text-zinc-100">1h</option>
+              <option value={120} className="bg-[#111115] text-zinc-100">2h</option>
             </TaskSelectBox>
 
             <input
@@ -1677,7 +1677,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               value={newDueDate}
               onChange={(e) => setNewDueDate(e.target.value)}
               aria-label="Due date"
-              className="h-10 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] hover:border-white/[0.2] text-xs font-mono text-zinc-200 focus:outline-none focus:border-sky-400/50"
+              className="h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2] text-xs font-mono text-zinc-200 focus:outline-none focus:border-sky-400/50"
             />
 
             <button
@@ -1702,7 +1702,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
           smartPreview.repeat ||
           smartPreview.energy ||
           smartPreview.tags.length > 0) && (
-          <div className="neu-inset flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#090a0e] border border-sky-400/25 text-[11px] font-mono">
+          <div className="neu-inset flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#09090c] border border-sky-400/25 text-[11px] font-mono">
             <span className="text-sky-300 font-bold">Smart Parsed:</span>
             {smartPreview.priority && <span className="text-rose-300">!{smartPreview.priority}</span>}
             {smartPreview.dueDate && <span className="text-emerald-300">@{smartPreview.dueDate}</span>}
@@ -1726,7 +1726,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
             onChange={(e) => setNewNotes(e.target.value)}
             placeholder="Optional details or reminder note..."
             aria-label="Optional task note"
-            className="flex-1 h-9 px-3.5 rounded-xl bg-[#08090c] border border-white/[0.08] focus:border-white/[0.2] focus:outline-none text-xs text-zinc-300 placeholder-zinc-600"
+            className="flex-1 h-9 px-3.5 rounded-xl bg-[#09090c] border border-white/[0.08] focus:border-white/[0.2] focus:outline-none text-xs text-zinc-300 placeholder-zinc-600"
           />
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono shrink-0">
             <div className="neu-tray inline-flex items-center h-9 p-0.5 rounded-xl bg-[#09090c] border border-white/[0.08] gap-0.5">
@@ -1755,8 +1755,8 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               onClick={() => setShowAdvancedAdd((v) => !v)}
               className={`neu-btn h-9 px-3 rounded-xl border transition-all cursor-pointer whitespace-nowrap ${
                 showAdvancedAdd
-                  ? 'bg-[#1c1d26] border-white/20 text-white font-bold'
-                  : 'bg-[#161821] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2]'
+                  ? 'bg-[#212126] border-white/20 text-white font-bold'
+                  : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2]'
               }`}
             >
               {showAdvancedAdd ? 'Less −' : 'More +'}
@@ -1772,7 +1772,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 type="time"
                 value={newDueTime}
                 onChange={(e) => setNewDueTime(e.target.value)}
-                className="flex-1 h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-zinc-200 focus:outline-none"
+                className="flex-1 h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 focus:outline-none"
               />
             </label>
             <div className="flex items-center gap-2">
@@ -1781,12 +1781,12 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 value={newEnergy}
                 onChange={(val) => setNewEnergy(val as TaskEnergy)}
                 ariaLabel="Task energy"
-                className="flex-1 h-9 rounded-xl bg-[#08090c] border border-white/[0.1] hover:border-white/[0.2]"
+                className="flex-1 h-9 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
                 selectClassName="w-full text-xs font-mono text-zinc-200"
               >
-                <option value="deep" className="bg-[#111218] text-zinc-100">Deep Focus</option>
-                <option value="normal" className="bg-[#111218] text-zinc-100">Normal</option>
-                <option value="low" className="bg-[#111218] text-zinc-100">Low Energy</option>
+                <option value="deep" className="bg-[#111115] text-zinc-100">Deep Focus</option>
+                <option value="normal" className="bg-[#111115] text-zinc-100">Normal</option>
+                <option value="low" className="bg-[#111115] text-zinc-100">Low Energy</option>
               </TaskSelectBox>
             </div>
             <div className="flex items-center gap-2">
@@ -1795,12 +1795,12 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 value={newProjectId}
                 onChange={(val) => setNewProjectId(val)}
                 ariaLabel="Linked project"
-                className="flex-1 h-9 rounded-xl bg-[#08090c] border border-white/[0.1] hover:border-white/[0.2]"
+                className="flex-1 h-9 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
                 selectClassName="w-full text-xs font-mono text-zinc-200"
               >
-                <option value="" className="bg-[#111218] text-zinc-100">None</option>
+                <option value="" className="bg-[#111115] text-zinc-100">None</option>
                 {Object.entries(PROJECT_BRAND_MAP).map(([id, brand]) => (
-                  <option key={id} value={id} className="bg-[#111218] text-zinc-100">
+                  <option key={id} value={id} className="bg-[#111115] text-zinc-100">
                     {brand.shortName}
                   </option>
                 ))}
@@ -1819,7 +1819,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               key={tpl.id}
               type="button"
               onClick={() => handleApplyTemplate(tpl)}
-              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#161821] border border-white/[0.08] hover:border-white/[0.22] hover:bg-[#1c1f2b] text-xs font-medium text-zinc-200 hover:text-white cursor-pointer transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-white/[0.22] hover:bg-[#212126] text-xs font-medium text-zinc-200 hover:text-white cursor-pointer transition-all whitespace-nowrap"
             >
               {renderStarterTplIcon(tpl.id)}
               <span>{tpl.name}</span>
@@ -1829,7 +1829,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
       </form>
 
       {/* Unified Filter, Search, Sort & Bulk Toolbar */}
-      <div className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] p-3.5 sm:px-4 sm:py-3 flex flex-col gap-3">
+      <div className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] p-3.5 sm:px-4 sm:py-3 flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Task views">
           {(
             [
@@ -1866,7 +1866,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                     ? tab.warn
                       ? 'bg-rose-500/20 border-rose-400/45 text-rose-100 font-bold'
                       : 'bg-sky-500/15 border-sky-400/45 text-white font-bold'
-                    : 'bg-[#161821] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2] font-medium'
+                    : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2] font-medium'
                 }`}
               >
                 {tab.star && (
@@ -1904,9 +1904,9 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               prefix="Category:"
               selectClassName="text-xs font-semibold text-zinc-100"
             >
-              <option value="All" className="bg-[#111218] text-zinc-100">All</option>
+              <option value="All" className="bg-[#111115] text-zinc-100">All</option>
               {categories.map((c) => (
-                <option key={c} value={c} className="bg-[#111218] text-zinc-100">
+                <option key={c} value={c} className="bg-[#111115] text-zinc-100">
                   {c}
                 </option>
               ))}
@@ -1919,10 +1919,10 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               prefix="Energy:"
               selectClassName="text-xs font-semibold text-zinc-100"
             >
-              <option value="all" className="bg-[#111218] text-zinc-100">All</option>
-              <option value="deep" className="bg-[#111218] text-zinc-100">Deep Focus</option>
-              <option value="normal" className="bg-[#111218] text-zinc-100">Normal</option>
-              <option value="low" className="bg-[#111218] text-zinc-100">Low Energy</option>
+              <option value="all" className="bg-[#111115] text-zinc-100">All</option>
+              <option value="deep" className="bg-[#111115] text-zinc-100">Deep Focus</option>
+              <option value="normal" className="bg-[#111115] text-zinc-100">Normal</option>
+              <option value="low" className="bg-[#111115] text-zinc-100">Low Energy</option>
             </TaskSelectBox>
 
             {allTags.length > 0 && (
@@ -1933,9 +1933,9 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 prefix="Tag:"
                 selectClassName="text-xs font-semibold text-zinc-100"
               >
-                <option value="All" className="bg-[#111218] text-zinc-100">All</option>
+                <option value="All" className="bg-[#111115] text-zinc-100">All</option>
                 {allTags.map((t) => (
-                  <option key={t} value={t} className="bg-[#111218] text-zinc-100">
+                  <option key={t} value={t} className="bg-[#111115] text-zinc-100">
                     #{t}
                   </option>
                 ))}
@@ -1957,13 +1957,13 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 </TaskSvg>
               }
             >
-              <option value="smart" className="bg-[#111218] text-zinc-100">Smart Rank</option>
-              <option value="due" className="bg-[#111218] text-zinc-100">Due Date</option>
-              <option value="priority" className="bg-[#111218] text-zinc-100">Priority</option>
-              <option value="shortest" className="bg-[#111218] text-zinc-100">Shortest</option>
-              <option value="longest" className="bg-[#111218] text-zinc-100">Longest</option>
-              <option value="newest" className="bg-[#111218] text-zinc-100">Newest</option>
-              <option value="title" className="bg-[#111218] text-zinc-100">A–Z</option>
+              <option value="smart" className="bg-[#111115] text-zinc-100">Smart Rank</option>
+              <option value="due" className="bg-[#111115] text-zinc-100">Due Date</option>
+              <option value="priority" className="bg-[#111115] text-zinc-100">Priority</option>
+              <option value="shortest" className="bg-[#111115] text-zinc-100">Shortest</option>
+              <option value="longest" className="bg-[#111115] text-zinc-100">Longest</option>
+              <option value="newest" className="bg-[#111115] text-zinc-100">Newest</option>
+              <option value="title" className="bg-[#111115] text-zinc-100">A–Z</option>
             </TaskSelectBox>
 
             {layout === 'list' && (
@@ -1974,10 +1974,10 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 prefix="Group:"
                 selectClassName="text-xs font-semibold text-zinc-100"
               >
-                <option value="none" className="bg-[#111218] text-zinc-100">Flat</option>
-                <option value="category" className="bg-[#111218] text-zinc-100">Category</option>
-                <option value="priority" className="bg-[#111218] text-zinc-100">Priority</option>
-                <option value="due" className="bg-[#111218] text-zinc-100">Schedule</option>
+                <option value="none" className="bg-[#111115] text-zinc-100">Flat</option>
+                <option value="category" className="bg-[#111115] text-zinc-100">Category</option>
+                <option value="priority" className="bg-[#111115] text-zinc-100">Priority</option>
+                <option value="due" className="bg-[#111115] text-zinc-100">Schedule</option>
               </TaskSelectBox>
             )}
           </div>
@@ -1998,7 +1998,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 className="h-8 w-44 sm:w-52 pl-8 pr-7 rounded-xl bg-[#09090c] border border-white/[0.09] text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-400/45"
               />
               {!search && (
-                <kbd className="absolute right-2 px-1.5 py-0.5 rounded bg-[#16171e] border border-white/[0.08] text-[10px] font-mono text-zinc-400 pointer-events-none">
+                <kbd className="absolute right-2 px-1.5 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-[10px] font-mono text-zinc-400 pointer-events-none">
                   /
                 </kbd>
               )}
@@ -2013,7 +2013,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               className={`neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 selectMode
                   ? 'bg-sky-500/20 border-sky-400/45 text-sky-200 font-bold'
-                  : 'bg-[#161821] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2]'
+                  : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2]'
               }`}
             >
               <TaskSvg className={selectMode ? 'w-3.5 h-3.5 text-sky-300' : 'w-3.5 h-3.5 text-zinc-400'}>
@@ -2041,13 +2041,13 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
 
         {/* Multi-Select Bulk Action Bar */}
         {selectMode && (
-          <div className="neu-card p-3 rounded-xl bg-[#131622] border border-sky-400/35 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="neu-card p-3 rounded-xl bg-[#111115] border border-sky-400/35 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 font-mono">
               <strong className="text-sky-200">{selectedIds.length} Selected</strong>
               <button
                 type="button"
                 onClick={() => setSelectedIds(visibleTasks.map((t) => t.id))}
-                className="neu-btn px-2 py-1 rounded bg-[#181922] border border-white/[0.1] text-zinc-200 cursor-pointer"
+                className="neu-btn px-2 py-1 rounded bg-[#16161c] border border-white/[0.1] text-zinc-200 cursor-pointer"
               >
                 Select All ({visibleTasks.length})
               </button>
@@ -2055,7 +2055,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 <button
                   type="button"
                   onClick={() => setSelectedIds([])}
-                  className="neu-btn px-2 py-1 rounded bg-[#181922] border border-white/[0.1] text-zinc-400 cursor-pointer"
+                  className="neu-btn px-2 py-1 rounded bg-[#16161c] border border-white/[0.1] text-zinc-400 cursor-pointer"
                 >
                   None
                 </button>
@@ -2069,13 +2069,13 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               <button type="button" disabled={selectedIds.length === 0} onClick={() => runBulkAction('today')} className="neu-btn px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-200 font-semibold disabled:opacity-40 cursor-pointer">
                 → Today
               </button>
-              <button type="button" disabled={selectedIds.length === 0} onClick={() => runBulkAction('tomorrow')} className="neu-btn px-2.5 py-1 rounded-lg bg-[#181922] border border-white/[0.1] text-zinc-200 disabled:opacity-40 cursor-pointer">
+              <button type="button" disabled={selectedIds.length === 0} onClick={() => runBulkAction('tomorrow')} className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.1] text-zinc-200 disabled:opacity-40 cursor-pointer">
                 → Tomorrow
               </button>
               <button type="button" disabled={selectedIds.length === 0} onClick={() => runBulkAction('high')} className="neu-btn px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-200 disabled:opacity-40 cursor-pointer">
                 ★ High
               </button>
-              <button type="button" disabled={selectedIds.length === 0} onClick={() => runBulkAction('archive')} className="neu-btn px-2.5 py-1 rounded-lg bg-[#181922] border border-white/[0.1] text-zinc-300 disabled:opacity-40 cursor-pointer">
+              <button type="button" disabled={selectedIds.length === 0} onClick={() => runBulkAction('archive')} className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.1] text-zinc-300 disabled:opacity-40 cursor-pointer">
                 Archive
               </button>
               <button type="button" disabled={selectedIds.length === 0} onClick={() => runBulkAction('delete')} className="neu-btn px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 disabled:opacity-40 cursor-pointer">
@@ -2088,7 +2088,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
 
       {/* Main Content Area across 4 Views */}
       {tasks.length === 0 ? (
-        <div className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] p-10 text-center flex flex-col items-center gap-3">
+        <div className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] p-10 text-center flex flex-col items-center gap-3">
           <span className="text-3xl">✨</span>
           <h2 className="text-base font-bold text-white">No tasks yet — add your first one above!</h2>
           <p className="text-xs text-zinc-400">
@@ -2097,7 +2097,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
           <button
             type="button"
             onClick={() => setTasks(buildStarterTasks())}
-            className="neu-btn px-4 py-2 rounded-xl bg-[#181922] border border-white/[0.12] hover:border-sky-400/40 text-xs font-semibold text-zinc-200 cursor-pointer"
+            className="neu-btn px-4 py-2 rounded-xl bg-[#16161c] border border-white/[0.12] hover:border-sky-400/40 text-xs font-semibold text-zinc-200 cursor-pointer"
           >
             Load Sample Tasks
           </button>
@@ -2130,8 +2130,8 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                   setDraggedTaskId(null);
                   setDragOverCol(null);
                 }}
-                className={`neu-card rounded-2xl bg-[#101116] border p-4 flex flex-col gap-3 min-h-[280px] transition-colors ${
-                  isOver ? 'border-sky-400/70 bg-[#131622]' : col.accent
+                className={`neu-card rounded-2xl bg-[#111115] border p-4 flex flex-col gap-3 min-h-[280px] transition-colors ${
+                  isOver ? 'border-sky-400/70 bg-[#111115]' : col.accent
                 }`}
               >
                 <div className="flex items-center justify-between text-xs font-bold text-white pb-2 border-b border-white/[0.06]">
@@ -2163,12 +2163,12 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                         }
                       }}
                       placeholder={`+ Add to ${col.status === 'todo' ? 'To Do' : 'Doing'}...`}
-                      className="neu-inset flex-1 h-8 px-2.5 rounded-lg bg-[#08090c] border border-white/[0.08] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/50"
+                      className="neu-inset flex-1 h-8 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.08] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/50"
                     />
                     <button
                       type="button"
                       onClick={() => handleBoardQuickAdd(col.status as 'todo' | 'doing')}
-                      className="neu-btn h-8 px-2.5 rounded-lg bg-[#181922] border border-white/[0.1] text-xs font-bold text-zinc-200 cursor-pointer"
+                      className="neu-btn h-8 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.1] text-xs font-bold text-zinc-200 cursor-pointer"
                     >
                       +
                     </button>
@@ -2217,7 +2217,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
             return (
               <section
                 key={q.id}
-                className={`neu-card rounded-2xl bg-[#101116] border ${q.border} p-4 flex flex-col gap-3 min-h-[240px]`}
+                className={`neu-card rounded-2xl bg-[#111115] border ${q.border} p-4 flex flex-col gap-3 min-h-[240px]`}
               >
                 <div className="flex items-start justify-between gap-2 pb-2 border-b border-white/[0.06]">
                   <div>
@@ -2243,7 +2243,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
           {timelineBuckets.map((bucket) => (
             <section
               key={bucket.id}
-              className={`neu-card rounded-2xl bg-[#101116] border ${bucket.tone} p-4 flex flex-col gap-3`}
+              className={`neu-card rounded-2xl bg-[#111115] border ${bucket.tone} p-4 flex flex-col gap-3`}
             >
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.06]">
                 <div className="flex items-center gap-2">
@@ -2275,7 +2275,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
           ))}
         </div>
       ) : visibleTasks.length === 0 ? (
-        <div className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] p-10 text-center flex flex-col items-center gap-2">
+        <div className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] p-10 text-center flex flex-col items-center gap-2">
           <span className="text-3xl">🔍</span>
           <h2 className="text-base font-bold text-white">No tasks match this filter</h2>
           <button
@@ -2340,7 +2340,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
       {/* Non-blocking Undo & Status Toast */}
       {(undoSnap || toastMsg) && (() => {
         const toastNode = (
-          <div className="neu-modal fixed bottom-12 right-4 z-[85] flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#16171e] border border-white/[0.15] text-xs font-mono text-zinc-100 portal-page-enter">
+          <div className="neu-modal fixed bottom-12 right-4 z-[85] flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#16161c] border border-white/[0.15] text-xs font-mono text-zinc-100 portal-page-enter">
             <span>{toastMsg || undoSnap?.label}</span>
             {undoSnap && (
               <button

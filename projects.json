@@ -99,7 +99,7 @@
     "ai_engine": "Household & Inventory Engine"
   },
   "indikart": {
-    "title": "INDIKART — LOCALIZED E-COMMERCE SUPER-APP",
+    "title": "INDIKART SUPER-APP",
     "frontend_port": 5183,
     "backend_port": null,
     "frontend_cmd": ["npm", "run", "dev", "--prefix", "client"],
@@ -110,7 +110,7 @@
     "ai_engine": "Client-Side AI Shopping Concierge"
   },
   "blogs": {
-    "title": "BLOGS — PERSONAL & EDITORIAL PUBLISHING PLATFORM",
+    "title": "BLOGS STUDIO",
     "frontend_port": 5184,
     "backend_port": null,
     "frontend_cmd": ["npm", "run", "dev", "--prefix", "client"],
@@ -141,6 +141,17 @@
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/standup.db)",
     "ai_engine": "Gemini AI + Heuristic Stand-Up & Sprint Planner"
+  },
+  "aether-dimension": {
+    "title": "AETHER DIMENSION",
+    "frontend_port": 5187,
+    "backend_port": null,
+    "frontend_cmd": ["npm", "run", "dev", "--", "--port", "5187"],
+    "backend_cmd": [],
+    "framework": "React 19 + Vite 6 + Three.js",
+    "server_stack": "Client-Only 3D WebGL SPA",
+    "db_info": "Client-Only (No Database)",
+    "ai_engine": "3D Interactive Canvas & Telemetry"
   },
   "devportal": {
     "title": "Soul Developer Portal",

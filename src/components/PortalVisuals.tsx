@@ -109,7 +109,7 @@ export function HeroArtworkBackdrop({
           className={`w-full h-full object-cover object-right portal-hero-art ${effectiveOpacity}`}
         />
       )}
-      <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-[#0d0f15]/75 via-[#0d0f15]/25 to-transparent pointer-events-none" />
+      <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-[#111115]/75 via-[#111115]/25 to-transparent pointer-events-none" />
     </div>
   );
 }
@@ -183,10 +183,10 @@ export function ProjectLogoFleetStrip({
               type="button"
               onClick={() => onSelectProject(proj.id)}
               title={`${label} (FE :${proj.frontendPort || '—'}${proj.backendPort ? ` / BE :${proj.backendPort}` : ''})`}
-              className="neu-btn group inline-flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-full bg-[#16161c]/90 border border-white/[0.1] hover:border-white/[0.3] hover:bg-[#1e1e26] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+              className="neu-btn group inline-flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-full bg-[#16161c]/90 border border-white/[0.1] hover:border-white/[0.3] hover:bg-[#212126] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
             >
               <span
-                className="w-5 h-5 rounded-full flex items-center justify-center overflow-hidden border shrink-0 bg-[#0d0d12]"
+                className="w-5 h-5 rounded-full flex items-center justify-center overflow-hidden border shrink-0 bg-[#09090c]"
                 style={{ borderColor: brand ? `${brand.themeColor}55` : 'rgba(255,255,255,0.16)' }}
               >
                 <ProjectLogoImage
@@ -229,7 +229,7 @@ export function ProportionalSpectrumBar({
   if (total === 0) return null;
 
   return (
-    <div className="flex flex-col gap-2 p-3 rounded-xl neu-tile bg-[#131318]/90 border border-white/[0.07]">
+    <div className="flex flex-col gap-2 p-3 rounded-xl neu-tile bg-[#151519]/90 border border-white/[0.07]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         {title && (
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
@@ -317,7 +317,7 @@ export function ArchitectureFlowDiagram({
   ];
 
   return (
-    <div className={`w-full rounded-xl neu-inset bg-[#0b0b0f]/95 border border-white/[0.06] ${compact ? 'p-2.5' : 'p-4'} overflow-x-auto`}>
+    <div className={`w-full rounded-xl neu-inset bg-[#09090c]/95 border border-white/[0.06] ${compact ? 'p-2.5' : 'p-4'} overflow-x-auto`}>
       <div className="flex items-center justify-between gap-2 min-w-[540px]">
         {nodes.map((node, idx) => (
           <React.Fragment key={node.title}>

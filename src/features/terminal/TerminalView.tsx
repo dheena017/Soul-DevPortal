@@ -351,7 +351,7 @@ export default function TerminalView({
                   key={tab.id}
                   className={`inline-flex items-center gap-2 h-7 px-2.5 rounded-lg text-xs font-mono border transition-all ${
                     selected
-                      ? 'bg-[#1a1a22] border-sky-400/40 text-white font-bold'
+                      ? 'bg-[#1c1c21] border-sky-400/40 text-white font-bold'
                       : 'bg-[#16161c] border-white/[0.06] text-zinc-400 hover:text-zinc-200'
                   }`}
                 >

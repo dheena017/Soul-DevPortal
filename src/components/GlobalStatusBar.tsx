@@ -474,7 +474,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
           ref={popoverRef}
           role="dialog"
           aria-label="Date, Time and Quick Utilities"
-          className="fixed bottom-11 right-3 sm:right-5 z-50 w-[340px] sm:w-[376px] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-4.5rem)] overflow-y-auto custom-scrollbar rounded-2xl neu-modal bg-[#101118] border border-white/[0.14] portal-page-enter"
+          className="fixed bottom-11 right-3 sm:right-5 z-50 w-[340px] sm:w-[376px] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-4.5rem)] overflow-y-auto custom-scrollbar rounded-2xl neu-modal bg-[#121216] border border-white/[0.14] portal-page-enter"
         >
           <div className="relative p-3.5 sm:p-4 flex flex-col gap-3 text-xs portal-header-sheen">
             {/* 1. Clock Hero + Time Controls */}
@@ -492,7 +492,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                 <button
                   type="button"
                   onClick={toggle24Hour}
-                  className="neu-btn h-7 px-2 rounded-lg bg-[#181a24] border border-white/[0.1] hover:border-sky-400/45 text-[10px] font-mono font-bold text-sky-300 cursor-pointer transition-colors"
+                  className="neu-btn h-7 px-2 rounded-lg bg-[#1c1c21] border border-white/[0.1] hover:border-sky-400/45 text-[10px] font-mono font-bold text-sky-300 cursor-pointer transition-colors"
                   title="Switch between 24-hour and 12-hour clock"
                 >
                   {use24Hour ? '24H' : '12H'}
@@ -500,7 +500,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                 <button
                   type="button"
                   onClick={() => navigateFromPopover('everyday/worldtime')}
-                  className="neu-btn inline-flex items-center gap-1 h-7 px-2 rounded-lg bg-[#181a24] border border-white/[0.1] hover:border-indigo-400/45 text-[10px] font-mono font-semibold text-indigo-300 hover:text-white cursor-pointer transition-colors"
+                  className="neu-btn inline-flex items-center gap-1 h-7 px-2 rounded-lg bg-[#1c1c21] border border-white/[0.1] hover:border-indigo-400/45 text-[10px] font-mono font-semibold text-indigo-300 hover:text-white cursor-pointer transition-colors"
                   title="Open World Clock & Time Zones"
                 >
                   <StatusSvg className="w-3 h-3">
@@ -518,7 +518,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopy(`${fullDate} ${formattedTime}`, 'local')}
-                className="neu-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg bg-[#161822] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                className="neu-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg bg-[#1c1c21] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 <StatusSvg className="w-3 h-3 text-sky-300">
                   <rect width="14" height="14" x="8" y="8" rx="2" />
@@ -529,7 +529,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopy(now.toISOString(), 'iso')}
-                className="neu-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg bg-[#161822] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                className="neu-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg bg-[#1c1c21] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 <StatusSvg className="w-3 h-3 text-emerald-300">
                   <polyline points="16 18 22 12 16 6" />
@@ -540,7 +540,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopy(String(Math.floor(now.getTime() / 1000)), 'unix')}
-                className="neu-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg bg-[#161822] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                className="neu-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg bg-[#1c1c21] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 <StatusSvg className="w-3 h-3 text-purple-300">
                   <circle cx="12" cy="12" r="10" />
@@ -551,7 +551,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
             </div>
 
             {/* 3. Connected Interactive Monthly Calendar + Selected Day Agenda */}
-            <div className="rounded-xl neu-inset bg-[#0a0b10] border border-white/[0.08] p-2.5 flex flex-col gap-2">
+            <div className="rounded-xl neu-inset bg-[#09090c] border border-white/[0.08] p-2.5 flex flex-col gap-2">
               <div className="flex items-center justify-between gap-1">
                 <button
                   type="button"
@@ -691,7 +691,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                     {workspaceSummary.dayTasks.slice(0, 2).map((t) => (
                       <div
                         key={t.id}
-                        className="flex items-center justify-between gap-2 px-2 py-1 rounded-md bg-[#12141c] border border-white/[0.06] text-[10.5px]"
+                        className="flex items-center justify-between gap-2 px-2 py-1 rounded-md bg-[#111115] border border-white/[0.06] text-[10.5px]"
                       >
                         <button
                           type="button"
@@ -703,7 +703,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                             className={`w-3.5 h-3.5 rounded border flex items-center justify-center text-[9px] shrink-0 ${
                               t.done
                                 ? 'bg-emerald-400 border-emerald-400 text-zinc-950 font-bold'
-                                : 'border-white/25 bg-[#090a0f]'
+                                : 'border-white/25 bg-[#09090c]'
                             }`}
                           >
                             {t.done ? '✓' : ''}
@@ -746,7 +746,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
             {/* 4. Connected Quick Capture (adds directly to Tasks or Notes for selected date) */}
             <form onSubmit={handleQuickCapture} className="flex flex-col gap-1.5">
               <div className="flex items-center gap-1.5">
-                <div className="inline-flex items-center h-8 p-0.5 rounded-lg bg-[#090a0f] border border-white/[0.08] shrink-0">
+                <div className="inline-flex items-center h-8 p-0.5 rounded-lg bg-[#09090c] border border-white/[0.08] shrink-0">
                   <button
                     type="button"
                     onClick={() => setCaptureKind('task')}
@@ -780,7 +780,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                       : 'Quick note to Notes & Journal...'
                   }
                   aria-label="Quick capture from status bar"
-                  className="flex-1 min-w-0 h-8 px-2.5 rounded-lg bg-[#090a0f] border border-white/[0.1] text-[11px] text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/50"
+                  className="flex-1 min-w-0 h-8 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-[11px] text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/50"
                 />
                 <button
                   type="submit"
@@ -850,7 +850,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                   key={hub.route}
                   type="button"
                   onClick={() => navigateFromPopover(hub.route)}
-                  className={`neu-tile neu-btn p-2 rounded-xl bg-[#151721] border border-white/[0.08] ${hub.tone} text-left cursor-pointer transition-colors`}
+                  className={`neu-tile neu-btn p-2 rounded-xl bg-[#16161c] border border-white/[0.08] ${hub.tone} text-left cursor-pointer transition-colors`}
                 >
                   <div className="text-[10px] font-mono text-zinc-400">{hub.label}</div>
                   <div className={`text-[11px] font-mono font-bold tabular-nums truncate ${hub.valueCls}`}>
@@ -902,23 +902,23 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
       <footer
         role="contentinfo"
         aria-label="Global workspace status, system vitals, date and time"
-        className="relative z-30 shrink-0 w-full h-10 bg-[#0a0b0f]/[0.98] border-t border-white/[0.08] select-none"
+        className="relative z-30 shrink-0 w-full h-10 bg-[#09090c]/[0.98] border-t border-white/[0.08] select-none"
       >
         <div className="w-full max-w-[1800px] mx-auto h-full px-3 sm:px-4 lg:px-5 flex items-center justify-between gap-2 text-[11px] font-mono">
           {/* Left: Runtime Version, Health Posture & Unified Quick-Nav Capsule */}
           <div className="flex items-center gap-1.5 min-w-0">
-            <button
-              type="button"
-              onClick={onOpenShortcuts}
-              className="neu-btn inline-flex items-center gap-1.5 h-6 px-2 rounded-md bg-[#13151d] hover:bg-[#191c27] border border-white/[0.09] text-zinc-200 transition-colors cursor-pointer shrink-0"
-              title="Soul DevPortal v0.0.1 · Click for Desktop App & Keyboard Shortcuts"
-            >
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  isBackendLive ? 'bg-emerald-400 status-pulse' : 'bg-amber-400 animate-pulse'
-                }`}
-              />
-              <span className="font-semibold text-zinc-100">v0.0.1</span>
+              <button
+                type="button"
+                onClick={onOpenShortcuts}
+                className="neu-btn inline-flex items-center gap-1.5 h-6 px-2 rounded-md bg-[#111115] hover:bg-[#1c1c21] border border-white/[0.09] text-zinc-200 transition-colors cursor-pointer shrink-0"
+                title="Soul DevPortal v2.0.0 · Click for Desktop App & Keyboard Shortcuts"
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    isBackendLive ? 'bg-emerald-400 status-pulse' : 'bg-amber-400 animate-pulse'
+                  }`}
+                />
+                <span className="font-semibold text-zinc-100">v2.0.0</span>
               <span className="hidden sm:inline text-zinc-400">
                 {isDesktopRuntime ? '· Desktop' : '· Web'}
               </span>
@@ -943,13 +943,13 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
 
             <span className="hidden sm:block h-3.5 w-px bg-white/[0.1] mx-0.5 shrink-0" aria-hidden="true" />
 
-            <div className="hidden sm:inline-flex items-center gap-0.5 h-6 p-0.5 rounded-md neu-tray bg-[#12131a] border border-white/[0.08] shrink-0">
+            <div className="hidden sm:inline-flex items-center gap-0.5 h-6 p-0.5 rounded-md neu-tray bg-[#151519] border border-white/[0.08] shrink-0">
               <button
                 type="button"
                 onClick={() => onNavigate('everyday')}
                 className={`inline-flex items-center gap-1 h-5 px-2 rounded transition-colors cursor-pointer whitespace-nowrap ${
                   isEverydayRoute(active)
-                    ? 'bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 font-bold'
+                    ? 'bg-[#16161c] border border-white/20 text-white font-bold'
                     : 'text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent'
                 }`}
                 title="Open Everyday Utilities — Tasks, Notes, Focus, Habits, Budget & Checklists (Ctrl+7)"
@@ -962,7 +962,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                 onClick={() => onNavigate('projects')}
                 className={`hidden xl:inline-flex items-center gap-1 h-5 px-2 rounded transition-colors cursor-pointer whitespace-nowrap ${
                   active === 'projects' || active.startsWith('projects/')
-                    ? 'bg-purple-500/20 border border-purple-400/35 text-purple-200 font-bold'
+                    ? 'bg-[#16161c] border border-white/20 text-white font-bold'
                     : 'text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent'
                 }`}
                 title="View Workspace Applications"
@@ -976,11 +976,11 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
               <button
                 type="button"
                 onClick={() => openChangelogPanel()}
-                className="inline-flex items-center gap-1 h-5 px-2 rounded text-sky-300 hover:text-white hover:bg-sky-500/15 border border-transparent hover:border-sky-400/30 transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1 h-5 px-2 rounded text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent transition-colors cursor-pointer whitespace-nowrap"
                 title="Open Workspace Changelog in New Tab / Desktop Panel"
               >
                 <span>Changelog</span>
-                <span className="text-[10px] opacity-80" aria-hidden="true">↗</span>
+                <span className="text-[10px] text-zinc-400" aria-hidden="true">↗</span>
               </button>
 
               <button
@@ -994,8 +994,8 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                 }}
                 className={`inline-flex items-center gap-1 h-5 px-2 rounded transition-colors cursor-pointer whitespace-nowrap ${
                   active === 'terminal' || terminalDrawerOpen
-                    ? 'bg-emerald-500/20 border border-emerald-500/35 text-emerald-200 font-bold'
-                    : 'text-emerald-300 hover:text-white hover:bg-emerald-500/15 border border-transparent hover:border-emerald-500/30'
+                    ? 'bg-[#16161c] border border-white/20 text-white font-bold'
+                    : 'text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent'
                 }`}
                 title={
                   hasActiveTerminalDrawer && !terminalDrawerOpen
@@ -1018,14 +1018,14 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
 
           {/* Center: Unified Hardware Uptime, Power/Battery & Network Telemetry Strip */}
           {liveTelemetry && (
-            <div className="hidden lg:inline-flex items-center h-6 px-2.5 gap-2 rounded-md neu-tray bg-[#12131a] border border-white/[0.08] text-zinc-300 min-w-0">
+            <div className="hidden lg:inline-flex items-center h-6 px-2.5 gap-2 rounded-md neu-tray bg-[#151519] border border-white/[0.08] text-zinc-300 min-w-0">
               <button
                 type="button"
                 onClick={() => onNavigate('computer')}
                 className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer tabular-nums shrink-0"
                 title="System Uptime since last reboot"
               >
-                <span className="text-sky-400">⏱</span>
+                <span className="text-zinc-400">⏱</span>
                 <span>Up {formatUptime(liveTelemetry.uptimeSeconds)}</span>
               </button>
 
@@ -1056,8 +1056,8 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                 className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer tabular-nums min-w-0"
                 title={wifiSsid ? `Connected Wi-Fi: ${wifiSsid}` : 'Live Network Throughput'}
               >
-                <span className="text-emerald-400 shrink-0">↓ {formatRate(netRx)}</span>
-                <span className="text-sky-400 shrink-0">↑ {formatRate(netTx)}</span>
+                <span className="text-zinc-200 shrink-0"><span className="text-zinc-400">↓</span> {formatRate(netRx)}</span>
+                <span className="text-zinc-200 shrink-0"><span className="text-zinc-400">↑</span> {formatRate(netTx)}</span>
                 {wifiSsid && (
                   <span className="hidden 2xl:inline text-zinc-400 truncate max-w-[130px] pl-1 border-l border-white/[0.1]">
                     {wifiSsid}
@@ -1073,7 +1073,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
               <button
                 type="button"
                 onClick={onScrollTop}
-                className="inline-flex items-center gap-1 h-6 px-2 rounded-md bg-sky-500/15 border border-sky-400/35 text-sky-200 hover:bg-sky-500/25 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 h-6 px-2 rounded-md bg-[#111115] border border-white/[0.1] text-zinc-200 hover:text-white hover:border-white/[0.2] hover:bg-white/[0.06] transition-colors cursor-pointer"
                 title="Scroll back to top"
               >
                 <span>↑ Top</span>
@@ -1084,7 +1084,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('computer')}
-                className="inline-flex md:hidden items-center gap-1.5 h-6 px-2 rounded-md bg-[#13151d] border border-white/[0.09] text-zinc-300 tabular-nums cursor-pointer"
+                className="inline-flex md:hidden items-center gap-1.5 h-6 px-2 rounded-md bg-[#111115] border border-white/[0.09] text-zinc-300 tabular-nums cursor-pointer"
               >
                 <span>CPU {Math.round(liveTelemetry.cpu.totalPercent)}%</span>
                 <span>·</span>
@@ -1105,13 +1105,13 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
               title={`${fullDate} · ${timeZoneInfo.name} (${timeZoneInfo.utcOffset}) · Click for calendar & copy tools`}
               className={`neu-btn inline-flex items-center gap-2 h-6 px-2.5 rounded-md border tabular-nums transition-all cursor-pointer ${
                 calendarOpen
-                  ? 'bg-sky-500/20 border-sky-400/50 text-white'
-                  : 'bg-[#13151d] border-white/[0.1] hover:border-sky-400/40 text-zinc-100 hover:text-white'
+                  ? 'bg-white/[0.12] border-white/25 text-white'
+                  : 'bg-[#111115] border-white/[0.1] hover:border-white/[0.2] text-zinc-100 hover:text-white'
               }`}
             >
               <span className="hidden sm:inline text-zinc-300 font-medium">{shortDate}</span>
               <span className="hidden sm:inline text-zinc-600">·</span>
-              <strong className="font-bold tracking-tight text-sky-200">{formattedTime}</strong>
+              <strong className="font-bold tracking-tight text-zinc-100">{formattedTime}</strong>
               <span className="hidden md:inline text-[10px] text-zinc-400">{timeZoneInfo.utcOffset}</span>
             </button>
           </div>

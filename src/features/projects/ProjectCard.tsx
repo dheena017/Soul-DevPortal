@@ -49,10 +49,10 @@ export default function ProjectCard({ project, onSelectProject }: ProjectCardPro
   };
 
   return (
-    <article className="group flex flex-col justify-between p-5 rounded-2xl neu-card neu-card-interactive bg-[#121216] border border-white/[0.07] gap-4 h-full">
+    <article className="group flex flex-col justify-between p-5 rounded-2xl neu-card neu-card-interactive bg-[#121216] border border-white/[0.07] gap-4 h-full min-w-0">
       {/* Card Header: Brand, Meta, Ports */}
         <div
-          className="flex flex-col gap-3.5"
+          className="flex flex-col gap-3.5 min-w-0 flex-1"
           onClick={handleCardClick}
           style={{ cursor: onSelectProject ? 'pointer' : 'default' }}
         >
@@ -105,7 +105,7 @@ export default function ProjectCard({ project, onSelectProject }: ProjectCardPro
             <h3 className="text-base font-bold text-white group-hover:text-white transition-colors truncate">
               {formattedTitle}
             </h3>
-            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#181820] text-zinc-300 border border-white/[0.08] shrink-0">
+            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#16161c] text-zinc-300 border border-white/[0.08] shrink-0">
               Public
             </span>
           </div>

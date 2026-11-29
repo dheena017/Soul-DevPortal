@@ -161,7 +161,7 @@ export default function RadialGauge({
           </defs>
 
           {/* Inner radial backing disc */}
-          <circle cx="60" cy="60" r="39" fill="#0b0b0f" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+          <circle cx="60" cy="60" r="39" fill="#09090c" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
 
           {/* Subtle tick ring */}
           <circle

@@ -227,7 +227,7 @@ export default function PerformanceOverviewTab({
                 </div>
                 <span className="text-sky-300 font-bold">Live Clock {formatClock(live.cpu.currentClockMHz)}</span>
               </div>
-              <div className="w-full h-2.5 rounded-full bg-[#0a0a0e] overflow-hidden flex border border-white/[0.06]">
+              <div className="w-full h-2.5 rounded-full bg-[#09090c] overflow-hidden flex border border-white/[0.06]">
                 <div
                   className="h-full bg-emerald-500/85 transition-all duration-300"
                   style={{ width: `${Math.min(100, live.cpu.userPercent)}%` }}
@@ -463,7 +463,7 @@ export default function PerformanceOverviewTab({
                   >
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="neu-inset w-5 h-5 rounded-md bg-[#0e0e13] border border-white/[0.08] flex items-center justify-center text-[10px] font-mono font-bold text-zinc-400 shrink-0">
+                        <span className="neu-inset w-5 h-5 rounded-md bg-[#09090c] border border-white/[0.08] flex items-center justify-center text-[10px] font-mono font-bold text-zinc-400 shrink-0">
                           {rankIdx + 1}
                         </span>
                         <span className="font-semibold text-white truncate">
@@ -527,7 +527,7 @@ export default function PerformanceOverviewTab({
             series={[{ key: 'ramPercent', label: 'RAM', color: '#a855f7', unit: '%', decimals: 1 }]}
           />
 
-          <div className="neu-inset w-full h-2.5 rounded-full bg-[#181820] overflow-hidden flex border border-white/[0.06]">
+          <div className="neu-inset w-full h-2.5 rounded-full bg-[#16161c] overflow-hidden flex border border-white/[0.06]">
             <div
               className="h-full soul-gradient-bar sys-bar-shimmer transition-all duration-300"
               style={{ width: `${Math.min(100, live.memory.percent)}%` }}

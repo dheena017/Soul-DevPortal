@@ -355,7 +355,7 @@ export default {
       </div>
 
       {/* ── Generated Code Block Box ── */}
-      <div className="rounded-xl neu-inset bg-[#070709] border border-white/[0.07] overflow-hidden flex flex-col">
+      <div className="rounded-xl neu-inset bg-[#070708] border border-white/[0.07] overflow-hidden flex flex-col">
         {/* Code Bar Top */}
         <div className="flex items-center justify-between px-4 py-2.5 bg-[#16161c] border-b border-white/[0.06] text-xs">
           <div className="flex items-center gap-2.5">
@@ -395,7 +395,7 @@ export default {
 
       {/* ── Interactive Live Execution Console Terminal ── */}
       {runOutput && (
-        <div className="rounded-xl neu-inset bg-[#070709] border border-emerald-500/25 overflow-hidden flex flex-col portal-drawer-enter">
+        <div className="rounded-xl neu-inset bg-[#070708] border border-emerald-500/25 overflow-hidden flex flex-col portal-drawer-enter">
           <div className="flex items-center justify-between px-4 py-2 bg-[#16161c] border-b border-white/[0.06] text-xs">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -422,7 +422,7 @@ export default {
             </div>
           </div>
 
-          <div className="p-4 font-mono text-xs flex flex-col gap-1.5 leading-relaxed overflow-x-auto bg-[#070709] portal-list-stagger">
+          <div className="p-4 font-mono text-xs flex flex-col gap-1.5 leading-relaxed overflow-x-auto bg-[#070708] portal-list-stagger">
             {runOutput.lines.map((l, i) => (
               <div key={i} className="flex items-start gap-2 text-zinc-300">
                 <span className="text-zinc-500 text-[11px] shrink-0">[{l.time.split('T')[1].replace('Z', '')}]</span>

@@ -277,7 +277,7 @@ export default function PackagePreviousTab({
                       onClick={() => setActiveFileName(f.name)}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border cursor-pointer flex items-center gap-1.5 ${
                         activePreviewFile?.name === f.name
-                          ? 'bg-[#1a1a22] border-sky-400/40 text-white font-bold'
+                          ? 'bg-[#1c1c21] border-sky-400/40 text-white font-bold'
                           : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-white'
                       }`}
                     >

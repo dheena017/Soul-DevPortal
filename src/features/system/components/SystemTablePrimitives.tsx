@@ -12,7 +12,7 @@ export function ExpandToggleCell({ isOpen, tone = 'sky' }: { isOpen: boolean; to
   return (
     <span
       className={`neu-btn w-6 h-6 inline-flex items-center justify-center rounded-md border text-xs font-mono font-bold shrink-0 transition-all duration-200 ${
-        isOpen ? `${openMap[tone]} scale-105` : 'bg-[#181820] border-white/[0.1] text-zinc-300 hover:border-white/25'
+        isOpen ? `${openMap[tone]} scale-105` : 'bg-[#16161c] border-white/[0.1] text-zinc-300 hover:border-white/25'
       }`}
     >
       {isOpen ? '−' : '+'}
@@ -104,14 +104,14 @@ export function TableLoadAllFooter({
   }[tone];
 
   return (
-    <div className="px-4 py-3 border-t border-white/[0.06] bg-[#0e0e12] flex items-center justify-between text-xs">
+    <div className="px-4 py-3 border-t border-white/[0.06] bg-[#09090c] flex items-center justify-between text-xs">
       <span className="font-mono text-zinc-400">
         Displaying {visibleCount} of {totalCount} {noun}
       </span>
       <button
         type="button"
         onClick={onToggle}
-        className={`neu-btn px-3 py-1 rounded-lg bg-[#181820] hover:bg-white/[0.08] border border-white/[0.1] font-mono cursor-pointer ${textTone}`}
+        className={`neu-btn px-3 py-1 rounded-lg bg-[#16161c] hover:bg-white/[0.08] border border-white/[0.1] font-mono cursor-pointer ${textTone}`}
       >
         {showAll ? 'Show Compact 120' : `Load All ${totalCount} ${noun}`}
       </button>

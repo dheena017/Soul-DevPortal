@@ -243,14 +243,14 @@ export default function StorageNetworkTab({ specs, live, historyWindowSec = 60 }
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-zinc-300">
-                    <span className="px-2 py-0.5 rounded bg-[#0c0c10] border border-white/[0.08]">{formatBytes(disk.sizeBytes, 1)}</span>
-                    <span className="px-2 py-0.5 rounded bg-[#0c0c10] border border-white/[0.08]">{disk.partitionStyle}</span>
-                    <span className="px-2 py-0.5 rounded bg-[#0c0c10] border border-white/[0.08]">{disk.sectorAlignment}</span>
+                    <span className="px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08]">{formatBytes(disk.sizeBytes, 1)}</span>
+                    <span className="px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08]">{disk.partitionStyle}</span>
+                    <span className="px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08]">{disk.sectorAlignment}</span>
                     <span
                       className={`px-2 py-0.5 rounded border ${
                         specs.sensorCapabilities?.nvmeSmartAvailable
                           ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                          : 'bg-[#0c0c10] border-white/[0.08] text-zinc-400'
+                          : 'bg-[#09090c] border-white/[0.08] text-zinc-400'
                       }`}
                     >
                       {specs.sensorCapabilities?.nvmeSmartAvailable ? 'SMART Counters Active' : 'SMART IOCTL Requires Admin'}
@@ -284,7 +284,7 @@ export default function StorageNetworkTab({ specs, live, historyWindowSec = 60 }
                   <strong className="text-purple-300">{specs.host.pagefile.currentMB} MB Used</strong>
                   <span className="text-zinc-400"> / {specs.host.pagefile.allocatedMB} MB Allocated</span>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-[#0c0c10] border border-white/[0.08] text-[10px] text-zinc-300">
+                <span className="px-2 py-0.5 rounded bg-[#09090c] border border-white/[0.08] text-[10px] text-zinc-300">
                   Peak {specs.host.pagefile.peakMB} MB
                 </span>
               </div>
@@ -320,7 +320,7 @@ export default function StorageNetworkTab({ specs, live, historyWindowSec = 60 }
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2 min-w-0">
                     <strong className="font-mono text-white">{vol.mountpoint}</strong>
-                    <span className="px-1.5 py-0.5 rounded bg-[#0c0c10] border border-white/[0.08] text-[10px] font-mono text-zinc-400">
+                    <span className="px-1.5 py-0.5 rounded bg-[#09090c] border border-white/[0.08] text-[10px] font-mono text-zinc-400">
                       {vol.fstype}
                     </span>
                   </div>
@@ -328,7 +328,7 @@ export default function StorageNetworkTab({ specs, live, historyWindowSec = 60 }
                     {formatBytes(vol.usedBytes, 1)} / {formatBytes(vol.totalBytes, 1)} ({vol.usedPercent}%)
                   </span>
                 </div>
-                <div className="neu-inset w-full h-2.5 rounded-full bg-[#0c0c10] overflow-hidden border border-white/[0.06]">
+                <div className="neu-inset w-full h-2.5 rounded-full bg-[#09090c] overflow-hidden border border-white/[0.06]">
                   <div
                     className={`h-full rounded-full sys-bar-shimmer transition-all duration-300 ${
                       vol.usedPercent >= 90 ? 'bg-rose-500' : vol.usedPercent >= 75 ? 'bg-amber-400' : 'soul-gradient-bar'

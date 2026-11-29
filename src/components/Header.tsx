@@ -92,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({
     : null;
 
   return (
-    <header className="w-full h-14 bg-[#0d0d10]/[0.97] border-b border-white/[0.08] sticky top-0 z-30 shrink-0 transition-[filter,opacity] duration-200" role="banner">
+    <header className="w-full h-14 bg-[#09090c]/[0.97] border-b border-white/[0.08] sticky top-0 z-30 shrink-0 transition-[filter,opacity] duration-200" role="banner">
       <div className="w-full max-w-[1800px] mx-auto h-full px-3 sm:px-4 lg:px-5 flex items-center justify-between gap-2.5 min-w-0">
         {/* ── Left: Sidebar Toggle & Breadcrumbs ── */}
         <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0 overflow-hidden">
@@ -123,7 +123,7 @@ export const Header: React.FC<HeaderProps> = ({
           <nav className="flex items-center gap-1 text-xs flex-1 min-w-0 overflow-hidden" aria-label="Breadcrumb navigation">
             <button
               type="button"
-              className="neu-btn group inline-flex items-center gap-1.5 h-8 px-2 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-sky-400/35 hover:bg-white/[0.06] font-mono text-zinc-200 hover:text-white transition-all shrink-0 cursor-pointer"
+              className="neu-btn group inline-flex items-center gap-1.5 h-8 px-2 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-white/[0.2] hover:bg-white/[0.06] font-mono text-zinc-200 hover:text-white transition-all shrink-0 cursor-pointer"
               onClick={() => onNavigate('overview')}
               title="Go to Overview Dashboard"
             >
@@ -153,7 +153,7 @@ export const Header: React.FC<HeaderProps> = ({
                     </button>
                   ) : (
                     <span
-                      className="neu-tile inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#1a1a22] border border-white/15 text-white font-semibold min-w-0 max-w-full overflow-hidden"
+                      className="neu-tile inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#1c1c21] border border-white/15 text-white font-semibold min-w-0 max-w-full overflow-hidden"
                       title={crumb.label}
                     >
                       {breadcrumbs.length > 2 && (
@@ -180,7 +180,7 @@ export const Header: React.FC<HeaderProps> = ({
             onChange={onSearchChange}
             placeholder="Search..."
             aria-label="Search package and application documentation"
-            className="w-full h-8 pl-8 pr-7 rounded-lg bg-[#09090c] border border-white/[0.08] text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-sky-400/45 font-mono transition-all"
+            className="w-full h-8 pl-8 pr-7 rounded-lg bg-[#09090c] border border-white/[0.08] text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-white/25 font-mono transition-all"
           />
           {query ? (
             <button
@@ -206,18 +206,18 @@ export const Header: React.FC<HeaderProps> = ({
               role="tab"
               aria-selected={isProjectsActive}
               className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                isProjectsActive ? 'text-white font-bold border border-white/20' : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent'
+                isProjectsActive ? 'bg-[#16161c] text-white font-bold border border-white/20' : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent'
               }`}
               onClick={() => onNavigate('projects')}
               title={`Pillar 1: Applications (${projectsCount})`}
             >
-              <svg className={`w-3.5 h-3.5 shrink-0 ${isProjectsActive ? 'text-emerald-400' : 'text-zinc-500'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={`w-3.5 h-3.5 shrink-0 ${isProjectsActive ? 'text-white' : 'text-zinc-500'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="2" y="3" width="20" height="14" rx="2" />
                 <line x1="8" y1="21" x2="16" y2="21" />
                 <line x1="12" y1="17" x2="12" y2="21" />
               </svg>
               <span>Projects</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isProjectsActive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 font-bold' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25'}`}>
+              <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isProjectsActive ? 'bg-white/[0.14] text-white border border-white/20 font-bold' : 'bg-white/[0.06] text-zinc-300 border border-white/[0.1]'}`}>
                 {projectsCount}
               </span>
             </button>
@@ -227,18 +227,18 @@ export const Header: React.FC<HeaderProps> = ({
               role="tab"
               aria-selected={isPackagesActive}
               className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                isPackagesActive ? 'text-white font-bold border border-white/20' : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent'
+                isPackagesActive ? 'bg-[#16161c] text-white font-bold border border-white/20' : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent'
               }`}
               onClick={() => onNavigate('packages')}
               title={`Pillar 2: Shared Libraries (${packagesCount})`}
             >
-              <svg className={`w-3.5 h-3.5 shrink-0 ${isPackagesActive ? 'text-purple-400' : 'text-zinc-500'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={`w-3.5 h-3.5 shrink-0 ${isPackagesActive ? 'text-white' : 'text-zinc-500'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                 <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
                 <line x1="12" y1="22.08" x2="12" y2="12" />
               </svg>
               <span>Packages</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isPackagesActive ? 'bg-purple-500/20 text-purple-300 border border-purple-500/35 font-bold' : 'bg-purple-500/15 text-purple-400 border border-purple-500/25'}`}>
+              <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isPackagesActive ? 'bg-white/[0.14] text-white border border-white/20 font-bold' : 'bg-white/[0.06] text-zinc-300 border border-white/[0.1]'}`}>
                 {packagesCount}
               </span>
             </button>
@@ -248,17 +248,17 @@ export const Header: React.FC<HeaderProps> = ({
               role="tab"
               aria-selected={isDocsActive}
               className={`inline-flex items-center gap-1.5 h-7 px-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                isDocsActive ? 'text-white font-bold border border-white/20' : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent'
+                isDocsActive ? 'bg-[#16161c] text-white font-bold border border-white/20' : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent'
               }`}
               onClick={() => onNavigate('docs')}
               title={`Pillar 3: Documentation Hub (${docsCount} Guides)`}
             >
-              <svg className={`w-3.5 h-3.5 shrink-0 ${isDocsActive ? 'text-sky-400' : 'text-zinc-500'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={`w-3.5 h-3.5 shrink-0 ${isDocsActive ? 'text-white' : 'text-zinc-500'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
               </svg>
               <span>Docs</span>
-              <span className={`hidden 2xl:inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isDocsActive ? 'bg-sky-500/20 text-sky-300 border border-sky-500/35 font-bold' : 'bg-sky-500/15 text-sky-400 border border-sky-500/25'}`}>
+              <span className={`hidden 2xl:inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isDocsActive ? 'bg-white/[0.14] text-white border border-white/20 font-bold' : 'bg-white/[0.06] text-zinc-300 border border-white/[0.1]'}`}>
                 {docsCount}
               </span>
             </button>
@@ -270,19 +270,19 @@ export const Header: React.FC<HeaderProps> = ({
               role="tab"
               aria-selected={isEverydayRoute(active)}
               className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                isEverydayRoute(active) ? 'text-white font-bold border border-white/20' : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent'
+                isEverydayRoute(active) ? 'bg-[#16161c] text-white font-bold border border-white/20' : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent'
               }`}
               onClick={() => onNavigate('everyday')}
               title="Everyday Utilities — Tasks, Notes, Focus, Habits, Budget, Converters & Checklists (Ctrl+7)"
             >
-              <svg className={`w-3.5 h-3.5 shrink-0 ${isEverydayRoute(active) ? 'text-emerald-400' : 'text-zinc-500'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={`w-3.5 h-3.5 shrink-0 ${isEverydayRoute(active) ? 'text-white' : 'text-zinc-500'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="3" y="3" width="7" height="7" rx="1.5" />
                 <rect x="14" y="3" width="7" height="7" rx="1.5" />
                 <rect x="14" y="14" width="7" height="7" rx="1.5" />
                 <rect x="3" y="14" width="7" height="7" rx="1.5" />
               </svg>
               <span>Everyday Utilities</span>
-              <span className={`hidden 2xl:inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isEverydayRoute(active) ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 font-bold' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25'}`}>
+              <span className={`hidden 2xl:inline-flex px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isEverydayRoute(active) ? 'bg-white/[0.14] text-white border border-white/20 font-bold' : 'bg-white/[0.06] text-zinc-300 border border-white/[0.1]'}`}>
                 {EVERYDAY_TABS.length}
               </span>
             </button>
@@ -302,11 +302,11 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label="Open Changelog in new tab or panel"
             className={`neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-semibold border transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 ${
               isChangelogActive
-                ? 'bg-sky-500/20 border-sky-400/45 text-white font-bold'
-                : 'bg-[#16161c] border-sky-400/30 text-sky-200 hover:text-white hover:border-sky-400/55 hover:bg-sky-500/12'
+                ? 'bg-white/[0.12] border-white/25 text-white font-bold'
+                : 'bg-[#16161c] border-white/[0.08] text-zinc-200 hover:text-white hover:border-white/[0.2] hover:bg-white/[0.06]'
             }`}
           >
-            <svg className="w-3.5 h-3.5 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg className="w-3.5 h-3.5 text-zinc-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 6h14" />
               <path d="M4 12h10" />
               <path d="M4 18h8" />
@@ -314,7 +314,7 @@ export const Header: React.FC<HeaderProps> = ({
               <path d="M15 16l3-3 3 3" />
             </svg>
             <span className="hidden sm:inline">Changelog</span>
-            <span className="hidden xl:inline text-[10px] font-mono text-sky-300/80" aria-hidden="true">↗</span>
+            <span className="hidden xl:inline text-[10px] font-mono text-zinc-400" aria-hidden="true">↗</span>
           </button>
 
           <button
@@ -323,11 +323,11 @@ export const Header: React.FC<HeaderProps> = ({
             title={quickTelemetry ? `Computer Monitor · CPU ${quickTelemetry.cpu}% · RAM ${quickTelemetry.ram}%` : 'Open Computer & Performance Monitor'}
             className={`neu-btn hidden md:inline-flex items-center gap-1.5 h-8 px-2 rounded-lg text-[11px] font-mono tabular-nums border transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap ${
               active === 'computer' || active === 'system'
-                ? 'bg-sky-500/20 border-sky-400/40 text-sky-200 font-bold shadow-[0_0_16px_rgba(56,189,248,0.18)]'
-                : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-sky-400/30 hover:bg-sky-500/10'
+                ? 'bg-white/[0.12] border-white/25 text-white font-bold'
+                : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2] hover:bg-white/[0.06]'
             }`}
           >
-            <MiniRadialRing percent={quickTelemetry?.cpu ?? 22} color="#38bdf8" size={14} />
+            <MiniRadialRing percent={quickTelemetry?.cpu ?? 22} color="#a1a1aa" size={14} />
             {quickTelemetry && profile.showHostMetricsInHeader ? (
               <span>
                 <span className="hidden 2xl:inline">CPU </span>
@@ -371,13 +371,9 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'Desktop App Download, Shortcut & Commands (?)'
             }
             aria-label="Open desktop app installer and keyboard shortcuts"
-            className={`neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-semibold border transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 ${
-              typeof window !== 'undefined' && window.soulDesktop?.isDesktop
-                ? 'bg-emerald-500/12 border-emerald-500/35 text-emerald-200 hover:bg-emerald-500/20'
-                : 'bg-[#16161c] border-sky-400/30 text-zinc-200 hover:text-white hover:border-sky-400/50 hover:bg-sky-500/12'
-            }`}
+            className="neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-semibold border transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 bg-[#16161c] border-white/[0.08] text-zinc-200 hover:text-white hover:border-white/[0.2] hover:bg-white/[0.06]"
           >
-            <svg className="w-3.5 h-3.5 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg className="w-3.5 h-3.5 text-zinc-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="2" y="3" width="20" height="14" rx="2" />
               <line x1="8" y1="21" x2="16" y2="21" />
               <line x1="12" y1="17" x2="12" y2="21" />
@@ -407,7 +403,7 @@ export const Header: React.FC<HeaderProps> = ({
             aria-current={isProfileActive ? 'page' : undefined}
             className={`neu-btn inline-flex items-center gap-1.5 h-8 px-2 rounded-lg text-xs font-semibold border transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 ${
               isProfileActive
-                ? 'bg-sky-500/20 border-sky-400/45 text-white font-bold shadow-[0_0_16px_rgba(56,189,248,0.18)]'
+                ? 'bg-white/[0.12] border-white/25 text-white font-bold'
                 : 'bg-[#16161c] border-white/[0.08] text-zinc-200 hover:text-white hover:border-white/[0.22] hover:bg-white/[0.06]'
             }`}
           >

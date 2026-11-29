@@ -13,41 +13,42 @@
   --neu-inset: #09090c;
   --neu-inset-deep: #070708;
 
-  --neu-light-glow: rgba(255, 255, 255, 0.052);
-  --neu-light-edge: rgba(255, 255, 255, 0.09);
-  --neu-dark-cast: rgba(0, 0, 0, 0.94);
-  --neu-dark-deep: rgba(0, 0, 0, 0.98);
+  --neu-light-glow: rgba(255, 255, 255, 0.032);
+  --neu-light-edge: rgba(255, 255, 255, 0.075);
+  --neu-dark-cast: rgba(0, 0, 0, 0.82);
+  --neu-dark-deep: rgba(0, 0, 0, 0.92);
 
-  /* Pure Neutral Dark Neumorphic Elevations */
+  /* Refined Obsidian Dark Neumorphic Elevations */
   --neu-shadow-card:
-    8px 8px 18px var(--neu-dark-cast),
-    -4px -4px 12px var(--neu-light-glow),
+    6px 6px 16px var(--neu-dark-cast),
+    -3px -3px 8px var(--neu-light-glow),
     inset 0 1px 0 var(--neu-light-edge),
-    inset 1px 1px 0 rgba(255, 255, 255, 0.036);
+    inset 1px 0 0 rgba(255, 255, 255, 0.028);
 
   --neu-shadow-card-hover:
-    11px 11px 24px var(--neu-dark-deep),
-    -5px -5px 14px rgba(255, 255, 255, 0.068),
-    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    10px 12px 24px var(--neu-dark-deep),
+    -4px -4px 10px rgba(255, 255, 255, 0.042),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 1px 0 0 rgba(255, 255, 255, 0.04);
 
   --neu-shadow-pill:
-    4px 4px 10px rgba(0, 0, 0, 0.9),
-    -2px -2px 6px rgba(255, 255, 255, 0.045),
-    inset 0 1px 0 rgba(255, 255, 255, 0.075);
+    3px 4px 10px rgba(0, 0, 0, 0.78),
+    -2px -2px 6px rgba(255, 255, 255, 0.028),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 
   --neu-shadow-pressed:
-    inset 3px 3px 8px rgba(0, 0, 0, 0.96),
-    inset -2px -2px 5px rgba(255, 255, 255, 0.04),
-    0 1px 0 rgba(255, 255, 255, 0.035);
-
-  --neu-shadow-inset:
-    inset 4px 4px 10px rgba(0, 0, 0, 0.96),
-    inset -2px -2px 6px rgba(255, 255, 255, 0.042),
+    inset 3px 3px 7px rgba(0, 0, 0, 0.92),
+    inset -1px -1px 4px rgba(255, 255, 255, 0.028),
     0 1px 0 rgba(255, 255, 255, 0.03);
 
+  --neu-shadow-inset:
+    inset 3px 3px 8px rgba(0, 0, 0, 0.9),
+    inset -1px -1px 4px rgba(255, 255, 255, 0.026),
+    0 1px 0 rgba(255, 255, 255, 0.028);
+
   --neu-shadow-modal:
-    16px 20px 44px rgba(0, 0, 0, 0.96),
-    -5px -5px 14px rgba(255, 255, 255, 0.05),
+    0 24px 56px rgba(0, 0, 0, 0.92),
+    -4px -4px 12px rgba(255, 255, 255, 0.03),
     inset 0 1px 0 rgba(255, 255, 255, 0.095);
 }
 
@@ -200,15 +201,15 @@ kbd {
 [role="tab"]:not([aria-selected="true"]):hover {
   background-color: rgba(255, 255, 255, 0.04);
   box-shadow:
-    2px 2px 6px rgba(0, 0, 0, 0.7),
-    -1px -1px 4px rgba(255, 255, 255, 0.03);
+    2px 2px 6px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 [role="tab"][aria-selected="true"] {
-  background: linear-gradient(145deg, #212126 0%, #16161c 100%) !important;
+  background: linear-gradient(155deg, #1c1c21 0%, #151519 100%) !important;
   box-shadow:
-    4px 4px 10px rgba(0, 0, 0, 0.9),
-    -2px -2px 6px rgba(255, 255, 255, 0.045),
+    3px 4px 10px rgba(0, 0, 0, 0.8),
+    -1px -1px 4px rgba(255, 255, 255, 0.03),
     inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
 }
 
@@ -221,12 +222,18 @@ span[class*="rounded-md"][class*="bg-[#1"]:not(.neu-inset):not(.neu-well):not(.n
 span[class*="rounded-lg"][class*="bg-[#1"]:not(.neu-inset):not(.neu-well):not(.neu-tray),
 code[class*="rounded-md"][class*="bg-[#1"]:not(.neu-inset):not(.neu-well):not(.neu-tray),
 code[class*="rounded-lg"][class*="bg-[#1"]:not(.neu-inset):not(.neu-well):not(.neu-tray),
-button[class*="rounded-"][class*="bg-white/["]:not([role="tab"]):not(.neu-inset),
-a[class*="rounded-"][class*="bg-white/["]:not(.neu-inset) {
+button[class*="rounded-"][class*="bg-white/["]:not([role="tab"]):not(.neu-inset):not(.no-neu),
+a[class*="rounded-"][class*="bg-white/["]:not(.neu-inset):not(.no-neu) {
   box-shadow:
     3px 3px 7px rgba(0, 0, 0, 0.88),
     -1.5px -1.5px 4px rgba(255, 255, 255, 0.042),
     inset 0 1px 0 rgba(255, 255, 255, 0.068);
+}
+
+aside nav button:not(.neu-tile):not(.neu-btn),
+aside nav a:not(.neu-tile):not(.neu-btn) {
+  box-shadow: none !important;
+  background-image: none !important;
 }
 
 /* Primary Embossed High-Contrast CTA Buttons (Original white tint + tactile bevel) */
@@ -279,27 +286,26 @@ table {
   border-spacing: 0;
 }
 
-/* Embedded Accent Toggle Pills & Action Controls (Pure Neutral Relief, Original Hue Preserved) */
-[class*="rounded-"][class*="border"][class*="bg-emerald-500/1"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-emerald-500/2"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-sky-500/1"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-sky-500/2"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-amber-500/1"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-amber-500/2"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-purple-500/1"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-purple-500/2"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-indigo-500/1"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-indigo-500/2"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-violet-500/1"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-violet-500/2"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-cyan-500/1"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-cyan-500/2"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-rose-500/1"]:not(.neu-inset):not(.neu-well),
-[class*="rounded-"][class*="border"][class*="bg-rose-500/2"]:not(.neu-inset):not(.neu-well) {
+/* Interactive Accent Action Buttons (Pure Neutral Relief, Static Badges Stay Flat & Crisp) */
+button[class*="rounded-"][class*="border"][class*="bg-emerald-500/1"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-emerald-500/2"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-sky-500/1"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-sky-500/2"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-amber-500/1"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-amber-500/2"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-purple-500/1"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-purple-500/2"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-indigo-500/1"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-indigo-500/2"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-violet-500/1"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-violet-500/2"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-cyan-500/1"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-cyan-500/2"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-rose-500/1"]:not(.neu-inset):not(.neu-well),
+button[class*="rounded-"][class*="border"][class*="bg-rose-500/2"]:not(.neu-inset):not(.neu-well) {
   box-shadow:
-    3px 3px 8px rgba(0, 0, 0, 0.82),
-    -1px -1px 4px rgba(255, 255, 255, 0.032),
-    inset 0 1px 0 rgba(255, 255, 255, 0.085);
+    2px 3px 7px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.075);
 }
 
 /* Respect Reduced Motion */

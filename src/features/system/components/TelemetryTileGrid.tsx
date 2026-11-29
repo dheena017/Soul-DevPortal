@@ -34,7 +34,7 @@ const BADGE_CLASSES: Record<NonNullable<TelemetryTileItem['badgeTone']>, string>
 function getMatrixTileStyle(percent: number, muted?: boolean, explicitTone?: TelemetryTileItem['tone']) {
   if (muted || explicitTone === 'muted') {
     return {
-      surface: 'bg-[#111318] border-white/[0.06] text-zinc-500',
+      surface: 'bg-[#121216] border-white/[0.06] text-zinc-500',
       valueClass: 'text-zinc-400',
       stroke: '#3f3f46',
     };
@@ -54,7 +54,7 @@ function getMatrixTileStyle(percent: number, muted?: boolean, explicitTone?: Tel
     };
   }
   return {
-    surface: 'bg-[#0e1e29]/85 border-sky-500/25 text-zinc-100',
+    surface: 'bg-[#1c1c21]/85 border-sky-500/25 text-zinc-100',
     valueClass: 'text-sky-200',
     stroke: '#38bdf8',
   };
@@ -70,7 +70,7 @@ export default function TelemetryTileGrid({
 }: TelemetryTileGridProps) {
   return (
     <div
-      className={`p-4 rounded-2xl bg-[#111217] border border-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] flex flex-col gap-3 ${className}`}
+      className={`p-4 rounded-2xl bg-[#121216] border border-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] flex flex-col gap-3 ${className}`}
     >
       <div className="flex items-center justify-between gap-2 text-xs">
         <span className="font-semibold text-zinc-200 truncate">{title}</span>

@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import CopyButton from './CopyButton';
 import { ProjectData } from '../types';
+import { formatProjectTitle } from '../features/projects/projectsConstants';
 
 export interface WorkspaceProjectsProps {
   projects?: ProjectData[];
@@ -58,7 +59,7 @@ export default function WorkspaceProjects({ projects = [], onBack }: WorkspacePr
           Workspace <span className="text-neutral-300 font-mono">Applications &amp; Ports</span>
         </h1>
         <p className="text-xs md:text-sm text-neutral-400 leading-relaxed max-w-4xl">
-          Catalog of all 9 applications consuming the shared packages, their assigned development ports, backend servers, databases, and AI engines.
+          Catalog of all {projects.length} applications consuming the shared packages, their assigned development ports, backend servers, databases, and AI engines.
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
@@ -110,8 +111,8 @@ export default function WorkspaceProjects({ projects = [], onBack }: WorkspacePr
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredProjects.map((p) => (
           <div key={p.id} className="p-5 rounded-2xl neu-card neu-card-interactive bg-[#151519] border border-[#212126] hover:border-neutral-500 transition-all duration-200 flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-neutral-200">{p.title}</h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-base font-bold text-neutral-200 truncate">{formatProjectTitle(p.id, p.title)}</h3>
               <CopyButton text={`http://localhost:${p.frontendPort || 5173}`} label="Copy URL" variant="compact" />
             </div>
             <p className="text-xs text-neutral-400 line-clamp-2">{p.description}</p>

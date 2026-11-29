@@ -595,7 +595,7 @@ export default function ProfileView({
             onClick={() => setActiveSection(tab.id as typeof activeSection)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               activeSection === tab.id
-                ? 'bg-[#1a1a22] text-white border border-white/15 font-bold'
+                ? 'bg-[#1c1c21] text-white border border-white/15 font-bold'
                 : 'text-zinc-400 hover:text-white border border-transparent'
             }`}
           >

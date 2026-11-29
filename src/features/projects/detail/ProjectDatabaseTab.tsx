@@ -67,7 +67,7 @@ export default function ProjectDatabaseTab({ project, tables, isLoading = false 
 
       <div className="flex flex-col gap-4">
         {/* Visual WAL Persistence Pipeline Diagram */}
-        <div className="neu-inset w-full p-3.5 rounded-xl bg-[#0b0b0f] border border-white/[0.08] overflow-x-auto">
+        <div className="neu-inset w-full p-3.5 rounded-xl bg-[#09090c] border border-white/[0.08] overflow-x-auto">
           <div className="flex items-center justify-between gap-2 min-w-[460px]">
             <div className="neu-tile flex-1 flex items-center gap-2.5 px-3 py-2 rounded-lg bg-purple-500/10 border border-purple-500/30 portal-card-hover">
               <span className="text-base portal-emblem-hover">⚙️</span>

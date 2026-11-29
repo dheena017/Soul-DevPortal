@@ -18,7 +18,12 @@ export const PROJECT_LOGOS: Record<string, string> = {
   'college-management-system': '/project-logos/college-management-system.svg',
   'globalpulse-ai': '/project-logos/globalpulse-ai.svg',
   'postcraft-ai': '/project-logos/postcraft-ai.svg',
-  'home-management': '/project-logos/college-management-system.svg',
+  'home-management': '/project-logos/home-management.svg',
+  'aether-dimension': '/project-logos/aether-dimension.svg',
+  'indikart': '/project-logos/indikart.svg',
+  'blogs': '/project-logos/blogs.svg',
+  'personal-email-assistant': '/project-logos/personal-email-assistant.svg',
+  'daily-standup-generator': '/project-logos/daily-standup-generator.svg',
   'devportal': '/favicon.svg',
 };
 
@@ -114,6 +119,51 @@ export const PROJECT_BRAND_MAP: Record<string, ProjectBrandInfo> = {
     tag: 'Household & Belongings ERP',
     primaryCapability: 'Home Inventory, Warranties, Groceries & Tasks',
   },
+  'aether-dimension': {
+    name: 'Aether Dimension',
+    shortName: 'Aether',
+    icon: '🌌',
+    themeColor: '#8b5cf6',
+    accentBg: 'rgba(139, 92, 246, 0.12)',
+    tag: 'Spatial Web Engine',
+    primaryCapability: '3D Interactive Canvas & Telemetry',
+  },
+  'indikart': {
+    name: 'IndiKart Super-App',
+    shortName: 'IndiKart',
+    icon: '🛍️',
+    themeColor: '#f59e0b',
+    accentBg: 'rgba(245, 158, 11, 0.12)',
+    tag: 'E-Commerce SPA',
+    primaryCapability: 'Client-Side AI Shopping Concierge',
+  },
+  'blogs': {
+    name: 'Blogs Studio',
+    shortName: 'Blogs',
+    icon: '📝',
+    themeColor: '#38bdf8',
+    accentBg: 'rgba(56, 189, 248, 0.12)',
+    tag: 'Editorial Platform',
+    primaryCapability: 'Client-Side Niche & Idea Generator',
+  },
+  'personal-email-assistant': {
+    name: 'Personal Email Assistant',
+    shortName: 'Email AI',
+    icon: '✉️',
+    themeColor: '#06b6d4',
+    accentBg: 'rgba(6, 182, 212, 0.12)',
+    tag: 'Inbox Copilot',
+    primaryCapability: 'Gemini AI + Smart Offline Fallback',
+  },
+  'daily-standup-generator': {
+    name: 'Daily Stand-Up Generator',
+    shortName: 'StandUp AI',
+    icon: '📋',
+    themeColor: '#10b981',
+    accentBg: 'rgba(16, 185, 129, 0.12)',
+    tag: 'Sprint Planner',
+    primaryCapability: 'Gemini AI + Heuristic Stand-Up Planner',
+  },
   'devportal': {
     name: 'Soul Developer Portal',
     shortName: 'DevPortal',
@@ -157,6 +207,11 @@ export const PROJECT_DESCRIPTIONS: Record<string, string> = {
   'globalpulse-ai': 'Real-time international news aggregator and breaking alerts synthesizer powered by Gemini AI.',
   'postcraft-ai': 'Multi-platform social media post generation, smart publishing scheduler, and AI marketing assistant.',
   'home-management': 'Unified household document vault, warranty lifecycle tracker, spatial room inventory, maintenance logs, and utility telemetry OS.',
+  'aether-dimension': 'Interactive 3D spatial web engine built with React Three Fiber, GSAP motion choreography, and real-time telemetry.',
+  'indikart': 'Localized e-commerce super-app featuring a client-side AI shopping concierge, cart persistence, and instant storefront discovery.',
+  'blogs': 'Personal and editorial publishing platform with a client-side niche and article idea generator.',
+  'personal-email-assistant': 'AI-powered inbox copilot with Gemini drafting, smart triage, and offline heuristic fallback.',
+  'daily-standup-generator': 'Automated daily stand-up and sprint planner combining Gemini AI summaries with heuristic task tracking.',
 };
 
 export const PROJECT_TAGS: Record<string, string[]> = {
@@ -169,6 +224,11 @@ export const PROJECT_TAGS: Record<string, string[]> = {
   'globalpulse-ai': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'Gemini AI'],
   'postcraft-ai': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'GenAI'],
   'home-management': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'SQLite'],
+  'aether-dimension': ['React 19', 'Three.js', 'Vite 6', 'WebGL', 'Client-Only'],
+  'indikart': ['React 19', 'Vite 8', 'Tailwind v4', 'localStorage', 'Client-Only'],
+  'blogs': ['React 19', 'Vite', 'Tailwind v4', 'localStorage', 'Client-Only'],
+  'personal-email-assistant': ['React 19', 'FastAPI', 'Vite', 'Tailwind v4', 'Gemini AI'],
+  'daily-standup-generator': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'Gemini AI'],
 };
 
 export const PROJECT_FEATURES_MAP: Record<string, string[]> = {

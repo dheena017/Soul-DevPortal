@@ -35,7 +35,7 @@ const CATEGORY_STYLES: Record<ScheduleCategory, string> = {
   Study: 'bg-indigo-500/15 border-indigo-400/35 text-indigo-200',
   Health: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200',
   Meals: 'bg-amber-500/15 border-amber-400/35 text-amber-200',
-  Rest: 'bg-[#16171e]/90 border-white/[0.12] text-zinc-300',
+  Rest: 'bg-[#16161c]/90 border-white/[0.12] text-zinc-300',
 };
 
 const DEFAULT_SCHEDULE_STATE: ScheduleWorkspaceState = {
@@ -172,7 +172,7 @@ export const SchedulePlannerTab: React.FC = () => {
     <div className="flex flex-col gap-5">
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
         {/* Daily Time-Block Agenda */}
-        <section className="xl:col-span-7 rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col xl:h-[640px]">
+        <section className="xl:col-span-7 rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col xl:h-[640px]">
           <div className="relative overflow-hidden px-5 pt-4 pb-3.5 border-b border-white/[0.07] shrink-0 flex flex-wrap items-center justify-between gap-3">
             <HeroArtworkBackdrop src="/visuals/pillar-scripts-terminal.jpg" alt="" opacityClass="opacity-70 sm:opacity-85" />
             <div className="relative z-10 min-w-0">
@@ -188,13 +188,13 @@ export const SchedulePlannerTab: React.FC = () => {
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
                 aria-label="Schedule date"
-                className="h-8 px-2.5 rounded-lg bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white"
+                className="h-8 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white"
               />
               <button
                 type="button"
                 onClick={copyMarkdownAgenda}
                 disabled={dayBlocks.length === 0}
-                className="neu-btn h-8 px-3 rounded-lg bg-[#16171e] border border-white/[0.1] disabled:opacity-40 text-xs font-mono text-sky-300 cursor-pointer"
+                className="neu-btn h-8 px-3 rounded-lg bg-[#16161c] border border-white/[0.1] disabled:opacity-40 text-xs font-mono text-sky-300 cursor-pointer"
               >
                 {copiedSchedule ? '✓ Copied .md' : 'Copy .md'}
               </button>
@@ -208,21 +208,21 @@ export const SchedulePlannerTab: React.FC = () => {
               <button
                 type="button"
                 onClick={() => applyPresetDay('workday')}
-                className="neu-btn px-2.5 py-1 rounded-lg bg-[#16171e] border border-white/[0.08] hover:border-sky-400/40 text-zinc-200 cursor-pointer"
+                className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-sky-400/40 text-zinc-200 cursor-pointer"
               >
                 ⚡ Focused Workday
               </button>
               <button
                 type="button"
                 onClick={() => applyPresetDay('study')}
-                className="neu-btn px-2.5 py-1 rounded-lg bg-[#16171e] border border-white/[0.08] hover:border-indigo-400/40 text-zinc-200 cursor-pointer"
+                className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-indigo-400/40 text-zinc-200 cursor-pointer"
               >
                 📖 Deep Study
               </button>
               <button
                 type="button"
                 onClick={() => applyPresetDay('weekend')}
-                className="neu-btn px-2.5 py-1 rounded-lg bg-[#16171e] border border-white/[0.08] hover:border-emerald-400/40 text-zinc-200 cursor-pointer"
+                className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-emerald-400/40 text-zinc-200 cursor-pointer"
               >
                 🌿 Weekend Recharge
               </button>
@@ -233,7 +233,7 @@ export const SchedulePlannerTab: React.FC = () => {
                 value={startHour}
                 onChange={(e) => setStartHour(Number(e.target.value))}
                 aria-label="Block start hour"
-                className="neu-inset h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white"
+                className="neu-inset h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white"
               >
                 {Array.from({ length: 17 }, (_, idx) => idx + 6).map((hr) => (
                   <option key={hr} value={hr}>{formatHourLabel(hr)}</option>
@@ -243,7 +243,7 @@ export const SchedulePlannerTab: React.FC = () => {
                 value={durationHrs}
                 onChange={(e) => setDurationHrs(Number(e.target.value))}
                 aria-label="Block duration"
-                className="neu-inset h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-zinc-200"
+                className="neu-inset h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-zinc-200"
               >
                 {[1, 2, 3, 4].map((d) => (
                   <option key={d} value={d}>{d}h</option>
@@ -253,7 +253,7 @@ export const SchedulePlannerTab: React.FC = () => {
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ScheduleCategory)}
                 aria-label="Block category"
-                className="neu-inset h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-zinc-200"
+                className="neu-inset h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200"
               >
                 {Object.keys(CATEGORY_STYLES).map((cat) => (
                   <option key={cat} value={cat}>{cat}</option>
@@ -265,7 +265,7 @@ export const SchedulePlannerTab: React.FC = () => {
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Time block activity..."
                 aria-label="Time block title"
-                className="neu-inset h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-white"
+                className="neu-inset h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white"
               />
               <button
                 type="submit"
@@ -276,7 +276,7 @@ export const SchedulePlannerTab: React.FC = () => {
             </form>
 
             {dayBlocks.length === 0 ? (
-              <div className="neu-inset flex-1 min-h-[180px] p-8 rounded-xl bg-[#08090c] border border-dashed border-white/[0.08] flex flex-col items-center justify-center gap-2 text-center text-xs text-zinc-400">
+              <div className="neu-inset flex-1 min-h-[180px] p-8 rounded-xl bg-[#09090c] border border-dashed border-white/[0.08] flex flex-col items-center justify-center gap-2 text-center text-xs text-zinc-400">
                 <span className="text-zinc-300 font-semibold">No time blocks scheduled for {selectedDate}</span>
                 <span className="text-[11px] text-zinc-500 max-w-sm">
                   Add a custom block above or load a day template like Focused Workday or Deep Study.
@@ -292,7 +292,7 @@ export const SchedulePlannerTab: React.FC = () => {
                   <div
                     key={b.id}
                     className={`p-3 rounded-xl border flex items-center justify-between gap-3 shrink-0 transition-opacity ${
-                      b.done ? 'bg-[#0b0c10] border-white/[0.05] opacity-60' : CATEGORY_STYLES[b.category]
+                      b.done ? 'bg-[#09090c] border-white/[0.05] opacity-60' : CATEGORY_STYLES[b.category]
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -306,7 +306,7 @@ export const SchedulePlannerTab: React.FC = () => {
                         className={`w-6 h-6 rounded-lg border flex items-center justify-center text-xs shrink-0 cursor-pointer ${
                           b.done
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
-                            : 'bg-[#08090c]/60 border-white/20 text-transparent hover:text-zinc-300'
+                            : 'bg-[#09090c]/60 border-white/20 text-transparent hover:text-zinc-300'
                         }`}
                       >
                         ✓
@@ -334,7 +334,7 @@ export const SchedulePlannerTab: React.FC = () => {
             )}
           </div>
 
-          <div className="px-5 py-2.5 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10px] font-mono text-zinc-500 shrink-0">
+          <div className="px-5 py-2.5 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10px] font-mono text-zinc-500 shrink-0">
             <span>{dayBlocks.length} blocks · {totalPlannedHours}h planned</span>
             <span className={completedBlocks > 0 ? 'text-sky-300' : 'text-zinc-600'}>
               {completedBlocks}/{dayBlocks.length} completed
@@ -343,7 +343,7 @@ export const SchedulePlannerTab: React.FC = () => {
         </section>
 
         {/* Weekly Blueprint (Meals, Theme, Movement) */}
-        <section className="xl:col-span-5 rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col xl:h-[640px]">
+        <section className="xl:col-span-5 rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col xl:h-[640px]">
           <div className="relative overflow-hidden px-5 pt-4 pb-3.5 border-b border-white/[0.07] shrink-0 flex items-start justify-between gap-2">
             <HeroArtworkBackdrop src="/visuals/checklists-workspace.jpg" alt="" opacityClass="opacity-70 sm:opacity-85" />
             <div className="relative z-10 min-w-0">
@@ -352,7 +352,7 @@ export const SchedulePlannerTab: React.FC = () => {
                 Edit daily focus themes, meal ideas, and workouts across Monday–Sunday.
               </p>
             </div>
-            <span className="relative z-10 shrink-0 px-2.5 py-1 rounded-md neu-inset bg-[#080b12]/90 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
+            <span className="relative z-10 shrink-0 px-2.5 py-1 rounded-md neu-inset bg-[#09090c]/90 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
               Today: {todayWeekday}
             </span>
           </div>
@@ -374,8 +374,8 @@ export const SchedulePlannerTab: React.FC = () => {
                   key={day}
                   className={`p-2.5 rounded-xl border flex flex-col gap-1.5 shrink-0 transition-colors ${
                     isToday
-                      ? 'bg-[#0c1018] border-sky-400/35'
-                      : 'bg-[#08090c] border-white/[0.07]'
+                      ? 'bg-[#111115] border-sky-400/35'
+                      : 'bg-[#09090c] border-white/[0.07]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -401,7 +401,7 @@ export const SchedulePlannerTab: React.FC = () => {
                       onChange={(e) => updateWeeklyCell(day, { movement: e.target.value })}
                       placeholder="Movement / Exercise..."
                       aria-label={`${day} movement`}
-                      className="h-7 px-2 rounded-lg bg-[#16171e] border border-white/[0.06] text-[11px] text-emerald-300 w-36 focus:outline-none focus:border-emerald-400/40"
+                      className="h-7 px-2 rounded-lg bg-[#16161c] border border-white/[0.06] text-[11px] text-emerald-300 w-36 focus:outline-none focus:border-emerald-400/40"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -411,7 +411,7 @@ export const SchedulePlannerTab: React.FC = () => {
                       onChange={(e) => updateWeeklyCell(day, { focusTheme: e.target.value })}
                       placeholder="Focus theme..."
                       aria-label={`${day} focus theme`}
-                      className="h-7 px-2.5 rounded-lg bg-[#16171e] border border-white/[0.06] text-xs text-white focus:outline-none focus:border-sky-400/40"
+                      className="h-7 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.06] text-xs text-white focus:outline-none focus:border-sky-400/40"
                     />
                     <input
                       type="text"
@@ -419,7 +419,7 @@ export const SchedulePlannerTab: React.FC = () => {
                       onChange={(e) => updateWeeklyCell(day, { mealPlan: e.target.value })}
                       placeholder="Meals / groceries..."
                       aria-label={`${day} meal plan`}
-                      className="h-7 px-2.5 rounded-lg bg-[#16171e] border border-white/[0.06] text-xs text-amber-200 focus:outline-none focus:border-amber-400/40"
+                      className="h-7 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.06] text-xs text-amber-200 focus:outline-none focus:border-amber-400/40"
                     />
                   </div>
                 </div>
@@ -427,7 +427,7 @@ export const SchedulePlannerTab: React.FC = () => {
             })}
           </div>
 
-          <div className="px-5 py-2.5 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10px] font-mono text-zinc-500 shrink-0">
+          <div className="px-5 py-2.5 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10px] font-mono text-zinc-500 shrink-0">
             <span>Mon – Sun · 7 days</span>
             <span className="text-zinc-600">Synced live</span>
           </div>
@@ -674,9 +674,9 @@ export const ChecklistsAndReadingTab: React.FC = () => {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
       {/* Left: Shopping, Packing & Reusable Checklists */}
-      <section className="neu-card xl:col-span-7 rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
+      <section className="neu-card xl:col-span-7 rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
         {/* Hero Artwork Header Banner */}
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c0f15] shrink-0">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop
             src="/visuals/checklists-workspace.jpg"
             alt="Shopping, Packing & Checklists Visual"
@@ -705,7 +705,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                       ],
                     })
                   }
-                  className="px-2.5 py-1 rounded-lg bg-[#11151d]/90 border border-white/[0.1] hover:border-emerald-400/45 text-zinc-200 cursor-pointer transition-colors"
+                  className="px-2.5 py-1 rounded-lg bg-[#151519]/90 border border-white/[0.1] hover:border-emerald-400/45 text-zinc-200 cursor-pointer transition-colors"
                 >
                   + Sunday Reset Kit
                 </button>
@@ -723,14 +723,14 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                       ],
                     })
                   }
-                  className="neu-btn px-2.5 py-1 rounded-lg bg-[#11151d]/90 border border-white/[0.1] hover:border-sky-400/45 text-zinc-200 cursor-pointer transition-colors"
+                  className="neu-btn px-2.5 py-1 rounded-lg bg-[#151519]/90 border border-white/[0.1] hover:border-sky-400/45 text-zinc-200 cursor-pointer transition-colors"
                 >
                   + Day Trip Bag
                 </button>
               </div>
             </div>
 
-            <div className="neu-inset shrink-0 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#090b10]/90 border border-emerald-400/25">
+            <div className="neu-inset shrink-0 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#09090c]/90 border border-emerald-400/25">
               <MiniRadialRing percent={listStats.pct} color="#34d399" size={40} />
               <div className="flex flex-col">
                 <span className="text-xs font-extrabold font-mono text-white tabular-nums">
@@ -745,10 +745,10 @@ export const ChecklistsAndReadingTab: React.FC = () => {
         </div>
 
         {/* Organized List Switcher & Active List Controls */}
-        <div className="px-4 sm:px-5 pt-3.5 pb-3.5 border-b border-white/[0.06] bg-[#111218] flex flex-col gap-3 shrink-0">
+        <div className="px-4 sm:px-5 pt-3.5 pb-3.5 border-b border-white/[0.06] bg-[#111115] flex flex-col gap-3 shrink-0">
           {/* Row 1: Segmented List Tabs + Compact New List Form */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div className="neu-tray flex items-center gap-1 p-1 rounded-xl bg-[#090b10] border border-white/[0.07] overflow-x-auto scrollbar-none min-w-0" role="tablist" aria-label="Checklists">
+            <div className="neu-tray flex items-center gap-1 p-1 rounded-xl bg-[#09090c] border border-white/[0.07] overflow-x-auto scrollbar-none min-w-0" role="tablist" aria-label="Checklists">
               {lists.map((l) => {
                 const done = l.items.filter((i) => i.checked).length;
                 const active = selectedList?.id === l.id;
@@ -784,7 +784,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                 value={newListIcon}
                 onChange={(e) => setNewListIcon(e.target.value)}
                 aria-label="New list icon"
-                className="neu-inset h-8 px-1.5 rounded-lg bg-[#08090c] border border-white/[0.1] text-xs text-white focus:outline-none"
+                className="neu-inset h-8 px-1.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none"
               >
                 {['📋', '🛒', '✈️', '🎒', '🧹', '🏠', '💻', '🎁'].map((ic) => (
                   <option key={ic} value={ic}>{ic}</option>
@@ -796,7 +796,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                 onChange={(e) => setNewListName(e.target.value)}
                 placeholder="Create new list..."
                 aria-label="New checklist name"
-                className="neu-inset h-8 w-36 px-2.5 rounded-lg bg-[#08090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/45"
+                className="neu-inset h-8 w-36 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/45"
               />
               <button
                 type="submit"
@@ -810,14 +810,14 @@ export const ChecklistsAndReadingTab: React.FC = () => {
 
           {/* Row 2: Active List Progress Meter + Clean Action Bar + Add Item Input */}
           {selectedList && (
-            <div className="neu-inset p-3 rounded-xl bg-[#0a0c11] border border-white/[0.07] flex flex-col gap-2.5">
+            <div className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.07] flex flex-col gap-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2.5 flex-1 min-w-[180px]">
                   <span className="text-[11px] font-mono text-zinc-400 whitespace-nowrap">
                     Progress:{' '}
                     <strong className="text-emerald-300 tabular-nums">{listStats.pct}%</strong>
                   </span>
-                  <div className="neu-inset flex-1 max-w-[220px] h-2 rounded-full bg-[#151822] overflow-hidden border border-white/[0.06]">
+                  <div className="neu-inset flex-1 max-w-[220px] h-2 rounded-full bg-[#16161c] overflow-hidden border border-white/[0.06]">
                     <div
                       className="h-full bg-gradient-to-r from-emerald-500 to-sky-400 transition-all duration-300"
                       style={{ width: `${listStats.pct}%` }}
@@ -830,7 +830,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                     type="button"
                     onClick={copyActiveChecklist}
                     disabled={selectedList.items.length === 0}
-                    className="neu-btn px-2.5 py-1 rounded-lg bg-[#16171e] border border-white/[0.08] text-[11px] font-mono text-sky-300 hover:border-sky-400/35 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] text-[11px] font-mono text-sky-300 hover:border-sky-400/35 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {copiedChecklist ? '✓ Copied' : 'Copy .md'}
                   </button>
@@ -839,7 +839,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                     onClick={() => uncheckAll(selectedList.id)}
                     disabled={listStats.done === 0}
                     title="Reset all checkmarks to reuse this list"
-                    className="neu-btn px-2.5 py-1 rounded-lg bg-[#16171e] border border-white/[0.08] text-[11px] text-zinc-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] text-[11px] text-zinc-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     ↺ Uncheck All
                   </button>
@@ -847,7 +847,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                     type="button"
                     onClick={() => clearChecked(selectedList.id)}
                     disabled={listStats.done === 0}
-                    className="neu-btn px-2.5 py-1 rounded-lg bg-[#16171e] border border-white/[0.08] text-[11px] text-zinc-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] text-[11px] text-zinc-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Clear Checked ({listStats.done})
                   </button>
@@ -874,7 +874,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                   onChange={(e) => setNewItemText(e.target.value)}
                   placeholder={`Add item to ${selectedList.title}...`}
                   aria-label="New checklist item"
-                  className="neu-inset flex-1 h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400/45"
+                  className="neu-inset flex-1 h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400/45"
                 />
                 <button
                   type="submit"
@@ -889,9 +889,9 @@ export const ChecklistsAndReadingTab: React.FC = () => {
         </div>
 
         {/* Checklist Items Body */}
-        <div className="flex-1 min-h-0 px-4 sm:px-5 py-3.5 bg-[#0b0c11]/60 flex flex-col">
+        <div className="flex-1 min-h-0 px-4 sm:px-5 py-3.5 bg-[#09090c]/60 flex flex-col">
           {!selectedList || selectedList.items.length === 0 ? (
-            <div className="neu-inset flex-1 flex flex-col items-center justify-center py-10 text-center text-xs text-zinc-500 rounded-xl bg-[#08090c] border border-dashed border-white/[0.08]">
+            <div className="neu-inset flex-1 flex flex-col items-center justify-center py-10 text-center text-xs text-zinc-500 rounded-xl bg-[#09090c] border border-dashed border-white/[0.08]">
               <span>No items in {selectedList?.title || 'this list'} yet.</span>
               <span className="text-[11px] text-zinc-600 mt-1">Add your first item above.</span>
             </div>
@@ -907,7 +907,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                   className={`neu-tile flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors ${
                     it.checked
                       ? 'bg-emerald-500/[0.06] border-emerald-500/20'
-                      : 'bg-[#12141c] border-white/[0.06] hover:border-white/[0.14]'
+                      : 'bg-[#111115] border-white/[0.06] hover:border-white/[0.14]'
                   }`}
                 >
                   <button
@@ -919,7 +919,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                       className={`neu-btn w-5 h-5 rounded border flex items-center justify-center text-[11px] shrink-0 transition-colors ${
                         it.checked
                           ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
-                          : 'bg-[#08090c] border-white/20 text-transparent'
+                          : 'bg-[#09090c] border-white/20 text-transparent'
                       }`}
                     >
                       ✓
@@ -950,7 +950,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
           )}
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>
             {listStats.total} {listStats.total === 1 ? 'item' : 'items'} · {listStats.pct}% completed
           </span>
@@ -959,9 +959,9 @@ export const ChecklistsAndReadingTab: React.FC = () => {
       </section>
 
       {/* Right: Books, Movies & Courses Queue */}
-      <section className="neu-card xl:col-span-5 rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
+      <section className="neu-card xl:col-span-5 rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
         {/* Hero Artwork Header Banner */}
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#100e17] shrink-0">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop
             src="/visuals/reading-queue.jpg"
             alt="Reading, Courses & Watchlist Visual"
@@ -982,7 +982,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
               </div>
             </div>
 
-            <div className="neu-tile shrink-0 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#090910]/90 border border-purple-400/25">
+            <div className="neu-tile shrink-0 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#09090c]/90 border border-purple-400/25">
               <MiniRadialRing percent={mediaStats.finishedPct} color="#c084fc" size={40} />
               <div className="flex flex-col">
                 <span className="text-xs font-extrabold font-mono text-white tabular-nums">
@@ -1010,10 +1010,10 @@ export const ChecklistsAndReadingTab: React.FC = () => {
         </div>
 
         {/* Add Form & Status Filters */}
-        <div className="px-4 sm:px-5 pt-3.5 pb-3.5 border-b border-white/[0.06] bg-[#111218] flex flex-col gap-3 shrink-0">
+        <div className="px-4 sm:px-5 pt-3.5 pb-3.5 border-b border-white/[0.06] bg-[#111115] flex flex-col gap-3 shrink-0">
           {/* Row 1: Segmented Status Filter Bar + Kind Filter */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="neu-tray flex items-center gap-1 p-1 rounded-xl bg-[#090b10] border border-white/[0.07] overflow-x-auto scrollbar-none text-[11px] font-mono" role="tablist" aria-label="Media queue filter">
+            <div className="neu-tray flex items-center gap-1 p-1 rounded-xl bg-[#09090c] border border-white/[0.07] overflow-x-auto scrollbar-none text-[11px] font-mono" role="tablist" aria-label="Media queue filter">
               {(
                 [
                   { key: 'All', count: mediaStats.total },
@@ -1050,7 +1050,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
               value={mediaKindFilter}
               onChange={(e) => setMediaKindFilter(e.target.value as 'All' | MediaQueueEntry['kind'])}
               aria-label="Filter media queue by type"
-              className="h-8 px-2.5 rounded-lg bg-[#090b10] border border-white/[0.08] text-[11px] font-mono text-zinc-300 focus:outline-none focus:border-purple-400/45 shrink-0"
+              className="h-8 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.08] text-[11px] font-mono text-zinc-300 focus:outline-none focus:border-purple-400/45 shrink-0"
             >
               <option value="All">All Types</option>
               <option value="Book">📘 Books</option>
@@ -1063,7 +1063,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
           {/* Row 2: Structured Add Entry Box */}
           <form
             onSubmit={addMedia}
-            className="neu-inset p-3 rounded-xl bg-[#0a0c11] border border-white/[0.07] flex flex-col gap-2.5"
+            className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.07] flex flex-col gap-2.5"
           >
             <div className="flex flex-wrap items-center gap-1.5">
               {(['Book', 'Course', 'Movie', 'Podcast'] as const).map((k) => {
@@ -1077,7 +1077,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                     className={`neu-btn px-2.5 py-1 rounded-lg text-[11px] font-mono border inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                       selected
                         ? `${km.badge} font-bold`
-                        : 'bg-[#12141c] border-white/[0.07] text-zinc-400 hover:text-white'
+                        : 'bg-[#111115] border-white/[0.07] text-zinc-400 hover:text-white'
                     }`}
                   >
                     <span>{km.icon}</span>
@@ -1094,7 +1094,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                 onChange={(e) => setMediaTitle(e.target.value)}
                 placeholder={`${mediaKind} title...`}
                 aria-label="Media queue title"
-                className="h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-purple-400/45 min-w-0"
+                className="h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-purple-400/45 min-w-0"
               />
               <input
                 type="text"
@@ -1102,7 +1102,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                 onChange={(e) => setMediaNote(e.target.value)}
                 placeholder="Page, chapter or author..."
                 aria-label="Media note"
-                className="neu-inset h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-purple-400/45 min-w-0"
+                className="neu-inset h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-purple-400/45 min-w-0"
               />
               <button
                 type="submit"
@@ -1116,9 +1116,9 @@ export const ChecklistsAndReadingTab: React.FC = () => {
         </div>
 
         {/* Media Queue Cards */}
-        <div className="flex-1 min-h-0 px-4 sm:px-5 py-3.5 bg-[#0b0c11]/60 flex flex-col">
+        <div className="flex-1 min-h-0 px-4 sm:px-5 py-3.5 bg-[#09090c]/60 flex flex-col">
           {visibleMedia.length === 0 ? (
-            <div className="neu-inset flex-1 flex flex-col items-center justify-center py-10 text-center text-xs text-zinc-500 rounded-xl bg-[#08090c] border border-dashed border-white/[0.08]">
+            <div className="neu-inset flex-1 flex flex-col items-center justify-center py-10 text-center text-xs text-zinc-500 rounded-xl bg-[#09090c] border border-dashed border-white/[0.08]">
               <span>No entries matching &ldquo;{mediaFilter}&rdquo;.</span>
             </div>
           ) : (
@@ -1132,7 +1132,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                 return (
                   <div
                     key={m.id}
-                    className="neu-tile p-3 rounded-xl bg-[#12141c] border border-white/[0.07] hover:border-white/[0.15] flex items-start justify-between gap-2.5 transition-colors"
+                    className="neu-tile p-3 rounded-xl bg-[#111115] border border-white/[0.07] hover:border-white/[0.15] flex items-start justify-between gap-2.5 transition-colors"
                   >
                     <div className="flex flex-col gap-1 min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
@@ -1169,7 +1169,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                             ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
                             : m.status === 'In Progress'
                             ? 'bg-sky-500/15 border-sky-400/35 text-sky-300'
-                            : 'bg-[#16171e] border-white/[0.1] text-zinc-400 hover:text-zinc-200'
+                            : 'bg-[#16161c] border-white/[0.1] text-zinc-400 hover:text-zinc-200'
                         }`}
                       >
                         {m.status} ↻
@@ -1195,7 +1195,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
           )}
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>
             {visibleMedia.length} of {mediaStats.total} {mediaStats.total === 1 ? 'entry' : 'entries'}
           </span>

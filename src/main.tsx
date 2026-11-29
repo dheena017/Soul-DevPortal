@@ -640,7 +640,7 @@ function App() {
       <div className="portal-doodle-canvas" aria-hidden="true" />
       {isBootLoading && (
         <LoadingScreen
-          minDurationMs={850}
+          minDurationMs={550}
           onComplete={() => setIsBootLoading(false)}
         />
       )}

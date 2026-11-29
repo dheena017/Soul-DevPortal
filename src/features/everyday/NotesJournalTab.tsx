@@ -39,31 +39,31 @@ const ACCENT_MAP: Record<NoteAccent, { dot: string; border: string; pill: string
     dot: 'bg-sky-400',
     border: 'border-sky-400/35',
     pill: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
-    cardBg: 'border-sky-400/25 bg-[#111520]',
+    cardBg: 'border-sky-400/25 bg-[#16161c]',
   },
   emerald: {
     dot: 'bg-emerald-400',
     border: 'border-emerald-400/35',
     pill: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-    cardBg: 'border-emerald-500/25 bg-[#101816]',
+    cardBg: 'border-emerald-500/25 bg-[#151519]',
   },
   amber: {
     dot: 'bg-amber-400',
     border: 'border-amber-400/35',
     pill: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
-    cardBg: 'border-amber-400/25 bg-[#191610]',
+    cardBg: 'border-amber-400/25 bg-[#151519]',
   },
   violet: {
     dot: 'bg-violet-400',
     border: 'border-violet-400/35',
     pill: 'bg-violet-500/15 text-violet-300 border-violet-400/30',
-    cardBg: 'border-violet-400/25 bg-[#161320]',
+    cardBg: 'border-violet-400/25 bg-[#16161c]',
   },
   rose: {
     dot: 'bg-rose-400',
     border: 'border-rose-400/35',
     pill: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
-    cardBg: 'border-rose-400/25 bg-[#1c1216]',
+    cardBg: 'border-rose-400/25 bg-[#151519]',
   },
 };
 
@@ -747,7 +747,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
         <header
           className={
             embedded
-              ? 'neu-card relative overflow-hidden w-full bg-[#111218] border border-white/[0.09] rounded-2xl p-4 sm:p-5 portal-header-sheen'
+              ? 'neu-card relative overflow-hidden w-full bg-[#111115] border border-white/[0.09] rounded-2xl p-4 sm:p-5 portal-header-sheen'
               : 'neu-card relative overflow-hidden w-full bg-[#111115] border border-white/[0.08] rounded-2xl p-5 sm:p-6 portal-header-sheen'
           }
         >
@@ -759,7 +759,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
           <div className="relative z-10 flex flex-col gap-3.5">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="neu-inset w-10 h-10 rounded-xl bg-[#161722] border border-white/[0.09] flex items-center justify-center text-sky-300 shrink-0">
+                <div className="neu-inset w-10 h-10 rounded-xl bg-[#16161c] border border-white/[0.09] flex items-center justify-center text-sky-300 shrink-0">
                   <SvgIcon className="w-5 h-5">
                     <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
                     <path d="M8 7h6" />
@@ -864,7 +864,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                   <button
                     type="button"
                     onClick={() => onNavigate('tasks')}
-                    className="neu-btn inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#181922] border border-white/[0.1] hover:border-white/[0.25] text-xs font-semibold text-zinc-200 transition-all cursor-pointer whitespace-nowrap"
+                    className="neu-btn inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#16161c] border border-white/[0.1] hover:border-white/[0.25] text-xs font-semibold text-zinc-200 transition-all cursor-pointer whitespace-nowrap"
                   >
                     <SvgIcon className="w-3.5 h-3.5 text-emerald-400">
                       <path d="m9 11 3 3L22 4" />
@@ -895,7 +895,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         content: tpl.content,
                       })
                     }
-                    className="neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#161821] border border-white/[0.08] hover:border-white/[0.22] hover:bg-[#1c1f2b] text-xs font-medium text-zinc-200 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+                    className="neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-white/[0.22] hover:bg-[#212126] text-xs font-medium text-zinc-200 hover:text-white transition-all cursor-pointer whitespace-nowrap"
                   >
                     {renderTemplateIcon(tpl.id)}
                     <span>{tpl.label}</span>
@@ -903,7 +903,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                 ))}
               </div>
 
-              <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-lg neu-inset bg-[#090b10]/90 border border-white/[0.08] text-[11px] font-mono text-zinc-300">
+              <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-lg neu-inset bg-[#09090c]/90 border border-white/[0.08] text-[11px] font-mono text-zinc-300">
                 <span>{scopeCounts.starred} favorites</span>
                 <span className="text-zinc-600">·</span>
                 <span>{scopeCounts.pinned} pinned</span>
@@ -1002,7 +1002,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                       className={`neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs border transition-all cursor-pointer whitespace-nowrap ${
                         isActive
                           ? 'bg-sky-500/15 border-sky-400/45 text-white font-bold'
-                          : 'bg-[#161821] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2] font-medium'
+                          : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2] font-medium'
                       }`}
                     >
                       <span>{nb}</span>
@@ -1030,7 +1030,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                   className={`neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs border transition-all cursor-pointer whitespace-nowrap ${
                     scopeFilter === 'Trash'
                       ? 'bg-rose-500/20 border-rose-400/45 text-rose-200 font-bold'
-                      : 'bg-[#161821] border-white/[0.08] text-zinc-400 hover:text-rose-200 hover:border-rose-400/30 font-medium'
+                      : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-rose-200 hover:border-rose-400/30 font-medium'
                   }`}
                 >
                   <TrashIcon className={scopeFilter === 'Trash' ? 'w-3.5 h-3.5 text-rose-300' : 'w-3.5 h-3.5 text-zinc-500'} />
@@ -1066,10 +1066,10 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                     aria-label="Sort notes"
                     className="appearance-none bg-transparent h-full pl-1 pr-6 text-xs font-semibold text-zinc-100 focus:outline-none cursor-pointer"
                   >
-                    <option value="updated" className="bg-[#111218] text-zinc-100">Last Edited</option>
-                    <option value="newest" className="bg-[#111218] text-zinc-100">Newest</option>
-                    <option value="title" className="bg-[#111218] text-zinc-100">Title (A–Z)</option>
-                    <option value="words" className="bg-[#111218] text-zinc-100">Longest</option>
+                    <option value="updated" className="bg-[#111115] text-zinc-100">Last Edited</option>
+                    <option value="newest" className="bg-[#111115] text-zinc-100">Newest</option>
+                    <option value="title" className="bg-[#111115] text-zinc-100">Title (A–Z)</option>
+                    <option value="words" className="bg-[#111115] text-zinc-100">Longest</option>
                   </select>
                   <ChevronDownIcon className="w-3.5 h-3.5 text-zinc-400 absolute right-2 pointer-events-none" />
                 </div>
@@ -1088,11 +1088,11 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search cards..."
-              className="w-full max-w-sm h-9 px-3 rounded-xl bg-[#111218] border border-white/[0.1] text-xs text-white"
+              className="w-full max-w-sm h-9 px-3 rounded-xl bg-[#111115] border border-white/[0.1] text-xs text-white"
             />
           </div>
           {visibleNotes.length === 0 ? (
-            <div className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] p-12 text-center text-xs text-zinc-400">
+            <div className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] p-12 text-center text-xs text-zinc-400">
               {scopeFilter === 'Trash' ? 'Trash is empty.' : 'No notes found in this notebook view.'}
             </div>
           ) : (
@@ -1139,8 +1139,8 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Left Notes Sidebar */}
           {!zenMode && (
-            <aside className="neu-card lg:col-span-4 xl:col-span-3 lg:sticky lg:top-3 rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col lg:h-[calc(100vh-8rem)] lg:min-h-[460px] lg:max-h-[820px]">
-              <div className="p-3.5 pb-3 border-b border-white/[0.07] bg-[#111218] shrink-0 flex flex-col gap-2.5">
+            <aside className="neu-card lg:col-span-4 xl:col-span-3 lg:sticky lg:top-3 rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col lg:h-[calc(100vh-8rem)] lg:min-h-[460px] lg:max-h-[820px]">
+              <div className="p-3.5 pb-3 border-b border-white/[0.07] bg-[#111115] shrink-0 flex flex-col gap-2.5">
                 <div className="relative flex items-center">
                   <input
                     type="search"
@@ -1148,7 +1148,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search notes or tags..."
                     aria-label="Search notes"
-                    className="w-full h-9 pl-3 pr-8 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/45"
+                    className="w-full h-9 pl-3 pr-8 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/45"
                   />
                   {search && (
                     <button
@@ -1191,7 +1191,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         className={`shrink-0 px-2 py-0.5 rounded-md text-[11px] font-mono border cursor-pointer transition-colors ${
                           tagFilter === tag
                             ? 'bg-sky-500/20 border-sky-400/40 text-sky-200 font-bold'
-                            : 'bg-[#171820] border-white/[0.07] text-zinc-400 hover:text-white'
+                            : 'bg-[#16161c] border-white/[0.07] text-zinc-400 hover:text-white'
                         }`}
                       >
                         {tag === 'All' ? 'All Tags' : `#${tag}`}
@@ -1204,7 +1204,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                       onClick={() => setTagsExpanded((prev) => !prev)}
                       title={tagsExpanded ? 'Collapse tags to single scrollable row' : `Show all ${allTags.length} tags`}
                       aria-label={tagsExpanded ? 'Collapse tags' : 'Expand all tags'}
-                      className="shrink-0 mt-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-mono border border-white/[0.08] bg-[#161821] text-zinc-400 hover:text-white cursor-pointer"
+                      className="shrink-0 mt-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-mono border border-white/[0.08] bg-[#16161c] text-zinc-400 hover:text-white cursor-pointer"
                     >
                       {tagsExpanded ? '▴' : `+${allTags.length}`}
                     </button>
@@ -1234,8 +1234,8 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         onClick={() => setSelectedId(note.id)}
                         className={`w-full text-left p-3 rounded-xl border transition-colors cursor-pointer flex flex-col gap-1 shrink-0 ${
                           selected
-                            ? `bg-[#181a24] ${acc.border}`
-                            : 'bg-[#0d0e13] border-white/[0.06] hover:border-white/[0.15]'
+                            ? `bg-[#1c1c21] ${acc.border}`
+                            : 'bg-[#111115] border-white/[0.06] hover:border-white/[0.15]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -1263,7 +1263,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                 )}
               </div>
 
-              <div className="px-3.5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10px] font-mono text-zinc-500 shrink-0">
+              <div className="px-3.5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10px] font-mono text-zinc-500 shrink-0">
                 <span>
                   {visibleNotes.length} {visibleNotes.length === 1 ? 'note' : 'notes'}
                   {scopeFilter !== 'All' ? ` · ${scopeFilter}` : ''}
@@ -1293,11 +1293,11 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
               zenMode
                 ? 'lg:col-span-12 min-h-[calc(100vh-8rem)]'
                 : 'lg:col-span-8 xl:col-span-9 lg:sticky lg:top-3 lg:h-[calc(100vh-8rem)] lg:min-h-[460px] lg:max-h-[820px]'
-            } rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col`}
+            } rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col`}
           >
             {!activeNote ? (
               <div className="flex-1 py-20 px-6 text-center flex flex-col items-center justify-center gap-3">
-                <div className="neu-inset w-12 h-12 rounded-2xl bg-[#161722] border border-white/[0.09] flex items-center justify-center text-sky-300">
+                <div className="neu-inset w-12 h-12 rounded-2xl bg-[#16161c] border border-white/[0.09] flex items-center justify-center text-sky-300">
                   <SvgIcon className="w-6 h-6">
                     <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
                   </SvgIcon>
@@ -1314,7 +1314,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         setTagFilter('All');
                         setSearch('');
                       }}
-                      className="neu-btn h-9 px-3.5 rounded-xl bg-[#161821] border border-white/[0.1] hover:border-white/[0.22] text-xs font-semibold text-zinc-200 cursor-pointer"
+                      className="neu-btn h-9 px-3.5 rounded-xl bg-[#16161c] border border-white/[0.1] hover:border-white/[0.22] text-xs font-semibold text-zinc-200 cursor-pointer"
                     >
                       Show All Notes
                     </button>
@@ -1334,7 +1334,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
             ) : (
               <>
                 {/* Zone A: Pinned Note Header & Compact Controls */}
-                <div className="px-4 pt-3.5 pb-2.5 border-b border-white/[0.07] bg-[#111218] shrink-0 flex flex-col gap-2">
+                <div className="px-4 pt-3.5 pb-2.5 border-b border-white/[0.07] bg-[#111115] shrink-0 flex flex-col gap-2">
                   {activeNote.trashed && (
                     <div className="neu-card rounded-xl bg-rose-500/12 border border-rose-500/35 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="text-rose-200 font-semibold">This note is in Trash. Restore it to move back into active notebooks.</span>
@@ -1381,7 +1381,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <div className="neu-inset relative inline-flex items-center h-7 rounded-lg bg-[#0a0b0f] border border-white/[0.08] hover:border-white/[0.18]">
+                      <div className="neu-inset relative inline-flex items-center h-7 rounded-lg bg-[#09090c] border border-white/[0.08] hover:border-white/[0.18]">
                         <select
                           value={activeNote.notebook || 'Personal'}
                           onChange={(e) => updateActiveNote({ notebook: e.target.value })}
@@ -1389,7 +1389,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                           className="appearance-none bg-transparent h-full pl-2.5 pr-6 text-[11px] font-mono text-zinc-200 focus:outline-none cursor-pointer"
                         >
                           {availableNotebooks.map((nb) => (
-                            <option key={nb} value={nb} className="bg-[#111218] text-zinc-100">
+                            <option key={nb} value={nb} className="bg-[#111115] text-zinc-100">
                               {nb}
                             </option>
                           ))}
@@ -1397,7 +1397,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         <ChevronDownIcon className="w-3 h-3 text-zinc-400 absolute right-1.5 pointer-events-none" />
                       </div>
 
-                      <div className="neu-inset flex items-center gap-1 h-7 px-2 rounded-lg bg-[#0a0b0f] border border-white/[0.08]">
+                      <div className="neu-inset flex items-center gap-1 h-7 px-2 rounded-lg bg-[#09090c] border border-white/[0.08]">
                         {(Object.keys(ACCENT_MAP) as NoteAccent[]).map((accent) => (
                           <button
                             key={accent}
@@ -1411,7 +1411,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         ))}
                       </div>
 
-                      <div className="flex items-center h-7 p-0.5 rounded-lg neu-tray bg-[#0a0b0f] border border-white/[0.08]" role="tablist" aria-label="Editor mode">
+                      <div className="flex items-center h-7 p-0.5 rounded-lg neu-tray bg-[#09090c] border border-white/[0.08]" role="tablist" aria-label="Editor mode">
                         {(['edit', 'split', 'preview'] as NoteEditorMode[]).map((m) => (
                           <button
                             key={m}
@@ -1434,7 +1434,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         className={`inline-flex items-center gap-1 h-7 px-2 rounded-lg text-[11px] font-mono border cursor-pointer ${
                           zenMode
                             ? 'bg-sky-500/20 border-sky-400/40 text-sky-200'
-                            : 'bg-[#171820] border-white/[0.08] text-zinc-300 hover:text-white'
+                            : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white'
                         }`}
                       >
                         <SvgIcon className="w-3 h-3">
@@ -1452,7 +1452,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         className={`inline-flex items-center gap-1 h-7 px-2 rounded-lg text-[11px] font-mono border cursor-pointer ${
                           activeNote.pinned
                             ? 'bg-amber-500/15 border-amber-400/35 text-amber-200'
-                            : 'bg-[#171820] border-white/[0.08] text-zinc-400 hover:text-white'
+                            : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-white'
                         }`}
                       >
                         <PinIcon className="w-3 h-3" />
@@ -1479,7 +1479,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         type="button"
                         onClick={() => setFindOpen((f) => !f)}
                         className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer ${
-                          findOpen ? 'bg-sky-500/20 border-sky-400/40 text-sky-200' : 'bg-[#171820] border-white/[0.08] text-zinc-300 hover:text-white'
+                          findOpen ? 'bg-sky-500/20 border-sky-400/40 text-sky-200' : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white'
                         }`}
                       >
                         <SvgIcon className="w-3 h-3">
@@ -1494,7 +1494,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer ${
                           listeningVoice
                             ? 'bg-rose-500/20 border-rose-400/45 text-rose-200 animate-pulse'
-                            : 'bg-[#171820] border-white/[0.08] text-zinc-300 hover:text-white'
+                            : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white'
                         }`}
                       >
                         <SvgIcon className="w-3 h-3">
@@ -1507,7 +1507,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                       <button
                         type="button"
                         onClick={saveSnapshot}
-                        className="neu-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#171820] border border-white/[0.08] hover:border-white/[0.2] text-zinc-300 hover:text-white cursor-pointer"
+                        className="neu-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#16161c] border border-white/[0.08] hover:border-white/[0.2] text-zinc-300 hover:text-white cursor-pointer"
                       >
                         <SvgIcon className="w-3 h-3">
                           <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
@@ -1528,7 +1528,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                       <button
                         type="button"
                         onClick={duplicateActiveNote}
-                        className="neu-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#171820] border border-white/[0.08] text-zinc-300 hover:text-white cursor-pointer"
+                        className="neu-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#16161c] border border-white/[0.08] text-zinc-300 hover:text-white cursor-pointer"
                       >
                         <span>Duplicate</span>
                       </button>
@@ -1541,7 +1541,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                           void navigator.clipboard.writeText(`${activeNote.title}\n\n${activeNote.content}`);
                           showToast('Copied note ✓');
                         }}
-                        className="neu-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#171820] border border-white/[0.08] hover:border-white/[0.2] text-zinc-200 cursor-pointer"
+                        className="neu-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#16161c] border border-white/[0.08] hover:border-white/[0.2] text-zinc-200 cursor-pointer"
                       >
                         <SvgIcon className="w-3 h-3">
                           <rect width="14" height="14" x="8" y="8" rx="2" />
@@ -1553,7 +1553,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         type="button"
                         onClick={() => exportFile('md')}
                         title="Download note as Markdown (.md)"
-                        className="neu-btn inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#171820] border border-white/[0.08] hover:border-sky-400/35 text-zinc-200 cursor-pointer"
+                        className="neu-btn inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#16161c] border border-white/[0.08] hover:border-sky-400/35 text-zinc-200 cursor-pointer"
                       >
                         <DownloadIcon className="w-3 h-3 text-sky-300" />
                         <span>.md</span>
@@ -1562,7 +1562,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                         type="button"
                         onClick={() => exportFile('txt')}
                         title="Download note as Plain Text (.txt)"
-                        className="neu-btn inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#171820] border border-white/[0.08] hover:border-emerald-400/35 text-zinc-200 cursor-pointer"
+                        className="neu-btn inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#16161c] border border-white/[0.08] hover:border-emerald-400/35 text-zinc-200 cursor-pointer"
                       >
                         <DownloadIcon className="w-3 h-3 text-emerald-300" />
                         <span>.txt</span>
@@ -1570,7 +1570,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                       <button
                         type="button"
                         onClick={() => window.print()}
-                        className="neu-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#171820] border border-white/[0.08] hover:border-white/[0.2] text-zinc-200 cursor-pointer"
+                        className="neu-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#16161c] border border-white/[0.08] hover:border-white/[0.2] text-zinc-200 cursor-pointer"
                       >
                         <SvgIcon className="w-3 h-3">
                           <polyline points="6 9 6 2 18 2 18 9" />
@@ -1584,20 +1584,20 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
 
                   {/* Find & Replace Drawer */}
                   {findOpen && (
-                    <div className="neu-inset rounded-xl bg-[#0b0c11] border border-sky-400/30 p-2.5 flex flex-wrap items-center gap-2 text-xs">
+                    <div className="neu-inset rounded-xl bg-[#09090c] border border-sky-400/30 p-2.5 flex flex-wrap items-center gap-2 text-xs">
                       <input
                         type="text"
                         value={findQuery}
                         onChange={(e) => setFindQuery(e.target.value)}
                         placeholder="Find text..."
-                        className="neu-inset h-7 px-2.5 rounded-lg bg-[#07080b] border border-white/[0.1] text-white"
+                        className="neu-inset h-7 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-white"
                       />
                       <input
                         type="text"
                         value={replaceQuery}
                         onChange={(e) => setReplaceQuery(e.target.value)}
                         placeholder="Replace with..."
-                        className="neu-inset h-7 px-2.5 rounded-lg bg-[#07080b] border border-white/[0.1] text-white"
+                        className="neu-inset h-7 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-white"
                       />
                       <span className="font-mono text-zinc-400">{findMatchCount} matches</span>
                       <button
@@ -1613,7 +1613,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
 
                   {/* Snapshots History Panel */}
                   {snapshotsOpen && (activeNote.snapshots?.length || 0) > 0 && (
-                    <div className="neu-inset rounded-xl bg-[#0b0c11] border border-violet-400/30 p-2.5 flex flex-col gap-1.5 text-xs max-h-36 overflow-y-auto custom-scrollbar overscroll-contain">
+                    <div className="neu-inset rounded-xl bg-[#09090c] border border-violet-400/30 p-2.5 flex flex-col gap-1.5 text-xs max-h-36 overflow-y-auto custom-scrollbar overscroll-contain">
                       <div className="flex items-center justify-between text-violet-200 font-bold">
                         <span>Saved Version Snapshots</span>
                         <button
@@ -1683,7 +1683,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                           }}
                           placeholder="New tag..."
                           aria-label="Add tag"
-                          className="neu-inset w-24 h-6 px-2 rounded-md bg-[#090a0e] border border-white/[0.08] text-[11px] font-mono text-zinc-300 placeholder-zinc-600 focus:outline-none focus:border-sky-400/45"
+                          className="neu-inset w-24 h-6 px-2 rounded-md bg-[#09090c] border border-white/[0.08] text-[11px] font-mono text-zinc-300 placeholder-zinc-600 focus:outline-none focus:border-sky-400/45"
                         />
                         <button
                           type="button"
@@ -1703,7 +1703,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                     </div>
 
                     {noteAnalytics.checks.total > 0 && (
-                      <div className="neu-inset flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-lg bg-[#0c0e14] border border-emerald-500/25 text-[11px] font-mono">
+                      <div className="neu-inset flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-lg bg-[#111115] border border-emerald-500/25 text-[11px] font-mono">
                         <span className="text-emerald-300 font-bold">
                           Checklist {noteAnalytics.checks.done}/{noteAnalytics.checks.total}
                         </span>
@@ -1726,7 +1726,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                           <button
                             type="button"
                             onClick={clearCheckedItems}
-                            className="neu-btn px-2 py-0.5 rounded bg-[#171820] border border-white/[0.1] text-zinc-300 hover:text-white cursor-pointer"
+                            className="neu-btn px-2 py-0.5 rounded bg-[#16161c] border border-white/[0.1] text-zinc-300 hover:text-white cursor-pointer"
                           >
                             Clear Checked
                           </button>
@@ -1738,7 +1738,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
 
                 {/* Zone B: Slim Formatting + Outline Strip & Full-Height Flex Editor / Preview */}
                 {(mode !== 'preview' || (noteAnalytics.outline.length > 1 && mode !== 'edit')) && (
-                  <div className="px-4 py-1.5 border-b border-white/[0.06] bg-[#0e0f15] shrink-0 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                  <div className="px-4 py-1.5 border-b border-white/[0.06] bg-[#111115] shrink-0 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                     {mode !== 'preview' ? (
                       <div className="flex flex-wrap items-center gap-1">
                         {[
@@ -1758,7 +1758,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                             key={tool.label}
                             type="button"
                             onClick={() => applyFormatOrSnippet(tool.b, tool.a)}
-                            className="neu-btn px-1.5 py-0.5 rounded bg-[#181922] border border-white/[0.08] hover:border-white/[0.22] text-zinc-300 hover:text-white cursor-pointer"
+                            className="neu-btn px-1.5 py-0.5 rounded bg-[#16161c] border border-white/[0.08] hover:border-white/[0.22] text-zinc-300 hover:text-white cursor-pointer"
                           >
                             {tool.label}
                           </button>
@@ -1806,7 +1806,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                       rows={zenMode ? 22 : 12}
                       className={`w-full h-full ${
                         zenMode ? 'min-h-[420px]' : 'min-h-[240px] lg:min-h-0'
-                      } p-3.5 rounded-xl bg-[#08090c] border border-white/[0.08] focus:border-sky-400/45 focus:outline-none text-zinc-100 leading-relaxed resize-none custom-scrollbar ${
+                      } p-3.5 rounded-xl bg-[#09090c] border border-white/[0.08] focus:border-sky-400/45 focus:outline-none text-zinc-100 leading-relaxed resize-none custom-scrollbar ${
                         editorFont === 'mono' ? 'font-mono' : 'font-sans'
                       } ${fontSize === 'sm' ? 'text-xs' : fontSize === 'lg' ? 'text-base' : 'text-sm'}`}
                       placeholder="Write notes cleanly in Markdown..."
@@ -1817,7 +1817,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                     <div
                       className={`w-full h-full ${
                         zenMode ? 'min-h-[420px]' : 'min-h-[240px] lg:min-h-0'
-                      } p-3.5 sm:p-4 rounded-xl bg-[#0c0d13] border border-white/[0.08] overflow-y-auto overflow-x-hidden custom-scrollbar`}
+                      } p-3.5 sm:p-4 rounded-xl bg-[#111115] border border-white/[0.08] overflow-y-auto overflow-x-hidden custom-scrollbar`}
                     >
                       <NoteMarkdownPreview
                         content={activeNote.content}
@@ -1830,7 +1830,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                 </div>
 
                 {/* Zone C: Pinned Bottom Analytics & Typography Footer */}
-                <div className="px-4 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-zinc-500 shrink-0">
+                <div className="px-4 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-zinc-500 shrink-0">
                   <div className="flex flex-wrap items-center gap-3">
                     <span>
                       {noteAnalytics.words} words · {noteAnalytics.chars} chars · {noteAnalytics.paragraphs} paragraphs · ~{noteAnalytics.readMin}m read

@@ -545,7 +545,7 @@ export default function EnvironmentTab({ specs }: EnvironmentTabProps) {
                           {entry.executableCount} CLI / Exe
                         </span>
                       ) : null}
-                      <span className="px-2 py-0.5 rounded bg-[#181820] border border-white/[0.08] text-[10px] font-mono text-zinc-300">
+                      <span className="px-2 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-[10px] font-mono text-zinc-300">
                         {entry.registrySource || entry.scope}
                       </span>
                       <span
@@ -562,9 +562,9 @@ export default function EnvironmentTab({ specs }: EnvironmentTabProps) {
                   </div>
 
                   {isOpen && (
-                    <div className="px-5 py-3.5 bg-[#0b0b0f] border-t border-sky-400/15">
+                    <div className="px-5 py-3.5 bg-[#09090c] border-t border-sky-400/15">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sys-drawer-open">
-                        <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                        <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                           <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                             Registry Provenance &amp; Scope
                           </span>
@@ -574,7 +574,7 @@ export default function EnvironmentTab({ specs }: EnvironmentTabProps) {
                           </span>
                         </div>
 
-                        <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1.5 md:col-span-2">
+                        <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1.5 md:col-span-2">
                           <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                             Executables Discovered Inside Directory ({entry.executableCount || 0})
                           </span>
@@ -643,7 +643,7 @@ export default function EnvironmentTab({ specs }: EnvironmentTabProps) {
                     <div className="flex items-start gap-3 min-w-0">
                       <span
                         className={`w-6 h-6 inline-flex items-center justify-center rounded-md border text-xs font-mono font-bold shrink-0 mt-0.5 ${
-                          isOpen ? 'bg-purple-500/20 border-purple-400/50 text-purple-300' : 'bg-[#181820] border-white/[0.1] text-zinc-300'
+                          isOpen ? 'bg-purple-500/20 border-purple-400/50 text-purple-300' : 'bg-[#16161c] border-white/[0.1] text-zinc-300'
                         }`}
                       >
                         {isOpen ? '−' : '+'}
@@ -680,9 +680,9 @@ export default function EnvironmentTab({ specs }: EnvironmentTabProps) {
                   </div>
 
                   {isOpen && (
-                    <div className="px-5 py-3.5 bg-[#0b0b0f] border-t border-purple-400/15">
+                    <div className="px-5 py-3.5 bg-[#09090c] border-t border-purple-400/15">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                        <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                        <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                           <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                             Origin &amp; Security Policy
                           </span>
@@ -691,7 +691,7 @@ export default function EnvironmentTab({ specs }: EnvironmentTabProps) {
                             {item.isSensitive ? 'Auto-masked server-side (zero secret leak)' : `${item.value.length} characters · ${item.category}`}
                           </span>
                         </div>
-                        <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1.5 md:col-span-2">
+                        <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1.5 md:col-span-2">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                               {multiParts.length > 1 ? `Multi-Segment Breakdown (${multiParts.length} items)` : 'Exact Variable Expression'}

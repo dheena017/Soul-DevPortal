@@ -40,7 +40,7 @@ export const TaskInsightsPanel: React.FC<TaskInsightsPanelProps> = ({
 
   return (
     <section
-      className="neu-card w-full rounded-2xl bg-[#111218] border border-white/[0.08] p-4 sm:p-5 flex flex-col gap-4 portal-drawer-enter"
+      className="neu-card w-full rounded-2xl bg-[#111115] border border-white/[0.08] p-4 sm:p-5 flex flex-col gap-4 portal-drawer-enter"
       aria-label="Productivity insights and capacity"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -57,7 +57,7 @@ export const TaskInsightsPanel: React.FC<TaskInsightsPanelProps> = ({
             <select
               value={dailyCapacityMin}
               onChange={(e) => onChangeDailyCapacity(Number(e.target.value))}
-              className="h-8 px-2 rounded-lg bg-[#08090c] border border-white/[0.1] text-zinc-200"
+              className="h-8 px-2 rounded-lg bg-[#09090c] border border-white/[0.1] text-zinc-200"
             >
               <option value={120}>2h (Light)</option>
               <option value={240}>4h (Balanced)</option>
@@ -78,7 +78,7 @@ export const TaskInsightsPanel: React.FC<TaskInsightsPanelProps> = ({
             <button
               type="button"
               onClick={onArchiveCompleted}
-              className="neu-btn px-3 py-1.5 rounded-lg bg-[#16171e] border border-white/[0.1] hover:border-amber-400/40 text-xs font-semibold text-amber-200 cursor-pointer"
+              className="neu-btn px-3 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.1] hover:border-amber-400/40 text-xs font-semibold text-amber-200 cursor-pointer"
             >
               Archive Done Tasks
             </button>
@@ -88,14 +88,14 @@ export const TaskInsightsPanel: React.FC<TaskInsightsPanelProps> = ({
 
       {/* Capacity Bar + Summary Tiles */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-        <div className="neu-inset lg:col-span-5 p-3.5 rounded-xl bg-[#090a0e] border border-white/[0.08] flex flex-col gap-2">
+        <div className="neu-inset lg:col-span-5 p-3.5 rounded-xl bg-[#09090c] border border-white/[0.08] flex flex-col gap-2">
           <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-zinc-400">Today&apos;s Planned Workload</span>
             <strong className={overloaded ? 'text-rose-300' : 'text-emerald-300'}>
               {formatMinutes(dueTodayMins)} / {formatMinutes(dailyCapacityMin)} ({capacityPct}%)
             </strong>
           </div>
-          <div className="w-full h-2 rounded-full bg-[#16171e] overflow-hidden">
+          <div className="w-full h-2 rounded-full bg-[#16161c] overflow-hidden">
             <div
               className={`h-full transition-all duration-300 ${
                 overloaded ? 'bg-rose-400' : capacityPct > 80 ? 'bg-amber-400' : 'bg-emerald-400'
@@ -111,21 +111,21 @@ export const TaskInsightsPanel: React.FC<TaskInsightsPanelProps> = ({
         </div>
 
         <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono">
-          <div className="neu-inset p-3 rounded-xl bg-[#090a0e] border border-white/[0.08]">
+          <div className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.08]">
             <div className="text-[10px] text-zinc-500 uppercase">Done Today</div>
             <strong className="text-lg font-extrabold text-emerald-300">{completedToday}</strong>
           </div>
-          <div className="neu-inset p-3 rounded-xl bg-[#090a0e] border border-white/[0.08]">
+          <div className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.08]">
             <div className="text-[10px] text-zinc-500 uppercase">Overdue</div>
             <strong className={`text-lg font-extrabold ${overdueTasks.length > 0 ? 'text-rose-300' : 'text-zinc-200'}`}>
               {overdueTasks.length}
             </strong>
           </div>
-          <div className="neu-inset p-3 rounded-xl bg-[#090a0e] border border-white/[0.08]">
+          <div className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.08]">
             <div className="text-[10px] text-zinc-500 uppercase">Focus Logged</div>
             <strong className="text-lg font-extrabold text-sky-300">{formatMinutes(totalSpent)}</strong>
           </div>
-          <div className="neu-inset p-3 rounded-xl bg-[#090a0e] border border-white/[0.08]">
+          <div className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.08]">
             <div className="text-[10px] text-zinc-500 uppercase">Routines</div>
             <strong className="text-lg font-extrabold text-purple-300">{recurringCount}</strong>
           </div>
@@ -447,7 +447,7 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
 
   return (
     <section
-      className="neu-card w-full rounded-2xl bg-[#111218] border border-purple-500/25 p-4 sm:p-5 flex flex-col gap-4 portal-drawer-enter"
+      className="neu-card w-full rounded-2xl bg-[#111115] border border-purple-500/25 p-4 sm:p-5 flex flex-col gap-4 portal-drawer-enter"
       aria-labelledby="task-toolbox-title"
     >
       {/* Panel Header */}
@@ -463,14 +463,14 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="neu-btn px-3 py-1 rounded-lg bg-[#16171e] border border-white/[0.12] hover:border-white/[0.25] text-xs font-mono text-zinc-200 hover:text-white cursor-pointer"
+          className="neu-btn px-3 py-1 rounded-lg bg-[#16161c] border border-white/[0.12] hover:border-white/[0.25] text-xs font-mono text-zinc-200 hover:text-white cursor-pointer"
         >
           Close ✕
         </button>
       </div>
 
       {/* Sub-Tabs Strip */}
-      <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl neu-tray bg-[#090a0e] border border-white/[0.08] self-start" role="tablist" aria-label="Power toolbox tools">
+      <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl neu-tray bg-[#09090c] border border-white/[0.08] self-start" role="tablist" aria-label="Power toolbox tools">
         {(
           [
             { id: 'templates', label: `⚡ Templates (${allTemplates.length})` },
@@ -503,7 +503,7 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
             {allTemplates.map((tpl) => (
               <div
                 key={tpl.id}
-                className="neu-tile p-4 rounded-xl bg-[#0b0c10] border border-white/[0.09] hover:border-white/[0.18] flex flex-col justify-between gap-3 transition-colors"
+                className="neu-tile p-4 rounded-xl bg-[#09090c] border border-white/[0.09] hover:border-white/[0.18] flex flex-col justify-between gap-3 transition-colors"
               >
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2">
@@ -524,9 +524,9 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
                   </div>
                   <p className="text-zinc-300 font-medium">{tpl.title}</p>
                   <div className="flex flex-wrap gap-1.5 text-[10px] font-mono text-zinc-300">
-                    <span className="px-1.5 py-0.5 rounded bg-[#16171e] border border-white/[0.08]">{tpl.category}</span>
-                    <span className="px-1.5 py-0.5 rounded bg-[#16171e] border border-white/[0.08]">~{tpl.estimateMin}m</span>
-                    <span className="px-1.5 py-0.5 rounded bg-[#16171e] border border-white/[0.08]">{tpl.subtasks.length} steps</span>
+                    <span className="px-1.5 py-0.5 rounded bg-[#16161c] border border-white/[0.08]">{tpl.category}</span>
+                    <span className="px-1.5 py-0.5 rounded bg-[#16161c] border border-white/[0.08]">~{tpl.estimateMin}m</span>
+                    <span className="px-1.5 py-0.5 rounded bg-[#16161c] border border-white/[0.08]">{tpl.subtasks.length} steps</span>
                     {tpl.repeat !== 'none' && (
                       <span className="px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/30 text-purple-200">
                         🔁 {tpl.repeat}
@@ -554,19 +554,19 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
             <div className="lg:col-span-7 flex flex-col gap-3">
               <p className="text-zinc-300 leading-relaxed">
                 Paste multiple lines to create tasks at once. Smart tokens supported:{' '}
-                <code className="px-1 py-0.5 rounded bg-[#16171e] text-sky-300">!high</code>{' '}
-                <code className="px-1 py-0.5 rounded bg-[#16171e] text-emerald-300">@tomorrow</code>{' '}
-                <code className="px-1 py-0.5 rounded bg-[#16171e] text-amber-300">~25m</code>{' '}
-                <code className="px-1 py-0.5 rounded bg-[#16171e] text-purple-300">*daily</code>{' '}
-                <code className="px-1 py-0.5 rounded bg-[#16171e] text-rose-300">^deep</code>{' '}
-                <code className="px-1 py-0.5 rounded bg-[#16171e] text-zinc-200">#Work</code>
+                <code className="px-1 py-0.5 rounded bg-[#16161c] text-sky-300">!high</code>{' '}
+                <code className="px-1 py-0.5 rounded bg-[#16161c] text-emerald-300">@tomorrow</code>{' '}
+                <code className="px-1 py-0.5 rounded bg-[#16161c] text-amber-300">~25m</code>{' '}
+                <code className="px-1 py-0.5 rounded bg-[#16161c] text-purple-300">*daily</code>{' '}
+                <code className="px-1 py-0.5 rounded bg-[#16161c] text-rose-300">^deep</code>{' '}
+                <code className="px-1 py-0.5 rounded bg-[#16161c] text-zinc-200">#Work</code>
               </p>
               <textarea
                 rows={6}
                 value={dumpText}
                 onChange={(e) => setDumpText(e.target.value)}
                 placeholder="One task per line..."
-                className="neu-inset w-full p-3.5 rounded-xl bg-[#08090c] border border-white/[0.12] font-mono text-xs text-white focus:outline-none focus:border-sky-400/50"
+                className="neu-inset w-full p-3.5 rounded-xl bg-[#09090c] border border-white/[0.12] font-mono text-xs text-white focus:outline-none focus:border-sky-400/50"
               />
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-zinc-300">
@@ -583,7 +583,7 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
               </div>
             </div>
 
-            <div className="neu-inset lg:col-span-5 rounded-xl bg-[#0b0c10] border border-white/[0.08] p-3.5 flex flex-col gap-2 max-h-64 overflow-y-auto custom-scrollbar">
+            <div className="neu-inset lg:col-span-5 rounded-xl bg-[#09090c] border border-white/[0.08] p-3.5 flex flex-col gap-2 max-h-64 overflow-y-auto custom-scrollbar">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
                 Live Parsed Preview
               </span>
@@ -591,7 +591,7 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
                 <span className="text-zinc-500">Type lines on the left to preview parsed priorities &amp; dates.</span>
               ) : (
                 parsedDumpLines.map((p, i) => (
-                  <div key={i} className="neu-tile p-2 rounded-lg bg-[#16171e] border border-white/[0.06] flex flex-col gap-1">
+                  <div key={i} className="neu-tile p-2 rounded-lg bg-[#16161c] border border-white/[0.06] flex flex-col gap-1">
                     <span className="font-semibold text-white truncate">{p.cleanTitle || 'Untitled'}</span>
                     <div className="flex flex-wrap gap-1 text-[10px] font-mono text-zinc-300">
                       <span className="px-1.5 rounded bg-white/[0.06]">{p.priority}</span>
@@ -624,7 +624,7 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
                   }
                 }}
                 placeholder="New category name (e.g. SideProject, Finance)..."
-                className="neu-inset flex-1 min-w-[220px] h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.12] text-white"
+                className="neu-inset flex-1 min-w-[220px] h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.12] text-white"
               />
               <button
                 type="button"
@@ -646,7 +646,7 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
                 return (
                   <span
                     key={cat}
-                    className="neu-tile px-3 py-1.5 rounded-xl bg-[#0b0c10] border border-white/[0.1] font-mono text-zinc-200 flex items-center gap-2"
+                    className="neu-tile px-3 py-1.5 rounded-xl bg-[#09090c] border border-white/[0.1] font-mono text-zinc-200 flex items-center gap-2"
                   >
                     <span>{cat}</span>
                     <span className="text-zinc-400">({count})</span>
@@ -706,7 +706,7 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
               ].map((card) => (
                 <div
                   key={card.id}
-                  className={`neu-tile p-4 rounded-xl bg-[#0b0c10] border ${card.borderCls} flex flex-col justify-between gap-3 transition-colors`}
+                  className={`neu-tile p-4 rounded-xl bg-[#09090c] border ${card.borderCls} flex flex-col justify-between gap-3 transition-colors`}
                 >
                   <div className="flex flex-col gap-1.5">
                     <div className="flex items-center justify-between gap-2">
@@ -733,7 +733,7 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
                       <button
                         type="button"
                         onClick={() => triggerCopy(card.id)}
-                        className="neu-btn py-1.5 px-3 rounded-lg bg-[#16171e] border border-white/[0.12] hover:border-white/[0.25] font-mono text-zinc-200 hover:text-white cursor-pointer"
+                        className="neu-btn py-1.5 px-3 rounded-lg bg-[#16161c] border border-white/[0.12] hover:border-white/[0.25] font-mono text-zinc-200 hover:text-white cursor-pointer"
                       >
                         {copiedKey === card.id ? '✓ Copied' : 'Copy'}
                       </button>
@@ -744,7 +744,7 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
             </div>
 
             {/* Multi-Format Import & Restore Panel */}
-            <div className="neu-inset p-4 rounded-xl bg-[#0b0c10] border border-white/[0.1] flex flex-col gap-3.5">
+            <div className="neu-inset p-4 rounded-xl bg-[#09090c] border border-white/[0.1] flex flex-col gap-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <strong className="text-sm text-white">Restore or Import Tasks</strong>
@@ -753,7 +753,7 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
                   </p>
                 </div>
 
-                <div className="neu-tray flex items-center p-0.5 rounded-lg bg-[#16171e] border border-white/[0.1]" role="tablist" aria-label="Import merge mode">
+                <div className="neu-tray flex items-center p-0.5 rounded-lg bg-[#16161c] border border-white/[0.1]" role="tablist" aria-label="Import merge mode">
                   <button
                     type="button"
                     role="tab"
@@ -803,13 +803,13 @@ export const TaskToolboxModal: React.FC<TaskToolboxModalProps> = ({
                     onChange={(e) => setPasteImportText(e.target.value)}
                     placeholder="Or paste JSON array, CSV rows, or Markdown lines here..."
                     aria-label="Paste JSON, CSV, or Markdown tasks"
-                    className="flex-1 px-3 rounded-xl bg-[#08090c] border border-white/[0.12] font-mono text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/50"
+                    className="flex-1 px-3 rounded-xl bg-[#09090c] border border-white/[0.12] font-mono text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/50"
                   />
                   <button
                     type="button"
                     onClick={handlePasteImport}
                     disabled={!pasteImportText.trim()}
-                    className="neu-btn px-4 rounded-xl bg-[#16171e] border border-white/[0.12] hover:border-emerald-400/45 text-emerald-200 font-bold disabled:opacity-40 cursor-pointer shrink-0"
+                    className="neu-btn px-4 rounded-xl bg-[#16161c] border border-white/[0.12] hover:border-emerald-400/45 text-emerald-200 font-bold disabled:opacity-40 cursor-pointer shrink-0"
                   >
                     Import Pasted
                   </button>

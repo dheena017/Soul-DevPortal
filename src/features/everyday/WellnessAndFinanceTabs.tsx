@@ -95,15 +95,15 @@ export const HealthWellnessTab: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
       {/* BMI & Ideal Weight */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c1015] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/pillar-computer-silicon.jpg" alt="BMI Health Reference Visual" opacityClass="opacity-72 sm:opacity-88" />
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-extrabold text-white">BMI &amp; Weight Range</h2>
               <p className="text-xs text-zinc-300/90">Healthy body mass &amp; weight reference.</p>
             </div>
-            <div className="flex p-0.5 rounded-lg neu-tray bg-[#08090c]/90 border border-white/[0.1] text-[11px] font-mono shrink-0" role="tablist" aria-label="BMI unit system">
+            <div className="flex p-0.5 rounded-lg neu-tray bg-[#09090c]/90 border border-white/[0.1] text-[11px] font-mono shrink-0" role="tablist" aria-label="BMI unit system">
               <button
                 type="button"
                 role="tab"
@@ -135,7 +135,7 @@ export const HealthWellnessTab: React.FC = () => {
                   type="number"
                   value={heightCm}
                   onChange={(e) => setHeightCm(e.target.value)}
-                  className="h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-sky-400/45"
+                  className="h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-sky-400/45"
                 />
               </label>
               <label className="flex flex-col gap-1">
@@ -144,7 +144,7 @@ export const HealthWellnessTab: React.FC = () => {
                   type="number"
                   value={weightKg}
                   onChange={(e) => setWeightKg(e.target.value)}
-                  className="h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-emerald-400/45"
+                  className="h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono text-white focus:outline-none focus:border-emerald-400/45"
                 />
               </label>
             </div>
@@ -156,7 +156,7 @@ export const HealthWellnessTab: React.FC = () => {
                   type="number"
                   value={heightFt}
                   onChange={(e) => setHeightFt(e.target.value)}
-                  className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono text-white"
+                  className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono text-white"
                 />
               </label>
               <label className="flex flex-col gap-1">
@@ -165,7 +165,7 @@ export const HealthWellnessTab: React.FC = () => {
                   type="number"
                   value={heightIn}
                   onChange={(e) => setHeightIn(e.target.value)}
-                  className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono text-white"
+                  className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono text-white"
                 />
               </label>
               <label className="flex flex-col gap-1">
@@ -174,13 +174,13 @@ export const HealthWellnessTab: React.FC = () => {
                   type="number"
                   value={weightLb}
                   onChange={(e) => setWeightLb(e.target.value)}
-                  className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono text-white"
+                  className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono text-white"
                 />
               </label>
             </div>
           )}
 
-          <div className="neu-inset p-4 rounded-xl bg-[#08090c] border border-white/[0.08] flex flex-col gap-2.5">
+          <div className="neu-inset p-4 rounded-xl bg-[#09090c] border border-white/[0.08] flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
               <span className="text-3xl font-extrabold font-mono text-white tabular-nums">{bmiStats.bmi}</span>
               <span className={`neu-tile px-2.5 py-1 rounded-lg border text-xs font-mono font-bold ${bmiStats.tone}`}>
@@ -199,22 +199,22 @@ export const HealthWellnessTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>Target: 18.5 – 24.9</span>
           <span className="text-emerald-300/80">{bmiStats.label}</span>
         </div>
       </section>
 
       {/* Calorie BMR / TDEE & Macros */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c1210] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/tab-database-wal.jpg" alt="Daily Calorie TDEE Visual" opacityClass="opacity-72 sm:opacity-88" />
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-extrabold text-white">Daily Calorie &amp; Macro Planner</h2>
               <p className="text-xs text-zinc-300/90">Mifflin-St Jeor TDEE &amp; macro breakdown.</p>
             </div>
-            <div className="neu-tile shrink-0 flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#080b0a]/90 border border-emerald-400/25">
+            <div className="neu-tile shrink-0 flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#09090c]/90 border border-emerald-400/25">
               <MiniRadialRing percent={Math.min(100, Math.round((calorieStats.maintenance / 3500) * 100))} color="#34d399" size={26} />
               <span className="text-[11px] font-mono font-bold text-white tabular-nums">{calorieStats.maintenance}</span>
             </div>
@@ -231,7 +231,7 @@ export const HealthWellnessTab: React.FC = () => {
                 max={99}
                 value={age}
                 onChange={(e) => setAge(e.target.value)}
-                className="h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
+                className="h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
               />
             </label>
             <label className="flex flex-col gap-1">
@@ -239,7 +239,7 @@ export const HealthWellnessTab: React.FC = () => {
               <select
                 value={sex}
                 onChange={(e) => setSex(e.target.value as 'male' | 'female')}
-                className="h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-zinc-200"
+                className="h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200"
               >
                 <option value="male">Male</option>
                 <option value="female">Female</option>
@@ -250,7 +250,7 @@ export const HealthWellnessTab: React.FC = () => {
               <select
                 value={activityFactor}
                 onChange={(e) => setActivityFactor(Number(e.target.value))}
-                className="h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-zinc-200"
+                className="h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200"
               >
                 <option value={1.2}>Sedentary</option>
                 <option value={1.375}>Light 1-3d</option>
@@ -261,7 +261,7 @@ export const HealthWellnessTab: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center font-mono">
-            <div className="neu-inset p-2.5 rounded-xl bg-[#08090c] border border-white/[0.08]">
+            <div className="neu-inset p-2.5 rounded-xl bg-[#09090c] border border-white/[0.08]">
               <div className="text-[10px] text-zinc-400">Gentle Cut</div>
               <strong className="text-sm text-sky-300 tabular-nums">{calorieStats.cut}</strong>
             </div>
@@ -269,35 +269,35 @@ export const HealthWellnessTab: React.FC = () => {
               <div className="text-[10px] text-emerald-300">Maintain</div>
               <strong className="text-sm text-white tabular-nums">{calorieStats.maintenance}</strong>
             </div>
-            <div className="neu-inset p-2.5 rounded-xl bg-[#08090c] border border-white/[0.08]">
+            <div className="neu-inset p-2.5 rounded-xl bg-[#09090c] border border-white/[0.08]">
               <div className="text-[10px] text-zinc-400">Lean Gain</div>
               <strong className="text-sm text-amber-300 tabular-nums">{calorieStats.gain}</strong>
             </div>
           </div>
 
-          <div className="neu-tile px-3 py-2.5 rounded-xl bg-[#16171e] border border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-zinc-300">
+          <div className="neu-tile px-3 py-2.5 rounded-xl bg-[#16161c] border border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-zinc-300">
             <span>P: <strong className="text-emerald-300">{calorieStats.proteinGrams}g</strong></span>
             <span>C: <strong className="text-sky-300">{calorieStats.carbGrams}g</strong></span>
             <span>F: <strong className="text-amber-300">{calorieStats.fatGrams}g</strong></span>
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>BMR: {calorieStats.bmr} kcal</span>
           <span className="text-zinc-600">kcal / day</span>
         </div>
       </section>
 
       {/* Sleep Cycle Planner */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0f0d17] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/world-clock-globe.jpg" alt="Sleep Cycle REM Planner Visual" opacityClass="opacity-75 sm:opacity-90" />
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-extrabold text-white">90-Min Sleep Cycle Planner</h2>
               <p className="text-xs text-zinc-300/90">Wake between REM cycles (+15m fall-asleep buffer).</p>
             </div>
-            <span className="shrink-0 px-2.5 py-1 rounded-md neu-inset bg-[#0a0914]/90 border border-indigo-400/35 text-[10px] font-mono font-bold text-indigo-300">
+            <span className="shrink-0 px-2.5 py-1 rounded-md neu-inset bg-[#09090c]/90 border border-indigo-400/35 text-[10px] font-mono font-bold text-indigo-300">
               REM 90m
             </span>
           </div>
@@ -308,7 +308,7 @@ export const HealthWellnessTab: React.FC = () => {
             <select
               value={sleepMode}
               onChange={(e) => setSleepMode(e.target.value as 'wakeAt' | 'sleepAt')}
-              className="flex-1 h-9 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-zinc-200"
+              className="flex-1 h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200"
             >
               <option value="wakeAt">I want to wake up at:</option>
               <option value="sleepAt">I plan to sleep at:</option>
@@ -317,7 +317,7 @@ export const HealthWellnessTab: React.FC = () => {
               type="time"
               value={sleepClock}
               onChange={(e) => setSleepClock(e.target.value)}
-              className="h-9 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white"
+              className="h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white"
             />
           </div>
 
@@ -328,7 +328,7 @@ export const HealthWellnessTab: React.FC = () => {
                 className={`p-3 rounded-xl border flex flex-col gap-0.5 ${
                   w.recommended
                     ? 'bg-indigo-500/15 border-indigo-400/35 text-white'
-                    : 'bg-[#08090c] border-white/[0.07] text-zinc-300'
+                    : 'bg-[#09090c] border-white/[0.07] text-zinc-300'
                 }`}
               >
                 <strong className="text-sm font-mono tabular-nums">{w.timeLabel}</strong>
@@ -340,7 +340,7 @@ export const HealthWellnessTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>{sleepMode === 'wakeAt' ? 'Recommended bedtimes' : 'Recommended wake times'}</span>
           <span className="text-indigo-300/80">+15m buffer</span>
         </div>
@@ -397,8 +397,8 @@ export const MoneyFinanceLabTab: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
       {/* Loan EMI */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c1210] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/tab-env-security.jpg" alt="Loan EMI Calculator Visual" opacityClass="opacity-72 sm:opacity-88" />
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div>
@@ -406,7 +406,7 @@ export const MoneyFinanceLabTab: React.FC = () => {
               <p className="text-xs text-zinc-300/90">Monthly installment &amp; interest ratio.</p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#080b0a]/90 border border-emerald-400/25">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#09090c]/90 border border-emerald-400/25">
                 <MiniRadialRing percent={emiStats.principalShare} color="#34d399" size={24} />
                 <span className="text-[10.5px] font-mono font-bold text-white tabular-nums">{emiStats.principalShare}%</span>
               </div>
@@ -414,7 +414,7 @@ export const MoneyFinanceLabTab: React.FC = () => {
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
                 aria-label="Currency symbol"
-                className="h-8 px-2 rounded-lg bg-[#08090c]/90 border border-white/[0.12] text-xs font-mono text-white"
+                className="h-8 px-2 rounded-lg bg-[#09090c]/90 border border-white/[0.12] text-xs font-mono text-white"
               >
                 {['₹', '$', '€', '£', '¥'].map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -432,7 +432,7 @@ export const MoneyFinanceLabTab: React.FC = () => {
                 type="number"
                 value={loanPrincipal}
                 onChange={(e) => setLoanPrincipal(e.target.value)}
-                className="h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
+                className="h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
               />
             </label>
             <label className="flex flex-col gap-1">
@@ -442,7 +442,7 @@ export const MoneyFinanceLabTab: React.FC = () => {
                 step="0.1"
                 value={loanRate}
                 onChange={(e) => setLoanRate(e.target.value)}
-                className="h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
+                className="h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
               />
             </label>
             <label className="flex flex-col gap-1">
@@ -452,12 +452,12 @@ export const MoneyFinanceLabTab: React.FC = () => {
                 min={1}
                 value={loanMonths}
                 onChange={(e) => setLoanMonths(e.target.value)}
-                className="h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
+                className="h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
               />
             </label>
           </div>
 
-          <div className="neu-inset p-3.5 rounded-xl bg-[#08090c] border border-white/[0.08] flex flex-col gap-2">
+          <div className="neu-inset p-3.5 rounded-xl bg-[#09090c] border border-white/[0.08] flex flex-col gap-2">
             <div className="flex items-baseline justify-between">
               <span className="text-xs text-zinc-400 font-mono">Monthly EMI</span>
               <strong className="text-xl font-extrabold font-mono text-emerald-300 tabular-nums">
@@ -474,22 +474,22 @@ export const MoneyFinanceLabTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>{emiStats.principalShare}% principal</span>
           <span className="text-amber-300/80">{100 - emiStats.principalShare}% interest</span>
         </div>
       </section>
 
       {/* Compound SIP Savings */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c1017] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/pillar-packages-core.jpg" alt="Compound SIP Growth Visual" opacityClass="opacity-72 sm:opacity-88" />
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-extrabold text-white">SIP &amp; Compound Savings</h2>
               <p className="text-xs text-zinc-300/90">Project compounded wealth growth over time.</p>
             </div>
-            <div className="neu-tile shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#080b10]/90 border border-sky-400/25">
+            <div className="neu-tile shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#09090c]/90 border border-sky-400/25">
               <MiniRadialRing percent={sipStats.gainShare} color="#38bdf8" size={24} />
               <span className="text-[10.5px] font-mono font-bold text-white tabular-nums">+{sipStats.gainShare}%</span>
             </div>
@@ -504,7 +504,7 @@ export const MoneyFinanceLabTab: React.FC = () => {
                 type="number"
                 value={sipMonthly}
                 onChange={(e) => setSipMonthly(e.target.value)}
-                className="h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-sky-400/45"
+                className="h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-sky-400/45"
               />
             </label>
             <label className="flex flex-col gap-1">
@@ -514,7 +514,7 @@ export const MoneyFinanceLabTab: React.FC = () => {
                 step="0.5"
                 value={sipReturnPct}
                 onChange={(e) => setSipReturnPct(e.target.value)}
-                className="h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-sky-400/45"
+                className="h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-sky-400/45"
               />
             </label>
             <label className="flex flex-col gap-1">
@@ -524,12 +524,12 @@ export const MoneyFinanceLabTab: React.FC = () => {
                 min={1}
                 value={sipYears}
                 onChange={(e) => setSipYears(e.target.value)}
-                className="h-9 px-2 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-sky-400/45"
+                className="h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-sky-400/45"
               />
             </label>
           </div>
 
-          <div className="neu-inset p-3.5 rounded-xl bg-[#08090c] border border-sky-400/25 flex flex-col gap-2">
+          <div className="neu-inset p-3.5 rounded-xl bg-[#09090c] border border-sky-400/25 flex flex-col gap-2">
             <div className="flex items-baseline justify-between">
               <span className="text-xs text-zinc-400 font-mono">Projected Corpus</span>
               <strong className="text-xl font-extrabold font-mono text-sky-300 tabular-nums">
@@ -547,22 +547,22 @@ export const MoneyFinanceLabTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>Horizon: {sipYears} yrs</span>
           <span className="text-emerald-300/80">{sipStats.gainShare}% return gain</span>
         </div>
       </section>
 
       {/* 50 / 30 / 20 Paycheck Rule */}
-      <section className="neu-card rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0e1017] shrink-0">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/tab-api-rest.jpg" alt="Income Split Visual" opacityClass="opacity-72 sm:opacity-88" />
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-extrabold text-white">50 / 30 / 20 Income Allocator</h2>
               <p className="text-xs text-zinc-300/90">Balance needs, wants &amp; savings targets.</p>
             </div>
-            <div className="neu-inset shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#080a0e]/90 border border-sky-400/25">
+            <div className="neu-inset shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#09090c]/90 border border-sky-400/25">
               <MiniRadialRing percent={20} color="#34d399" size={24} />
               <span className="text-[10.5px] font-mono font-bold text-emerald-300">20% save</span>
             </div>
@@ -578,7 +578,7 @@ export const MoneyFinanceLabTab: React.FC = () => {
                 min={0}
                 value={income}
                 onChange={(e) => setIncome(e.target.value)}
-                className="h-10 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-sm font-mono font-bold text-white focus:outline-none focus:border-sky-400/45"
+                className="h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm font-mono font-bold text-white focus:outline-none focus:border-sky-400/45"
               />
             </label>
 
@@ -605,7 +605,7 @@ export const MoneyFinanceLabTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>Annual savings</span>
           <span className="text-emerald-300/80 tabular-nums">{currency}{Math.round(incNum * 0.2 * 12).toLocaleString()} / yr</span>
         </div>

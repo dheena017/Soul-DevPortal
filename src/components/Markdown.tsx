@@ -264,8 +264,8 @@ function CodeBlock({ code, language = 'text' }: CodeBlockProps) {
   };
 
   return (
-    <div className={`my-4 w-full rounded-2xl neu-inset border ${isMermaid ? 'border-purple-500/30 bg-[#0d0914]' : 'border-white/[0.07] bg-[#09090c]'} overflow-hidden`}>
-      <div className="flex items-center justify-between px-4 py-2 border-b border-white/[0.06] bg-[#121217]">
+    <div className={`my-4 w-full rounded-2xl neu-inset border ${isMermaid ? 'border-purple-500/30 bg-[#09090c]' : 'border-white/[0.07] bg-[#09090c]'} overflow-hidden`}>
+      <div className="flex items-center justify-between px-4 py-2 border-b border-white/[0.06] bg-[#121216]">
         <div className="flex items-center gap-2">
           {isMermaid && <span className="text-xs">📊</span>}
           <span
@@ -752,7 +752,7 @@ export default React.memo(function Markdown({ blocks = [], skipFirstHeading = fa
             >
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-white/[0.08] bg-[#121217]">
+                  <tr className="border-b border-white/[0.08] bg-[#121216]">
                     {(block.headers || []).map((header: string, headerIndex: number) => (
                       <th
                         key={headerIndex}

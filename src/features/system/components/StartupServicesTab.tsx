@@ -642,7 +642,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#0e0e12] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+                <tr className="border-b border-white/[0.06] bg-[#09090c] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
                   <th className="py-2.5 pl-4 pr-2 w-10 text-center">+</th>
                   <th className="py-2.5 px-3">Application &amp; Publisher</th>
                   <th className="py-2.5 px-3">Boot Gate</th>
@@ -671,7 +671,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                         <td className="py-2.5 pl-4 pr-2 text-center">
                           <span
                             className={`w-6 h-6 inline-flex items-center justify-center rounded-md border text-xs font-mono font-bold ${
-                              isOpen ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300' : 'bg-[#181820] border-white/[0.1] text-zinc-300'
+                              isOpen ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300' : 'bg-[#16161c] border-white/[0.1] text-zinc-300'
                             }`}
                           >
                             {isOpen ? '−' : '+'}
@@ -727,11 +727,11 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                         <td className="py-2.5 pl-3 pr-5 text-right font-mono text-zinc-300">{shortUser}</td>
                       </tr>
                       {isOpen && (
-                        <tr className="bg-[#0b0b0f]">
+                        <tr className="bg-[#09090c]">
                           <td colSpan={5} className="p-4 border-t border-cyan-400/15">
                             <div className="flex flex-col gap-3">
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Publisher &amp; File Signature
                                   </span>
@@ -744,7 +744,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                   </span>
                                 </div>
 
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Task Manager StartupApproved
                                   </span>
@@ -760,7 +760,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                   </span>
                                 </div>
 
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Registry Key &amp; CLI Flags
                                   </span>
@@ -771,7 +771,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                 </div>
                               </div>
 
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div className="flex flex-col gap-0.5 min-w-0">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Full Launch Command &amp; Resolved Target
@@ -814,7 +814,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#0e0e12] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+                <tr className="border-b border-white/[0.06] bg-[#09090c] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
                   <th className="py-2.5 pl-4 pr-2 w-10 text-center">+</th>
                   <th className="py-2.5 px-3">Service &amp; Origin</th>
                   <th className="py-2.5 px-3">Start Mode</th>
@@ -844,7 +844,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                         <td className="py-2.5 pl-4 pr-2 text-center">
                           <span
                             className={`w-6 h-6 inline-flex items-center justify-center rounded-md border text-xs font-mono font-bold ${
-                              isOpen ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300' : 'bg-[#181820] border-white/[0.1] text-zinc-300'
+                              isOpen ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300' : 'bg-[#16161c] border-white/[0.1] text-zinc-300'
                             }`}
                           >
                             {isOpen ? '−' : '+'}
@@ -873,7 +873,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                 ? 'bg-sky-500/15 border-sky-500/35 text-sky-300'
                                 : svc.startType === 'Automatic'
                                   ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
-                                  : 'bg-[#181820] border-white/[0.08] text-zinc-300'
+                                  : 'bg-[#16161c] border-white/[0.08] text-zinc-300'
                             }`}
                           >
                             {svc.startModeLabel || svc.startType}
@@ -906,11 +906,11 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                         </td>
                       </tr>
                       {isOpen && (
-                        <tr className="bg-[#0b0b0f]">
+                        <tr className="bg-[#09090c]">
                           <td colSpan={6} className="p-4 border-t border-emerald-400/15">
                             <div className="flex flex-col gap-3">
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Description &amp; Publisher
                                   </span>
@@ -920,7 +920,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                   </p>
                                 </div>
 
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Security Context &amp; Process
                                   </span>
@@ -934,7 +934,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                   </span>
                                 </div>
 
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1.5">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1.5">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Dependencies &amp; Load Group
                                   </span>
@@ -955,7 +955,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                 </div>
                               </div>
 
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div className="flex flex-col gap-0.5 min-w-0">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Service Binary Command &amp; Host Arguments
@@ -1002,7 +1002,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#0e0e12] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+                <tr className="border-b border-white/[0.06] bg-[#09090c] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
                   <th className="py-2.5 pl-4 pr-2 w-10 text-center">+</th>
                   <th className="py-2.5 px-3">Task Name &amp; Folder</th>
                   <th className="py-2.5 px-3">Triggers</th>
@@ -1029,7 +1029,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                         <td className="py-2.5 pl-4 pr-2 text-center">
                           <span
                             className={`w-6 h-6 inline-flex items-center justify-center rounded-md border text-xs font-mono font-bold ${
-                              isOpen ? 'bg-violet-500/20 border-violet-400/50 text-violet-300' : 'bg-[#181820] border-white/[0.1] text-zinc-300'
+                              isOpen ? 'bg-violet-500/20 border-violet-400/50 text-violet-300' : 'bg-[#16161c] border-white/[0.1] text-zinc-300'
                             }`}
                           >
                             {isOpen ? '−' : '+'}
@@ -1062,7 +1062,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                             className={`px-2 py-0.5 rounded-md border text-[10px] font-mono font-bold ${
                               task.isVendorTask
                                 ? 'bg-violet-500/15 border-violet-500/35 text-violet-300'
-                                : 'bg-[#181820] border-white/[0.08] text-zinc-300'
+                                : 'bg-[#16161c] border-white/[0.08] text-zinc-300'
                             }`}
                           >
                             {task.author || task.category}
@@ -1083,11 +1083,11 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                         </td>
                       </tr>
                       {isOpen && (
-                        <tr className="bg-[#0b0b0f]">
+                        <tr className="bg-[#09090c]">
                           <td colSpan={5} className="p-4 border-t border-violet-400/15">
                             <div className="flex flex-col gap-3">
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Task Author &amp; Origin
                                   </span>
@@ -1095,7 +1095,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                   <span className="text-[11px] font-mono text-zinc-400">Folder: {task.taskPath}</span>
                                 </div>
 
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Configured Triggers
                                   </span>
@@ -1103,7 +1103,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                   <span className="text-[11px] font-mono text-zinc-400">State: {task.state}</span>
                                 </div>
 
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Task Description
                                   </span>
@@ -1113,7 +1113,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                 </div>
                               </div>
 
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div className="flex flex-col gap-0.5 min-w-0">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Scheduled Action / Handler
@@ -1160,7 +1160,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#0e0e12] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+                <tr className="border-b border-white/[0.06] bg-[#09090c] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
                   <th className="py-2.5 pl-4 pr-2 w-10 text-center">+</th>
                   <th className="py-2.5 px-3">Driver &amp; Module</th>
                   <th className="py-2.5 px-3">Driver Type</th>
@@ -1188,7 +1188,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                         <td className="py-2.5 pl-4 pr-2 text-center">
                           <span
                             className={`w-6 h-6 inline-flex items-center justify-center rounded-md border text-xs font-mono font-bold ${
-                              isOpen ? 'bg-amber-500/20 border-amber-400/50 text-amber-300' : 'bg-[#181820] border-white/[0.1] text-zinc-300'
+                              isOpen ? 'bg-amber-500/20 border-amber-400/50 text-amber-300' : 'bg-[#16161c] border-white/[0.1] text-zinc-300'
                             }`}
                           >
                             {isOpen ? '−' : '+'}
@@ -1217,7 +1217,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                   ? 'bg-violet-500/15 border-violet-500/35 text-violet-300'
                                   : drv.startMode === 'Auto'
                                     ? 'bg-cyan-500/15 border-cyan-500/35 text-cyan-300'
-                                    : 'bg-[#181820] border-white/[0.08] text-zinc-300'
+                                    : 'bg-[#16161c] border-white/[0.08] text-zinc-300'
                             }`}
                           >
                             {drv.startMode}
@@ -1234,11 +1234,11 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                         </td>
                       </tr>
                       {isOpen && (
-                        <tr className="bg-[#0b0b0f]">
+                        <tr className="bg-[#09090c]">
                           <td colSpan={5} className="p-4 border-t border-amber-400/15">
                             <div className="flex flex-col gap-3">
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Load Stage Semantics
                                   </span>
@@ -1246,7 +1246,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                   <span className="text-[11px] text-zinc-400">{driverStageDescription(drv.startMode)}</span>
                                 </div>
 
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Driver Architecture
                                   </span>
@@ -1256,7 +1256,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                   </span>
                                 </div>
 
-                                <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col gap-1">
+                                <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col gap-1">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Runtime Status
                                   </span>
@@ -1267,7 +1267,7 @@ export default function StartupServicesTab({ specs }: StartupServicesTabProps) {
                                 </div>
                               </div>
 
-                              <div className="neu-tile p-3 rounded-xl bg-[#14141a] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <div className="neu-tile p-3 rounded-xl bg-[#121216] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div className="flex flex-col gap-0.5 min-w-0">
                                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                                     Kernel Driver SYS Path

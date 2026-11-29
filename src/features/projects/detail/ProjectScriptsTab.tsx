@@ -64,20 +64,20 @@ export default function ProjectScriptsTab({ scriptsEntries, isLoading = false }:
       </div>
 
       <div className="flex flex-col gap-3">
-        <div className="neu-inset grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl bg-[#0b0b0f] border border-white/[0.06] portal-grid-stagger">
-          <div className="neu-tile flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#14141a] border border-white/[0.07] text-[11px] font-mono text-zinc-300 portal-card-hover">
+        <div className="neu-inset grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl bg-[#09090c] border border-white/[0.06] portal-grid-stagger">
+          <div className="neu-tile flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#121216] border border-white/[0.07] text-[11px] font-mono text-zinc-300 portal-card-hover">
             <span className="w-2 h-2 rounded-full bg-emerald-400 status-pulse shrink-0" />
             <span className="truncate">1. Dev / HMR</span>
           </div>
-          <div className="neu-tile flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#14141a] border border-white/[0.07] text-[11px] font-mono text-zinc-300 portal-card-hover">
+          <div className="neu-tile flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#121216] border border-white/[0.07] text-[11px] font-mono text-zinc-300 portal-card-hover">
             <span className="w-2 h-2 rounded-full bg-sky-400 status-pulse shrink-0" />
             <span className="truncate">2. Typecheck</span>
           </div>
-          <div className="neu-tile flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#14141a] border border-white/[0.07] text-[11px] font-mono text-zinc-300 portal-card-hover">
+          <div className="neu-tile flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#121216] border border-white/[0.07] text-[11px] font-mono text-zinc-300 portal-card-hover">
             <span className="w-2 h-2 rounded-full bg-amber-400 status-pulse shrink-0" />
             <span className="truncate">3. Lint Gate</span>
           </div>
-          <div className="neu-tile flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#14141a] border border-white/[0.07] text-[11px] font-mono text-zinc-300 portal-card-hover">
+          <div className="neu-tile flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#121216] border border-white/[0.07] text-[11px] font-mono text-zinc-300 portal-card-hover">
             <span className="w-2 h-2 rounded-full bg-purple-400 status-pulse shrink-0" />
             <span className="truncate">4. Vite Build</span>
           </div>

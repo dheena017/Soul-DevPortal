@@ -94,7 +94,7 @@ export default function DocDetailHeader({
           {activeTitle && activeTitle !== guideMeta.title && (
             <>
               <span className="text-zinc-600 font-bold px-0.5" aria-hidden="true">›</span>
-              <strong className="neu-tile inline-flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#1e1e28] border border-white/20 text-white font-semibold truncate max-w-[180px] sm:max-w-sm">{displayTitle}</strong>
+              <strong className="neu-tile inline-flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#1c1c21] border border-white/20 text-white font-semibold truncate max-w-[180px] sm:max-w-sm">{displayTitle}</strong>
             </>
           )}
           <span className="neu-tile px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 border border-sky-500/25 text-sky-400 inline-flex items-center gap-1.5">

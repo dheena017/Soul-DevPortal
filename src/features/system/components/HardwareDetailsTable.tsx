@@ -83,20 +83,20 @@ export default function HardwareDetailsTable({
   return (
     <section className="w-full rounded-2xl system-card overflow-hidden">
       {/* Table Title & Global Expand (+) / Collapse (-) Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-white/[0.07] bg-[#131318]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-white/[0.07] bg-[#151519]">
         <div className="flex flex-col gap-0.5 min-w-0">
           <h3 className="text-sm font-bold text-white tracking-tight">{title}</h3>
           {subtitle && <p className="text-[11px] text-zinc-400">{subtitle}</p>}
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="px-2 py-1 rounded-md neu-inset bg-[#181820] border border-white/[0.07] text-[10px] font-mono tabular-nums text-zinc-400">
+          <span className="px-2 py-1 rounded-md neu-inset bg-[#16161c] border border-white/[0.07] text-[10px] font-mono tabular-nums text-zinc-400">
             {expandedCount}/{rows.length} Open
           </span>
           <button
             type="button"
             onClick={toggleAll}
-            className="neu-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold bg-[#181820] border border-white/[0.09] text-zinc-200 hover:text-white hover:border-sky-400/40 hover:bg-sky-500/10 transition-all cursor-pointer"
+            className="neu-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold bg-[#16161c] border border-white/[0.09] text-zinc-200 hover:text-white hover:border-sky-400/40 hover:bg-sky-500/10 transition-all cursor-pointer"
           >
             <span className="w-4 h-4 rounded flex items-center justify-center bg-white/[0.08] text-sky-300 text-xs font-extrabold">
               {allExpanded ? '−' : '+'}
@@ -110,7 +110,7 @@ export default function HardwareDetailsTable({
       <div className="hidden sm:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-white/[0.06] bg-[#0e0e12] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+            <tr className="border-b border-white/[0.06] bg-[#09090c] text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
               <th className="py-2.5 pl-4 pr-2 w-10 text-center">+</th>
               <th className="py-2.5 px-3">Subsystem / Component</th>
               <th className="py-2.5 px-3">Decoded Specification &amp; Hardware Code</th>
@@ -157,7 +157,7 @@ export default function HardwareDetailsTable({
                         className={`neu-btn w-6 h-6 inline-flex items-center justify-center rounded-md border text-xs font-mono font-extrabold transition-all cursor-pointer ${
                           isOpen
                             ? 'bg-sky-500/20 border-sky-400/50 text-sky-300'
-                            : 'bg-[#181820] border-white/[0.12] text-zinc-300 hover:border-sky-400/40 hover:text-white'
+                            : 'bg-[#16161c] border-white/[0.12] text-zinc-300 hover:border-sky-400/40 hover:text-white'
                         }`}
                       >
                         {isOpen ? '−' : '+'}
@@ -197,13 +197,13 @@ export default function HardwareDetailsTable({
 
                   {/* Inline Expanded Detail Drawer inside the Same Table Row */}
                   {isOpen && (
-                    <tr className="bg-[#0b0b0f]">
+                    <tr className="bg-[#09090c]">
                       <td colSpan={5} className="px-5 py-4 border-t border-sky-400/15 shadow-[inset_3px_0_0_#38bdf8]">
                         <div className={`grid ${detailGridCols} gap-2.5 sys-drawer-open`}>
                           {row.details.map((item, idx) => (
                             <div
                               key={`${row.id}-d-${idx}`}
-                              className="neu-tile group flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[#15151b] border border-white/[0.06] hover:border-white/[0.14] transition-colors"
+                              className="neu-tile group flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[#151519] border border-white/[0.06] hover:border-white/[0.14] transition-colors"
                             >
                               <div className="flex flex-col gap-0.5 min-w-0">
                                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
@@ -283,7 +283,7 @@ export default function HardwareDetailsTable({
                     className={`neu-btn w-6 h-6 mt-0.5 shrink-0 inline-flex items-center justify-center rounded-md border text-xs font-mono font-extrabold ${
                       isOpen
                         ? 'bg-sky-500/20 border-sky-400/50 text-sky-300'
-                        : 'bg-[#181820] border-white/[0.12] text-zinc-300'
+                        : 'bg-[#16161c] border-white/[0.12] text-zinc-300'
                     }`}
                   >
                     {isOpen ? '−' : '+'}

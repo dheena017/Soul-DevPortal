@@ -360,7 +360,7 @@ export default function PeripheralsDisplaysTab({ specs }: PeripheralsDisplaysTab
             >
               {/* Stylized Physical Screen & Stand Visual */}
               <div className="flex flex-col items-center shrink-0">
-                <div className="neu-inset w-44 aspect-video rounded-xl border-2 border-sky-400/55 bg-gradient-to-br from-sky-500/18 via-[#09090d] to-purple-500/18 flex flex-col items-center justify-center p-2 text-center sys-screen-bezel">
+                <div className="neu-inset w-44 aspect-video rounded-xl border-2 border-sky-400/55 bg-gradient-to-br from-sky-500/18 via-[#09090c] to-purple-500/18 flex flex-col items-center justify-center p-2 text-center sys-screen-bezel">
                   <span className="text-sm font-mono font-extrabold text-white">
                     {disp.nativeWidth}×{disp.nativeHeight}
                   </span>
@@ -386,29 +386,29 @@ export default function PeripheralsDisplaysTab({ specs }: PeripheralsDisplaysTab
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px] font-mono tabular-nums">
-                  <div className="neu-inset p-2.5 rounded-lg bg-[#0d0d12] border border-white/[0.06]">
+                  <div className="neu-inset p-2.5 rounded-lg bg-[#09090c] border border-white/[0.06]">
                     <span className="block text-[9.5px] text-zinc-400">Native Matrix</span>
                     <strong className="text-white">{disp.nativeWidth}×{disp.nativeHeight}</strong>
                   </div>
-                  <div className="neu-inset p-2.5 rounded-lg bg-[#0d0d12] border border-white/[0.06]">
+                  <div className="neu-inset p-2.5 rounded-lg bg-[#09090c] border border-white/[0.06]">
                     <span className="block text-[9.5px] text-zinc-400">Scaled Desktop</span>
                     <strong className="text-zinc-200">{disp.logicalWidth}×{disp.logicalHeight}</strong>
                   </div>
-                  <div className="neu-inset p-2.5 rounded-lg bg-[#0d0d12] border border-white/[0.06]">
+                  <div className="neu-inset p-2.5 rounded-lg bg-[#09090c] border border-white/[0.06]">
                     <span className="block text-[9.5px] text-zinc-400">DPI Scale</span>
                     <strong className="text-sky-300">{disp.scalePercent ?? 100}%</strong>
                   </div>
-                  <div className="neu-inset p-2.5 rounded-lg bg-[#0d0d12] border border-white/[0.06]">
+                  <div className="neu-inset p-2.5 rounded-lg bg-[#09090c] border border-white/[0.06]">
                     <span className="block text-[9.5px] text-zinc-400">Panel Diagonal</span>
                     <strong className="text-white">{disp.diagonalInches ? `${disp.diagonalInches}" (~${disp.ppi} PPI)` : 'External'}</strong>
                   </div>
-                  <div className="neu-inset p-2.5 rounded-lg bg-[#0d0d12] border border-white/[0.06]">
+                  <div className="neu-inset p-2.5 rounded-lg bg-[#09090c] border border-white/[0.06]">
                     <span className="block text-[9.5px] text-zinc-400">EDID Panel ID</span>
                     <strong className="text-purple-300 truncate block">
                       {disp.panelModel ? `${disp.panelManufacturer || ''} ${disp.panelModel}`.trim() : 'Generic EDID'}
                     </strong>
                   </div>
-                  <div className="neu-inset p-2.5 rounded-lg bg-[#0d0d12] border border-white/[0.06]">
+                  <div className="neu-inset p-2.5 rounded-lg bg-[#09090c] border border-white/[0.06]">
                     <span className="block text-[9.5px] text-zinc-400">Color &amp; Year</span>
                     <strong className="text-emerald-300">
                       {disp.bitsPerPixel ?? 32}-bit{disp.manufactureYear ? ` · ${disp.manufactureYear}` : ''}

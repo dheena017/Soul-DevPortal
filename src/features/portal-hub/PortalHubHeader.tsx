@@ -80,7 +80,7 @@ export default function PortalHubHeader({
               Soul Workspace
             </span>
             <span className="text-zinc-600 font-bold px-0.5" aria-hidden="true">›</span>
-            <strong className="neu-tile inline-flex items-center px-2.5 py-1 rounded-full bg-[#1e1e28] border border-white/15 text-white font-semibold truncate">
+            <strong className="neu-tile inline-flex items-center px-2.5 py-1 rounded-full bg-[#1c1c21] border border-white/15 text-white font-semibold truncate">
               Developer Hub &amp; Consoles
             </strong>
           </div>
@@ -193,7 +193,7 @@ export default function PortalHubHeader({
                   }}
                   className={`shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs transition-all cursor-pointer ${
                     isSelected
-                      ? 'text-white font-bold border border-white/20 bg-[#1a1a22]'
+                      ? 'text-white font-bold border border-white/20 bg-[#1c1c21]'
                       : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent font-medium'
                   }`}
                 >

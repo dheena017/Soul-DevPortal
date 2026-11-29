@@ -109,8 +109,8 @@ export const BudgetExpensesTab: React.FC = () => {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
       {/* Main Logger + Ledger */}
-      <section className="neu-card xl:col-span-8 rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c1112] shrink-0">
+      <section className="neu-card xl:col-span-8 rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/tab-database-wal.jpg" alt="Daily Expenses Visual" opacityClass="opacity-72 sm:opacity-88" />
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -118,7 +118,7 @@ export const BudgetExpensesTab: React.FC = () => {
               <p className="text-xs text-zinc-300/90">Log quick spending and monitor remaining monthly budget.</p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <div className="neu-inset flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[#080b0c]/90 border border-emerald-400/25">
+              <div className="neu-inset flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[#09090c]/90 border border-emerald-400/25">
                 <MiniRadialRing
                   percent={summary.pct}
                   color={summary.pct > 90 ? '#fb7185' : '#34d399'}
@@ -130,7 +130,7 @@ export const BudgetExpensesTab: React.FC = () => {
                 value={state.currency}
                 onChange={(e) => setState((p) => ({ ...p, currency: e.target.value }))}
                 aria-label="Currency symbol"
-                className="h-8 px-2 rounded-lg bg-[#08090c]/90 border border-white/[0.12] text-xs font-mono text-white"
+                className="h-8 px-2 rounded-lg bg-[#09090c]/90 border border-white/[0.12] text-xs font-mono text-white"
               >
                 {['₹', '$', '€', '£', '¥'].map((c) => (
                   <option key={c} value={c}>
@@ -141,7 +141,7 @@ export const BudgetExpensesTab: React.FC = () => {
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="neu-btn h-8 px-3 rounded-lg bg-[#161821]/95 border border-white/[0.12] text-xs font-mono text-zinc-200 hover:text-white cursor-pointer"
+                className="neu-btn h-8 px-3 rounded-lg bg-[#16161c]/95 border border-white/[0.12] text-xs font-mono text-zinc-200 hover:text-white cursor-pointer"
               >
                 Export .csv
               </button>
@@ -152,7 +152,7 @@ export const BudgetExpensesTab: React.FC = () => {
         <div className="flex-1 px-4 sm:px-5 py-4 flex flex-col gap-4">
           {/* Summary Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="neu-tile p-3.5 rounded-xl bg-[#16171e] border border-white/[0.08]">
+            <div className="neu-tile p-3.5 rounded-xl bg-[#16161c] border border-white/[0.08]">
               <div className="text-[11px] font-mono text-zinc-400">Spent This Month</div>
               <div className="text-xl font-extrabold font-mono text-white tabular-nums mt-0.5">
                 {state.currency}{summary.spentMonth.toLocaleString()}
@@ -160,7 +160,7 @@ export const BudgetExpensesTab: React.FC = () => {
               <div className="text-[11px] text-zinc-500 mt-0.5">Today: {state.currency}{summary.spentToday.toLocaleString()}</div>
             </div>
 
-            <div className="neu-tile p-3.5 rounded-xl bg-[#16171e] border border-white/[0.08]">
+            <div className="neu-tile p-3.5 rounded-xl bg-[#16161c] border border-white/[0.08]">
               <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
                 <span>Monthly Budget</span>
                 <button
@@ -176,7 +176,7 @@ export const BudgetExpensesTab: React.FC = () => {
                   type="number"
                   value={state.monthlyBudget}
                   onChange={(e) => setState((p) => ({ ...p, monthlyBudget: Math.max(0, Number(e.target.value) || 0) }))}
-                  className="mt-1 w-full h-8 px-2 rounded-lg bg-[#08090c] border border-sky-400/40 text-sm font-mono text-white"
+                  className="mt-1 w-full h-8 px-2 rounded-lg bg-[#09090c] border border-sky-400/40 text-sm font-mono text-white"
                 />
               ) : (
                 <div className="text-xl font-extrabold font-mono text-sky-300 tabular-nums mt-0.5">
@@ -185,7 +185,7 @@ export const BudgetExpensesTab: React.FC = () => {
               )}
             </div>
 
-            <div className="neu-tile p-3.5 rounded-xl bg-[#16171e] border border-white/[0.08] flex flex-col justify-between">
+            <div className="neu-tile p-3.5 rounded-xl bg-[#16161c] border border-white/[0.08] flex flex-col justify-between">
               <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
                 <span>Remaining</span>
                 <span className={summary.pct > 90 ? 'text-rose-300 font-bold' : 'text-emerald-300 font-bold'}>
@@ -212,7 +212,7 @@ export const BudgetExpensesTab: React.FC = () => {
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Expense description (Lunch, Coffee, Cab...)"
               aria-label="Expense description"
-              className="h-10 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/45"
+              className="h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/45"
             />
             <input
               type="number"
@@ -222,13 +222,13 @@ export const BudgetExpensesTab: React.FC = () => {
               onChange={(e) => setAmount(e.target.value)}
               placeholder={`Amount (${state.currency})`}
               aria-label="Expense amount"
-              className="h-10 px-3 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
+              className="h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
             />
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               aria-label="Expense category"
-              className="h-10 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs text-zinc-200 focus:outline-none"
+              className="h-10 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200 focus:outline-none"
             >
               {EXPENSE_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -241,7 +241,7 @@ export const BudgetExpensesTab: React.FC = () => {
               value={date}
               onChange={(e) => setDate(e.target.value)}
               aria-label="Expense date"
-              className="h-10 px-2.5 rounded-xl bg-[#08090c] border border-white/[0.1] text-xs font-mono text-zinc-200"
+              className="h-10 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-zinc-200"
             />
             <button
               type="submit"
@@ -257,7 +257,7 @@ export const BudgetExpensesTab: React.FC = () => {
               <select
                 value={catFilter}
                 onChange={(e) => setCatFilter(e.target.value)}
-                className="h-8 px-2.5 rounded-lg bg-[#16171e] border border-white/[0.08] text-xs text-zinc-200"
+                className="h-8 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.08] text-xs text-zinc-200"
               >
                 <option value="All">All Categories</option>
                 {EXPENSE_CATEGORIES.map((c) => (
@@ -270,7 +270,7 @@ export const BudgetExpensesTab: React.FC = () => {
             </div>
 
             {visibleEntries.length === 0 ? (
-              <div className="neu-inset flex-1 min-h-[110px] flex items-center justify-center py-6 text-center text-xs text-zinc-500 rounded-xl bg-[#0d0e13] border border-dashed border-white/[0.08]">
+              <div className="neu-inset flex-1 min-h-[110px] flex items-center justify-center py-6 text-center text-xs text-zinc-500 rounded-xl bg-[#111115] border border-dashed border-white/[0.08]">
                 No expenses logged yet. Add one above to see live spending analytics.
               </div>
             ) : (
@@ -282,7 +282,7 @@ export const BudgetExpensesTab: React.FC = () => {
                 {visibleEntries.map((item) => (
                   <div
                     key={item.id}
-                    className="neu-tile flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#16171e] border border-white/[0.06] text-xs shrink-0"
+                    className="neu-tile flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#16161c] border border-white/[0.06] text-xs shrink-0"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="neu-inset px-2 py-0.5 rounded bg-white/[0.05] text-[10px] font-mono text-zinc-300 shrink-0">
@@ -316,22 +316,22 @@ export const BudgetExpensesTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>Month: {monthPrefix}</span>
           <span className="text-zinc-600">Synced live to SQLite</span>
         </div>
       </section>
 
       {/* Right Breakdown */}
-      <section className="neu-card xl:col-span-4 rounded-2xl bg-[#111218] border border-white/[0.08] overflow-hidden flex flex-col">
-        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#0c1015] shrink-0">
+      <section className="neu-card xl:col-span-4 rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+        <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/tab-api-rest.jpg" alt="Category Breakdown Visual" opacityClass="opacity-72 sm:opacity-88" />
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div>
               <h3 className="text-base font-extrabold text-white">Monthly Category Breakdown</h3>
               <p className="text-xs text-zinc-300/90">Share of spending across {monthPrefix}.</p>
             </div>
-            <span className="neu-tile shrink-0 px-2.5 py-1 rounded-md bg-[#080b12]/85 backdrop-blur-sm border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
+            <span className="neu-tile shrink-0 px-2.5 py-1 rounded-md bg-[#09090c]/85 backdrop-blur-sm border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
               {summary.breakdown.length} active
             </span>
           </div>
@@ -339,14 +339,14 @@ export const BudgetExpensesTab: React.FC = () => {
 
         <div className="flex-1 px-4 sm:px-5 py-4 flex flex-col gap-3">
           {summary.breakdown.length === 0 ? (
-            <div className="neu-inset flex-1 min-h-[160px] flex flex-col items-center justify-center p-6 rounded-xl bg-[#0d0e13] border border-dashed border-white/[0.08] text-center text-xs text-zinc-500 gap-1">
+            <div className="neu-inset flex-1 min-h-[160px] flex flex-col items-center justify-center p-6 rounded-xl bg-[#111115] border border-dashed border-white/[0.08] text-center text-xs text-zinc-500 gap-1">
               <span>No expenses logged for {monthPrefix} yet.</span>
               <span className="text-[11px] text-zinc-600">Category bars appear automatically when you log spend.</span>
             </div>
           ) : (
             <div className="flex flex-col gap-3">
               {summary.breakdown.map((row) => (
-                <div key={row.cat} className="neu-tile p-2.5 rounded-xl bg-[#14151c] border border-white/[0.06] flex flex-col gap-1.5">
+                <div key={row.cat} className="neu-tile p-2.5 rounded-xl bg-[#151519] border border-white/[0.06] flex flex-col gap-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-zinc-200 font-semibold">{row.cat}</span>
                     <span className="font-mono text-sky-300 font-bold tabular-nums">
@@ -362,7 +362,7 @@ export const BudgetExpensesTab: React.FC = () => {
           )}
         </div>
 
-        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#0c0d12]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>{summary.breakdown[0] ? `Top: ${summary.breakdown[0].cat}` : 'No category leader'}</span>
           <span className="text-sky-300/80 tabular-nums">{state.currency}{summary.spentMonth.toLocaleString()}</span>
         </div>

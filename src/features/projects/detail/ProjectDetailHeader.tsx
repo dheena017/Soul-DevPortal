@@ -85,7 +85,7 @@ export default function ProjectDetailHeader({
             Pillar 1: Projects Dashboard
           </a>
           <span className="text-zinc-600 font-bold px-0.5" aria-hidden="true">›</span>
-          <strong className="neu-tile inline-flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#1a1a22] border border-white/15 text-white font-semibold truncate max-w-[175px] sm:max-w-sm uppercase">{project.title}</strong>
+          <strong className="neu-tile inline-flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#1c1c21] border border-white/15 text-white font-semibold truncate max-w-[175px] sm:max-w-sm uppercase">{project.title}</strong>
           <span className="neu-tile px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 inline-flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             <span className="sm:hidden">INSPECTOR</span>
@@ -98,7 +98,7 @@ export default function ProjectDetailHeader({
             type="button"
             className={`neu-btn inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold border transition-all ${
               portTesting
-                ? 'bg-[#18181f] border-white/10 text-zinc-300 animate-pulse'
+                ? 'bg-[#16161c] border-white/10 text-zinc-300 animate-pulse'
                 : 'bg-[#16161c] border border-white/[0.1] text-zinc-200 hover:text-white hover:border-white/[0.2] hover:bg-white/[0.06]'
             }`}
             onClick={onTestPorts}

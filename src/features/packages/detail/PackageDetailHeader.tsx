@@ -120,7 +120,7 @@ export default function PackageDetailHeader({
             Pillar 2: Packages Dashboard
           </a>
           <span className="text-zinc-600 font-bold px-0.5" aria-hidden="true">›</span>
-          <strong className="neu-tile inline-flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#1a1a22] border border-white/15 text-white font-semibold truncate max-w-[175px] sm:max-w-sm">{pkg.name || `@workspace/${pkg.id}`}</strong>
+          <strong className="neu-tile inline-flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#1c1c21] border border-white/15 text-white font-semibold truncate max-w-[175px] sm:max-w-sm">{pkg.name || `@workspace/${pkg.id}`}</strong>
           <span className="neu-tile px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-purple-500/10 border border-purple-500/25 text-purple-400 inline-flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
             <span className="sm:hidden">INSPECTOR</span>
