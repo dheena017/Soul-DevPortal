@@ -13,8 +13,9 @@ import type { ScheduleWorkspaceState } from '../features/everyday/DayPlannerAndC
 import type { PersonalGoal } from '../features/everyday/FocusHabitsGoalsTabs';
 import type { HumanNote } from '../features/everyday/NotesJournalTab';
 import type { HumanTask } from '../features/everyday/taskTypes';
-import { copyTextSafe } from '../utils/clipboard';
+import { getDateMetadata } from '../utils/dateUtilities';
 import { openChangelogPanel } from '../utils/openStandalonePanel';
+import { useSelectedDate } from '../utils/selectedDateStore';
 
 export interface GlobalStatusBarProps {
   active: string;
@@ -131,11 +132,10 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
   });
   const [calendarOpen, setCalendarOpen] = useState<boolean>(false);
   const [viewMonthOffset, setViewMonthOffset] = useState<number>(0);
-  const [selectedDate, setSelectedDate] = useState<string>(() => getLocalDateIso(0));
+  const [selectedDate, setSelectedDate] = useSelectedDate();
   const [captureKind, setCaptureKind] = useState<'task' | 'note'>('task');
   const [captureText, setCaptureText] = useState<string>('');
   const [captureNotice, setCaptureNotice] = useState<string | null>(null);
-  const [copiedLabel, setCopiedLabel] = useState<string | null>(null);
   const [countdownEvents, setCountdownEvents] = useState<SavedEventCountdown[]>(() =>
     readCountdownEvents()
   );
@@ -157,6 +157,17 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const isDesktopRuntime = typeof window !== 'undefined' && Boolean(window.soulDesktop?.isDesktop);
+  const [desktopPinned, setDesktopPinned] = useState(false);
+
+  useEffect(() => {
+    if (!isDesktopRuntime || !window.soulDesktop?.getRuntimeInfo) return;
+    window.soulDesktop
+      .getRuntimeInfo()
+      .then((info) => {
+        if (info) setDesktopPinned(Boolean(info.alwaysOnTop));
+      })
+      .catch(() => {});
+  }, [isDesktopRuntime]);
 
   useEffect(() => {
     if (calendarOpen) {
@@ -380,6 +391,11 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
     };
   }, [tasks, notes, schedule, habitsState, focusStats, goals, countdownEvents, selectedDate, todayIsoStr]);
 
+  const selectedDateMeta = useMemo(
+    () => getDateMetadata(selectedDate, todayIsoStr),
+    [selectedDate, todayIsoStr]
+  );
+
   const selectedDateLabel = useMemo(() => {
     const parsed = new Date(`${selectedDate}T12:00:00`);
     const readable = Number.isNaN(parsed.getTime())
@@ -446,14 +462,6 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
     onNavigate(routeId);
   };
 
-  const handleCopy = async (text: string, label: string) => {
-    const ok = await copyTextSafe(text);
-    if (ok) {
-      setCopiedLabel(label);
-      window.setTimeout(() => setCopiedLabel(null), 1600);
-    }
-  };
-
   const postureTone =
     liveTelemetry?.healthPosture?.severity === 'critical'
       ? 'text-rose-300 border-rose-500/35 bg-rose-500/12'
@@ -511,43 +519,6 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                   <span>World</span>
                 </button>
               </div>
-            </div>
-
-            {/* 2. Copy Timestamp Quick Row */}
-            <div className="grid grid-cols-3 gap-1.5">
-              <button
-                type="button"
-                onClick={() => handleCopy(`${fullDate} ${formattedTime}`, 'local')}
-                className="neu-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg bg-[#1c1c21] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <StatusSvg className="w-3 h-3 text-sky-300">
-                  <rect width="14" height="14" x="8" y="8" rx="2" />
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                </StatusSvg>
-                <span>{copiedLabel === 'local' ? 'Copied ✓' : 'Local'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleCopy(now.toISOString(), 'iso')}
-                className="neu-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg bg-[#1c1c21] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <StatusSvg className="w-3 h-3 text-emerald-300">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </StatusSvg>
-                <span>{copiedLabel === 'iso' ? 'Copied ✓' : 'ISO-8601'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleCopy(String(Math.floor(now.getTime() / 1000)), 'unix')}
-                className="neu-btn inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg bg-[#1c1c21] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <StatusSvg className="w-3 h-3 text-purple-300">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </StatusSvg>
-                <span>{copiedLabel === 'unix' ? 'Copied ✓' : 'Unix'}</span>
-              </button>
             </div>
 
             {/* 3. Connected Interactive Monthly Calendar + Selected Day Agenda */}
@@ -640,6 +611,20 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Selected Date Metadata Strip */}
+              <div className="pt-1.5 border-t border-white/[0.06] flex items-center justify-between gap-1.5 text-[9.5px] font-mono">
+                <div className="flex items-center gap-1.5 text-zinc-400 truncate">
+                  <span className="px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.06] text-sky-300 font-semibold">
+                    W{String(selectedDateMeta.isoWeek).padStart(2, '0')} · Q{selectedDateMeta.quarter}
+                  </span>
+                  <span className="tabular-nums">
+                    Day {selectedDateMeta.dayOfYear}/{selectedDateMeta.daysInYear}
+                  </span>
+                  <span className="text-zinc-500">·</span>
+                  <span className="text-amber-300 font-semibold">{selectedDateMeta.relativeLabel}</span>
+                </div>
               </div>
 
               {/* Selected Date Connected Agenda */}
@@ -1069,6 +1054,23 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
 
           {/* Right: Scroll Top Pill, Mobile Vitals & Interactive Date/Time Clock */}
           <div className="flex items-center gap-1.5 shrink-0">
+            {isDesktopRuntime && (
+              <button
+                type="button"
+                onClick={async () => {
+                  const next = await window.soulDesktop?.toggleAlwaysOnTop?.();
+                  if (typeof next === 'boolean') setDesktopPinned(next);
+                }}
+                title={desktopPinned ? 'Unpin window from top (Ctrl+Shift+P)' : 'Pin window Always on Top (Ctrl+Shift+P)'}
+                className={`hidden sm:inline-flex items-center gap-1 h-6 px-2 rounded-md border transition-colors cursor-pointer ${
+                  desktopPinned
+                    ? 'bg-sky-500/20 border-sky-400/45 text-sky-200'
+                    : 'bg-[#111115] border-white/[0.1] text-zinc-300 hover:text-white hover:border-white/[0.2] hover:bg-white/[0.06]'
+                }`}
+              >
+                <span>{desktopPinned ? 'Pinned' : 'Pin'}</span>
+              </button>
+            )}
             {canScrollTop && (
               <button
                 type="button"

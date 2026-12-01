@@ -795,6 +795,22 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                 </div>
               </div>
 
+              {/* Center Command Search */}
+              <div className="relative flex-1 min-w-[200px] lg:max-w-md flex items-center">
+                <SvgIcon className="w-3.5 h-3.5 text-zinc-500 absolute left-3 pointer-events-none">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </SvgIcon>
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search notes, tags, or content..."
+                  aria-label="Search notes"
+                  className="w-full h-9 pl-9 pr-3 rounded-xl bg-[#09090c]/90 border border-white/[0.1] text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-400/50"
+                />
+              </div>
+
               <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <div
                   className="inline-flex items-center h-9 p-1 rounded-xl neu-tray bg-[#09090c] border border-white/[0.08] gap-0.5"
@@ -876,180 +892,34 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
               </div>
             </div>
 
-            {/* Templates Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-white/[0.07]">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-400 mr-1">
-                  Templates:
-                </span>
-                {NOTE_TEMPLATES.map((tpl) => (
-                  <button
-                    key={tpl.id}
-                    type="button"
-                    onClick={() =>
-                      createNewNote({
-                        title: tpl.title,
-                        notebook: tpl.notebook,
-                        tags: tpl.tags,
-                        accent: tpl.accent,
-                        content: tpl.content,
-                      })
-                    }
-                    className="neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-white/[0.22] hover:bg-[#212126] text-xs font-medium text-zinc-200 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            {/* Unified Filter, Sort & Templates Toolbar */}
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 pt-3 border-t border-white/[0.07]">
+              <div className="flex flex-wrap items-center gap-2">
+                {/* View / Notebook Scope Dropdown */}
+                <div className="relative inline-flex items-center h-8 rounded-xl bg-[#09090c] border border-white/[0.09] hover:border-white/[0.2] transition-colors">
+                  <span className="text-[11px] font-mono text-zinc-400 pl-2.5 pointer-events-none select-none">
+                    View:
+                  </span>
+                  <select
+                    value={scopeFilter}
+                    onChange={(e) => setScopeFilter(e.target.value)}
+                    aria-label="Filter notes by view or notebook"
+                    className="appearance-none bg-transparent h-full pl-1.5 pr-6 text-xs font-semibold text-zinc-100 focus:outline-none cursor-pointer"
                   >
-                    {renderTemplateIcon(tpl.id)}
-                    <span>{tpl.label}</span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-lg neu-inset bg-[#09090c]/90 border border-white/[0.08] text-[11px] font-mono text-zinc-300">
-                <span>{scopeCounts.starred} favorites</span>
-                <span className="text-zinc-600">·</span>
-                <span>{scopeCounts.pinned} pinned</span>
-                <span className="text-zinc-600">·</span>
-                <span>Ctrl+F find</span>
-              </div>
-            </div>
-
-            {/* Row 3: Notebook Filter & Sort Toolbar (unified inside single header card) */}
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 pt-3.5 border-t border-white/[0.07]">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {/* Smart Views Group */}
-                <div className="inline-flex items-center h-8 p-0.5 rounded-xl neu-tray bg-[#09090c] border border-white/[0.08] gap-0.5" role="tablist" aria-label="Note scopes">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={scopeFilter === 'All'}
-                    onClick={() => setScopeFilter('All')}
-                    className={`inline-flex items-center gap-1.5 h-full px-2.5 rounded-lg text-xs transition-all cursor-pointer whitespace-nowrap ${
-                      scopeFilter === 'All'
-                        ? 'text-white font-bold border border-white/20'
-                        : 'text-zinc-400 hover:text-white hover:bg-white/[0.05] border border-transparent font-medium'
-                    }`}
-                  >
-                    <SvgIcon className={scopeFilter === 'All' ? 'w-3.5 h-3.5 text-sky-300' : 'w-3.5 h-3.5 text-zinc-500'}>
-                      <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
-                      <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
-                      <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
-                    </SvgIcon>
-                    <span>All</span>
-                    <span
-                      className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono leading-none tabular-nums ${
-                        scopeFilter === 'All' ? 'bg-sky-500/20 text-sky-200' : 'bg-white/[0.05] text-zinc-400'
-                      }`}
-                    >
-                      {scopeCounts.all}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={scopeFilter === 'Starred'}
-                    onClick={() => setScopeFilter('Starred')}
-                    className={`inline-flex items-center gap-1.5 h-full px-2.5 rounded-lg text-xs transition-all cursor-pointer whitespace-nowrap ${
-                      scopeFilter === 'Starred'
-                        ? 'text-white font-bold border border-white/20'
-                        : 'text-zinc-400 hover:text-white hover:bg-white/[0.05] border border-transparent font-medium'
-                    }`}
-                  >
-                    <StarIcon className={scopeFilter === 'Starred' ? 'w-3.5 h-3.5 text-amber-300 fill-amber-300' : 'w-3.5 h-3.5 text-amber-400/80'} />
-                    <span>Favorites</span>
-                    <span
-                      className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono leading-none tabular-nums ${
-                        scopeFilter === 'Starred' ? 'bg-amber-500/20 text-amber-200' : 'bg-white/[0.05] text-zinc-400'
-                      }`}
-                    >
-                      {scopeCounts.starred}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={scopeFilter === 'Pinned'}
-                    onClick={() => setScopeFilter('Pinned')}
-                    className={`inline-flex items-center gap-1.5 h-full px-2.5 rounded-lg text-xs transition-all cursor-pointer whitespace-nowrap ${
-                      scopeFilter === 'Pinned'
-                        ? 'text-white font-bold border border-white/20'
-                        : 'text-zinc-400 hover:text-white hover:bg-white/[0.05] border border-transparent font-medium'
-                    }`}
-                  >
-                    <PinIcon className={scopeFilter === 'Pinned' ? 'w-3.5 h-3.5 text-sky-300' : 'w-3.5 h-3.5 text-sky-400/80'} />
-                    <span>Pinned</span>
-                    <span
-                      className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono leading-none tabular-nums ${
-                        scopeFilter === 'Pinned' ? 'bg-sky-500/20 text-sky-200' : 'bg-white/[0.05] text-zinc-400'
-                      }`}
-                    >
-                      {scopeCounts.pinned}
-                    </span>
-                  </button>
+                    <option value="All" className="bg-[#111115] text-zinc-100">All ({scopeCounts.all})</option>
+                    <option value="Starred" className="bg-[#111115] text-zinc-100">Favorites ({scopeCounts.starred})</option>
+                    <option value="Pinned" className="bg-[#111115] text-zinc-100">Pinned ({scopeCounts.pinned})</option>
+                    {availableNotebooks.map((nb) => (
+                      <option key={nb} value={nb} className="bg-[#111115] text-zinc-100">
+                        {nb} ({scopeCounts.byNotebook[nb] || 0})
+                      </option>
+                    ))}
+                    <option value="Trash" className="bg-[#111115] text-zinc-100">Trash ({scopeCounts.trash})</option>
+                  </select>
+                  <ChevronDownIcon className="w-3.5 h-3.5 text-zinc-400 absolute right-2 pointer-events-none" />
                 </div>
 
-                <span className="hidden sm:block w-px h-5 bg-white/[0.08] mx-0.5" aria-hidden="true" />
-
-                {/* Notebook Folders */}
-                {availableNotebooks.map((nb) => {
-                  const count = scopeCounts.byNotebook[nb] || 0;
-                  const isActive = scopeFilter === nb;
-                  return (
-                    <button
-                      key={nb}
-                      type="button"
-                      onClick={() => setScopeFilter(nb)}
-                      className={`neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs border transition-all cursor-pointer whitespace-nowrap ${
-                        isActive
-                          ? 'bg-sky-500/15 border-sky-400/45 text-white font-bold'
-                          : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2] font-medium'
-                      }`}
-                    >
-                      <span>{nb}</span>
-                      <span
-                        className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono leading-none tabular-nums ${
-                          isActive
-                            ? 'bg-sky-400/20 text-sky-200'
-                            : count > 0
-                            ? 'bg-white/[0.06] text-zinc-300'
-                            : 'bg-white/[0.03] text-zinc-500'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
-
-                <span className="hidden sm:block w-px h-5 bg-white/[0.08] mx-0.5" aria-hidden="true" />
-
-                {/* Trash Filter */}
-                <button
-                  type="button"
-                  onClick={() => setScopeFilter('Trash')}
-                  className={`neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs border transition-all cursor-pointer whitespace-nowrap ${
-                    scopeFilter === 'Trash'
-                      ? 'bg-rose-500/20 border-rose-400/45 text-rose-200 font-bold'
-                      : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-rose-200 hover:border-rose-400/30 font-medium'
-                  }`}
-                >
-                  <TrashIcon className={scopeFilter === 'Trash' ? 'w-3.5 h-3.5 text-rose-300' : 'w-3.5 h-3.5 text-zinc-500'} />
-                  <span>Trash</span>
-                  <span
-                    className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono leading-none tabular-nums ${
-                      scopeFilter === 'Trash'
-                        ? 'bg-rose-400/20 text-rose-200'
-                        : scopeCounts.trash > 0
-                        ? 'bg-rose-500/15 text-rose-300'
-                        : 'bg-white/[0.04] text-zinc-500'
-                    }`}
-                  >
-                    {scopeCounts.trash}
-                  </span>
-                </button>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0 self-end xl:self-auto">
+                {/* Sort Dropdown */}
                 <div className="relative inline-flex items-center h-8 rounded-xl bg-[#09090c] border border-white/[0.09] hover:border-white/[0.2] transition-colors">
                   <SvgIcon className="w-3.5 h-3.5 text-zinc-400 ml-2.5 pointer-events-none shrink-0">
                     <path d="m3 16 4 4 4-4" />
@@ -1072,6 +942,48 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
                     <option value="words" className="bg-[#111115] text-zinc-100">Longest</option>
                   </select>
                   <ChevronDownIcon className="w-3.5 h-3.5 text-zinc-400 absolute right-2 pointer-events-none" />
+                </div>
+
+                {/* Template Quick-Create Dropdown */}
+                <div className="relative inline-flex items-center h-8 rounded-xl bg-[#09090c] border border-white/[0.09] hover:border-white/[0.2] transition-colors">
+                  <span className="text-[11px] font-mono text-zinc-400 pl-2.5 pointer-events-none select-none">
+                    Template:
+                  </span>
+                  <select
+                    value=""
+                    onChange={(e) => {
+                      const tpl = NOTE_TEMPLATES.find((t) => t.id === e.target.value);
+                      if (tpl) {
+                        createNewNote({
+                          title: tpl.title,
+                          notebook: tpl.notebook,
+                          tags: tpl.tags,
+                          accent: tpl.accent,
+                          content: tpl.content,
+                        });
+                      }
+                    }}
+                    aria-label="Create note from template"
+                    className="appearance-none bg-transparent h-full pl-1.5 pr-6 text-xs font-semibold text-sky-300 focus:outline-none cursor-pointer"
+                  >
+                    <option value="" className="bg-[#111115] text-zinc-300">+ Pick template...</option>
+                    {NOTE_TEMPLATES.map((tpl) => (
+                      <option key={tpl.id} value={tpl.id} className="bg-[#111115] text-zinc-100">
+                        {tpl.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDownIcon className="w-3.5 h-3.5 text-zinc-400 absolute right-2 pointer-events-none" />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0 self-end xl:self-auto">
+                <div className="inline-flex items-center gap-2 h-8 px-3 rounded-xl neu-inset bg-[#09090c]/90 border border-white/[0.08] text-[11px] font-mono text-zinc-300">
+                  <span>{scopeCounts.starred} favorites</span>
+                  <span className="text-zinc-600">·</span>
+                  <span>{scopeCounts.pinned} pinned</span>
+                  <span className="text-zinc-600">·</span>
+                  <span>Ctrl+F find</span>
                 </div>
               </div>
             </div>

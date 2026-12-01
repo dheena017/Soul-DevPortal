@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { HeroArtworkBackdrop, MiniRadialRing } from '../../components/PortalVisuals';
 import { useSyncedWorkspaceState } from '../../services/workspaceStateStore';
+import { useSelectedDate } from '../../utils/selectedDateStore';
 import { useScrollEdgeFade } from '../../utils/useScrollEdgeFade';
 
 export interface ExpenseEntry {
@@ -31,20 +32,25 @@ export const BudgetExpensesTab: React.FC = () => {
     entries: [],
   });
 
+  const [selectedDate] = useSelectedDate();
   const [title, setTitle] = useState<string>('');
   const [amount, setAmount] = useState<string>('');
   const [category, setCategory] = useState<string>('Food & Coffee');
-  const [date, setDate] = useState<string>(() => todayIso());
+  const [date, setDate] = useState<string>(() => selectedDate || todayIso());
   const [catFilter, setCatFilter] = useState<string>('All');
   const [editingBudget, setEditingBudget] = useState<boolean>(false);
 
-  const monthPrefix = todayIso().slice(0, 7);
+  useEffect(() => {
+    setDate(selectedDate);
+  }, [selectedDate]);
+
+  const monthPrefix = selectedDate.slice(0, 7);
 
   const summary = useMemo(() => {
     const thisMonth = state.entries.filter((e) => e.date.startsWith(monthPrefix));
     const spentMonth = thisMonth.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
     const spentToday = state.entries
-      .filter((e) => e.date === todayIso())
+      .filter((e) => e.date === selectedDate)
       .reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
     const remaining = Math.max(0, state.monthlyBudget - spentMonth);
     const pct = state.monthlyBudget > 0 ? Math.min(100, Math.round((spentMonth / state.monthlyBudget) * 100)) : 0;

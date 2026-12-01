@@ -7,6 +7,7 @@ import {
   fetchDesktopInfo,
   launchDesktopApp,
 } from '../services/api';
+import { openStandalonePanel } from '../utils/openStandalonePanel';
 
 export interface ShortcutsModalProps {
   open: boolean;
@@ -62,6 +63,15 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
   const [launchingApp, setLaunchingApp] = useState<boolean>(false);
   const [shortcutDone, setShortcutDone] = useState<boolean>(false);
   const [desktopNotice, setDesktopNotice] = useState<{ tone: 'success' | 'info' | 'error'; text: string } | null>(null);
+  const [runtimeInfo, setRuntimeInfo] = useState<{
+    isDev: boolean;
+    backendPort: number;
+    clientPort: number;
+    workspaceRoot: string;
+    alwaysOnTop: boolean;
+  } | null>(null);
+  const [alwaysOnTop, setAlwaysOnTop] = useState<boolean>(false);
+  const [restartingBackend, setRestartingBackend] = useState<boolean>(false);
 
   const isDesktopRuntime = typeof window !== 'undefined' && Boolean(window.soulDesktop?.isDesktop);
   const desktopVersions = typeof window !== 'undefined' ? window.soulDesktop?.versions : undefined;
@@ -81,10 +91,21 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
       .finally(() => {
         if (active) setLoadingDesktop(false);
       });
+    if (isDesktopRuntime && window.soulDesktop?.getRuntimeInfo) {
+      window.soulDesktop
+        .getRuntimeInfo()
+        .then((info) => {
+          if (active && info) {
+            setRuntimeInfo(info);
+            setAlwaysOnTop(Boolean(info.alwaysOnTop));
+          }
+        })
+        .catch(() => {});
+    }
     return () => {
       active = false;
     };
-  }, [open]);
+  }, [open, isDesktopRuntime]);
 
   if (!open) return null;
 
@@ -345,6 +366,82 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
               </div>
             )}
 
+            {isDesktopRuntime && (
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.08]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const next = await window.soulDesktop?.toggleAlwaysOnTop?.();
+                      if (typeof next === 'boolean') {
+                        setAlwaysOnTop(next);
+                        setDesktopNotice({
+                          tone: 'info',
+                          text: next ? 'Window pinned Always on Top.' : 'Window unpinned from top.',
+                        });
+                      }
+                    }}
+                    className={`neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                      alwaysOnTop
+                        ? 'bg-sky-500/20 border-sky-400/45 text-sky-200'
+                        : 'bg-[#1a1a20] border-white/[0.12] text-zinc-200 hover:border-white/[0.25]'
+                    }`}
+                  >
+                    <span>{alwaysOnTop ? 'Pinned on Top ✓' : 'Pin Always on Top'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => void window.soulDesktop?.openPath?.()}
+                    className="neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl text-xs font-bold bg-[#1a1a20] border border-white/[0.12] hover:border-white/[0.25] text-zinc-200 transition-all cursor-pointer"
+                  >
+                    <span>Open Folder</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => void window.soulDesktop?.openInVSCode?.()}
+                    className="neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl text-xs font-bold bg-[#1a1a20] border border-white/[0.12] hover:border-sky-400/40 text-zinc-200 transition-all cursor-pointer"
+                  >
+                    <span>Open in VS Code</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      openStandalonePanel('terminal', 'terminal', 'Integrated Terminal · Soul DevPortal');
+                      onClose();
+                    }}
+                    className="neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl text-xs font-bold bg-[#1a1a20] border border-white/[0.12] hover:border-emerald-400/40 text-zinc-200 transition-all cursor-pointer"
+                  >
+                    <span>Terminal Panel ↗</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={restartingBackend}
+                    onClick={async () => {
+                      setRestartingBackend(true);
+                      try {
+                        const res = await window.soulDesktop?.restartBackend?.();
+                        setDesktopNotice({
+                          tone: 'success',
+                          text: res?.port
+                            ? `FastAPI backend restarted on port :${res.port}.`
+                            : 'FastAPI backend restarted.',
+                        });
+                      } finally {
+                        setRestartingBackend(false);
+                      }
+                    }}
+                    className="neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl text-xs font-bold bg-[#1a1a20] border border-white/[0.12] hover:border-amber-400/40 text-zinc-200 transition-all cursor-pointer disabled:opacity-60"
+                  >
+                    <span>{restartingBackend ? 'Restarting...' : 'Restart Backend'}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.08] text-[11px] font-mono text-zinc-300">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#09090c] border border-white/[0.08]">
@@ -355,6 +452,11 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80" aria-hidden="true" />
                   System Tray Support
                 </span>
+                {runtimeInfo && (
+                  <span className="px-2.5 py-1 rounded-lg bg-[#09090c] border border-white/[0.08] text-sky-300">
+                    {runtimeInfo.isDev ? 'Dev HMR' : 'Standalone'} · UI :{runtimeInfo.clientPort} · API :{runtimeInfo.backendPort}
+                  </span>
+                )}
                 {desktopVersions?.electron && (
                   <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
                     Electron v{desktopVersions.electron}

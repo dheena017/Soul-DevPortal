@@ -3,6 +3,7 @@ import { HeroArtworkBackdrop, MiniRadialRing } from '../../components/PortalVisu
 import { useSyncedWorkspaceState } from '../../services/workspaceStateStore';
 import { copyTextSafe } from '../../utils/clipboard';
 import { useScrollEdgeFade } from '../../utils/useScrollEdgeFade';
+import { useSelectedDate } from '../../utils/selectedDateStore';
 import { getLocalDateIso } from './everydayTabsRegistry';
 
 export type ScheduleCategory = 'Deep Work' | 'Meetings' | 'Study' | 'Health' | 'Meals' | 'Rest';
@@ -63,7 +64,7 @@ export const SchedulePlannerTab: React.FC = () => {
     'schedule',
     DEFAULT_SCHEDULE_STATE
   );
-  const [selectedDate, setSelectedDate] = useState<string>(() => getLocalDateIso(0));
+  const [selectedDate, setSelectedDate] = useSelectedDate();
   const [startHour, setStartHour] = useState<number>(9);
   const [durationHrs, setDurationHrs] = useState<number>(1);
   const [title, setTitle] = useState<string>('');

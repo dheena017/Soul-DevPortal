@@ -1,8 +1,21 @@
-const { app, BrowserWindow, Menu, Tray, dialog, ipcMain, nativeTheme, shell } = require('electron');
+const {
+  app,
+  BrowserWindow,
+  Menu,
+  Notification,
+  Tray,
+  clipboard,
+  dialog,
+  ipcMain,
+  nativeTheme,
+  screen,
+  shell,
+} = require('electron');
 const { spawn, execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const http = require('node:http');
 const net = require('node:net');
+const os = require('node:os');
 const path = require('node:path');
 
 const BACKEND_HOST = '127.0.0.1';
@@ -42,7 +55,21 @@ let backendWatchdog = null;
 let backendStartPromise = null;
 let activeBackendPort = DESKTOP_BACKEND_PORT_START;
 let activeClientPort = DESKTOP_CLIENT_PORT_START;
+let activeDevVitePort = DEV_VITE_PORT;
+let activeWorkspaceRoot = '';
+let activeServerDir = '';
 let isQuitting = false;
+let smokeUserDataDir = null;
+
+if (IS_SMOKE) {
+  smokeUserDataDir = path.join(os.tmpdir(), `soul-devportal-smoke-${process.pid}`);
+  try {
+    fs.mkdirSync(smokeUserDataDir, { recursive: true });
+    app.setPath('userData', smokeUserDataDir);
+  } catch {
+    smokeUserDataDir = null;
+  }
+}
 
 function isFullWorkspaceDir(dir) {
   try {
@@ -386,17 +413,40 @@ async function ensureBackend(workspaceRoot, serverDir) {
   await backendStartPromise;
 }
 
-function spawnViteDevServer(workspaceRoot) {
+function spawnViteDevServer(workspaceRoot, targetPort = DEV_VITE_PORT) {
   const viteBin = path.join(workspaceRoot, 'node_modules', 'vite', 'bin', 'vite.js');
   if (!fs.existsSync(viteBin)) {
     return null;
   }
-  const child = spawn(process.execPath, [viteBin, '--port', String(DEV_VITE_PORT)], {
-    cwd: workspaceRoot,
-    env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
-    windowsHide: true,
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
+  const child = spawn(
+    process.execPath,
+    [viteBin, '--port', String(targetPort), '--strictPort', '--host', BACKEND_HOST],
+    {
+      cwd: workspaceRoot,
+      env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+      windowsHide: true,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }
+  );
+  // Drain stdout/stderr so full OS pipe buffers never stall Vite on Windows
+  if (child.stdout) {
+    child.stdout.on('data', () => {});
+  }
+  if (child.stderr) {
+    const logPath = path.join(app.getPath('userData'), 'vite-dev.log');
+    try {
+      fs.writeFileSync(logPath, `[${new Date().toISOString()}] spawning vite on :${targetPort}\n`);
+    } catch {
+      // ignore log write errors
+    }
+    child.stderr.on('data', (chunk) => {
+      try {
+        fs.appendFileSync(logPath, chunk.toString('utf8'));
+      } catch {
+        // ignore
+      }
+    });
+  }
   child.on('exit', () => {
     if (spawnedVite === child) spawnedVite = null;
   });
@@ -490,9 +540,10 @@ function startStaticAppServer(distDir) {
             }
             const ext = path.extname(fileToServe).toLowerCase();
             const mime = MIME_TYPES[ext] || 'application/octet-stream';
+            const isHashedAsset = pathname.startsWith('/assets/') && ext !== '.html';
             res.writeHead(200, {
               'Content-Type': mime,
-              'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000',
+              'Cache-Control': isHashedAsset ? 'public, max-age=31536000, immutable' : 'no-cache',
             });
             res.end(content);
           });
@@ -542,7 +593,7 @@ function startStaticAppServer(distDir) {
 
 function getActiveAppBaseUrl() {
   return IS_DEV
-    ? `http://${BACKEND_HOST}:${DEV_VITE_PORT}/`
+    ? `http://${BACKEND_HOST}:${activeDevVitePort}/`
     : `http://${BACKEND_HOST}:${activeClientPort}/`;
 }
 
@@ -552,9 +603,18 @@ function resolveWindowIcon() {
   return process.platform === 'win32' && fs.existsSync(iconIco) ? iconIco : iconPng;
 }
 
+function isExternalSafeUrl(url) {
+  return (
+    typeof url === 'string' &&
+    (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('mailto:'))
+  );
+}
+
 function attachWindowOpenRouter(win) {
+  const getInternalOrigin = () => `http://${BACKEND_HOST}:${IS_DEV ? activeDevVitePort : activeClientPort}`;
+
   win.webContents.setWindowOpenHandler(({ url }) => {
-    const internalOrigin = `http://${BACKEND_HOST}:${IS_DEV ? DEV_VITE_PORT : activeClientPort}`;
+    const internalOrigin = getInternalOrigin();
     if (url.startsWith(internalOrigin)) {
       try {
         const parsed = new URL(url);
@@ -570,10 +630,21 @@ function attachWindowOpenRouter(win) {
       }
       return { action: 'deny' };
     }
-    if (url.startsWith('http://') || url.startsWith('https://')) {
+    if (isExternalSafeUrl(url)) {
       shell.openExternal(url);
     }
     return { action: 'deny' };
+  });
+
+  win.webContents.on('will-navigate', (event, url) => {
+    const internalOrigin = getInternalOrigin();
+    if (url.startsWith(internalOrigin) || url.startsWith('data:')) {
+      return;
+    }
+    event.preventDefault();
+    if (isExternalSafeUrl(url)) {
+      shell.openExternal(url);
+    }
   });
 }
 
@@ -620,6 +691,7 @@ function openPanelWindow({ hash = 'changelog', title = 'Soul DevPortal Panel', p
   });
 
   attachWindowOpenRouter(panelWin);
+  attachContextMenu(panelWin);
   const targetUrl = `${getActiveAppBaseUrl()}?panel=${encodeURIComponent(key)}#${cleanHash}`;
   void panelWin.loadURL(targetUrl);
   return panelWin;
@@ -628,8 +700,59 @@ function openPanelWindow({ hash = 'changelog', title = 'Soul DevPortal Panel', p
 function navigateWindow(hash) {
   if (!mainWindow || mainWindow.isDestroyed()) return;
   if (mainWindow.isMinimized()) mainWindow.restore();
+  if (!mainWindow.isVisible()) mainWindow.show();
   mainWindow.focus();
   mainWindow.webContents.send('soul:navigate', hash);
+}
+
+function getWindowStatePath() {
+  return path.join(app.getPath('userData'), 'window-state.json');
+}
+
+function loadWindowState() {
+  const defaults = { width: 1440, height: 920, isMaximized: false };
+  if (IS_SMOKE) return defaults;
+  try {
+    const raw = fs.readFileSync(getWindowStatePath(), 'utf8');
+    const parsed = JSON.parse(raw);
+    const width = Number.isFinite(parsed.width) && parsed.width >= 960 ? Math.round(parsed.width) : defaults.width;
+    const height = Number.isFinite(parsed.height) && parsed.height >= 640 ? Math.round(parsed.height) : defaults.height;
+    const isMaximized = Boolean(parsed.isMaximized);
+    let x = Number.isFinite(parsed.x) ? Math.round(parsed.x) : undefined;
+    let y = Number.isFinite(parsed.y) ? Math.round(parsed.y) : undefined;
+    if (x !== undefined && y !== undefined) {
+      const display = screen.getDisplayMatching({ x, y, width, height });
+      const area = display?.workArea;
+      if (area && (x + 120 > area.x + area.width || y + 80 > area.y + area.height || x + width - 120 < area.x || y + height - 80 < area.y)) {
+        x = undefined;
+        y = undefined;
+      }
+    }
+    return { width, height, x, y, isMaximized };
+  } catch {
+    return defaults;
+  }
+}
+
+function saveWindowState(win) {
+  if (IS_SMOKE || !win || win.isDestroyed()) return;
+  try {
+    const isMaximized = win.isMaximized();
+    const bounds = isMaximized ? win.getNormalBounds() : win.getBounds();
+    fs.writeFileSync(
+      getWindowStatePath(),
+      JSON.stringify({
+        width: bounds.width,
+        height: bounds.height,
+        x: bounds.x,
+        y: bounds.y,
+        isMaximized,
+      }),
+      'utf8'
+    );
+  } catch {
+    // ignore window state write errors
+  }
 }
 
 function killChildTree(child) {
@@ -648,23 +771,184 @@ function killChildTree(child) {
   }
 }
 
+function attachContextMenu(win) {
+  if (!win || win.isDestroyed()) return;
+  win.webContents.on('context-menu', (_event, params) => {
+    const template = [];
+    if (params.isEditable) {
+      template.push(
+        { role: 'undo' },
+        { role: 'redo' },
+        { type: 'separator' },
+        { role: 'cut' },
+        { role: 'copy' },
+        { role: 'paste' },
+        { role: 'selectAll' }
+      );
+    } else if (params.selectionText && params.selectionText.trim().length > 0) {
+      template.push({ role: 'copy' });
+    }
+    if (template.length > 0) {
+      template.push({ type: 'separator' });
+    }
+    template.push(
+      {
+        label: 'Back',
+        enabled: win.webContents.canGoBack(),
+        click: () => win.webContents.goBack(),
+      },
+      {
+        label: 'Forward',
+        enabled: win.webContents.canGoForward(),
+        click: () => win.webContents.goForward(),
+      },
+      { role: 'reload' },
+      { type: 'separator' },
+      {
+        label: 'Open Terminal Panel',
+        click: () =>
+          openPanelWindow({
+            hash: 'terminal',
+            title: 'Integrated Terminal · Soul DevPortal',
+            panelKey: 'terminal',
+          }),
+      },
+      {
+        label: 'Open Changelog Panel',
+        click: () =>
+          openPanelWindow({
+            hash: 'changelog',
+            title: 'Workspace Changelog · Soul DevPortal',
+            panelKey: 'changelog',
+          }),
+      },
+      { type: 'separator' },
+      { role: 'toggleDevTools', label: 'Inspect / Toggle DevTools' }
+    );
+    Menu.buildFromTemplate(template).popup({ window: win });
+  });
+}
+
+function toggleAlwaysOnTop() {
+  if (!mainWindow || mainWindow.isDestroyed()) return false;
+  const next = !mainWindow.isAlwaysOnTop();
+  mainWindow.setAlwaysOnTop(next);
+  buildAppMenu();
+  refreshTrayMenu();
+  return next;
+}
+
+async function restartBackend() {
+  if (spawnedBackend) {
+    killChildTree(spawnedBackend);
+    spawnedBackend = null;
+  }
+  if (activeWorkspaceRoot && activeServerDir) {
+    await ensureBackend(activeWorkspaceRoot, activeServerDir);
+  }
+  return { restarted: true, port: activeBackendPort };
+}
+
+function openInVSCode(targetPath) {
+  const resolved = targetPath && typeof targetPath === 'string' ? targetPath : activeWorkspaceRoot;
+  if (!resolved) return false;
+  try {
+    const child = spawn('code', [resolved], {
+      cwd: activeWorkspaceRoot || undefined,
+      shell: true,
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true,
+    });
+    child.unref();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function showDesktopNotification({ title = 'Soul DevPortal', body = '', route } = {}) {
+  try {
+    if (!Notification.isSupported()) return false;
+    const icon = resolveWindowIcon();
+    const n = new Notification({
+      title: String(title || 'Soul DevPortal'),
+      body: String(body || ''),
+      icon: fs.existsSync(icon) ? icon : undefined,
+    });
+    n.on('click', () => {
+      if (route) {
+        navigateWindow(String(route));
+      } else if (mainWindow && !mainWindow.isDestroyed()) {
+        if (mainWindow.isMinimized()) mainWindow.restore();
+        if (!mainWindow.isVisible()) mainWindow.show();
+        mainWindow.focus();
+      }
+    });
+    n.show();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function buildAppMenu() {
+  const isPinned = Boolean(mainWindow && !mainWindow.isDestroyed() && mainWindow.isAlwaysOnTop());
   const template = [
     {
       label: 'Soul DevPortal',
       submenu: [
+        { label: 'Developer Profile', accelerator: 'CmdOrCtrl+0', click: () => navigateWindow('profile') },
         { label: 'Overview Dashboard', accelerator: 'CmdOrCtrl+1', click: () => navigateWindow('overview') },
         { label: 'Projects & Applications', accelerator: 'CmdOrCtrl+2', click: () => navigateWindow('projects') },
         { label: 'Shared Packages', accelerator: 'CmdOrCtrl+3', click: () => navigateWindow('packages') },
         { label: 'Docs & Specifications', accelerator: 'CmdOrCtrl+4', click: () => navigateWindow('docs') },
         { label: 'Computer & Performance', accelerator: 'CmdOrCtrl+5', click: () => navigateWindow('computer') },
         { label: 'Developer Hub & GitHub Links', accelerator: 'CmdOrCtrl+6', click: () => navigateWindow('portal') },
+        { label: 'Integrated Terminal', accelerator: 'CmdOrCtrl+`', click: () => navigateWindow('terminal') },
         { type: 'separator' },
-        { label: 'Workspace Changelog (New Panel)', click: () => openPanelWindow({ hash: 'changelog', title: 'Workspace Changelog · Soul DevPortal', panelKey: 'changelog' }) },
+        {
+          label: 'Open Separate Panel',
+          submenu: [
+            {
+              label: 'Workspace Changelog',
+              click: () => openPanelWindow({ hash: 'changelog', title: 'Workspace Changelog · Soul DevPortal', panelKey: 'changelog' }),
+            },
+            {
+              label: 'Integrated Terminal',
+              click: () => openPanelWindow({ hash: 'terminal', title: 'Integrated Terminal · Soul DevPortal', panelKey: 'terminal' }),
+            },
+            {
+              label: 'Notes & Journal',
+              click: () => openPanelWindow({ hash: 'everyday/notes', title: 'Notes & Journal · Soul DevPortal', panelKey: 'notes' }),
+            },
+            {
+              label: 'Focus Timer & Breathing',
+              click: () => openPanelWindow({ hash: 'everyday/focus', title: 'Focus Timer · Soul DevPortal', panelKey: 'focus' }),
+            },
+            {
+              label: 'Computer & Performance',
+              click: () => openPanelWindow({ hash: 'computer', title: 'Computer Monitor · Soul DevPortal', panelKey: 'computer' }),
+            },
+          ],
+        },
         { type: 'separator' },
         { label: 'Everyday Utilities', accelerator: 'CmdOrCtrl+7', click: () => navigateWindow('everyday') },
         { label: 'Everyday Utilities: Notes & Journal', accelerator: 'CmdOrCtrl+8', click: () => navigateWindow('everyday/notes') },
         { label: 'Everyday Utilities: Focus Timer & Breathing', accelerator: 'CmdOrCtrl+9', click: () => navigateWindow('everyday/focus') },
+        { type: 'separator' },
+        {
+          label: 'Open Workspace in Explorer',
+          click: () => activeWorkspaceRoot && shell.openPath(activeWorkspaceRoot),
+        },
+        {
+          label: 'Open Workspace in VS Code',
+          click: () => openInVSCode(activeWorkspaceRoot),
+        },
+        {
+          label: 'Restart FastAPI Backend',
+          click: () => void restartBackend(),
+        },
         { type: 'separator' },
         { role: 'quit', label: 'Quit Soul DevPortal' },
       ],
@@ -696,6 +980,30 @@ function buildAppMenu() {
       ],
     },
     {
+      label: 'Window',
+      submenu: [
+        { role: 'minimize' },
+        {
+          label: 'Always on Top',
+          type: 'checkbox',
+          checked: isPinned,
+          accelerator: 'CmdOrCtrl+Shift+P',
+          click: () => toggleAlwaysOnTop(),
+        },
+        { type: 'separator' },
+        {
+          label: 'Navigate Back',
+          accelerator: 'Alt+Left',
+          click: () => mainWindow?.webContents.canGoBack() && mainWindow.webContents.goBack(),
+        },
+        {
+          label: 'Navigate Forward',
+          accelerator: 'Alt+Right',
+          click: () => mainWindow?.webContents.canGoForward() && mainWindow.webContents.goForward(),
+        },
+      ],
+    },
+    {
       label: 'Help',
       submenu: [
         {
@@ -706,10 +1014,86 @@ function buildAppMenu() {
           label: 'Open FastAPI Swagger',
           click: () => shell.openExternal(`http://${BACKEND_HOST}:${activeBackendPort}/docs`),
         },
+        {
+          label: 'Open Backend Log File',
+          click: () => {
+            const logPath = path.join(app.getPath('userData'), 'backend.log');
+            if (fs.existsSync(logPath)) {
+              shell.openPath(logPath);
+            } else {
+              shell.openPath(app.getPath('userData'));
+            }
+          },
+        },
       ],
     },
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
+
+function refreshTrayMenu() {
+  if (!tray) return;
+  const isPinned = Boolean(mainWindow && !mainWindow.isDestroyed() && mainWindow.isAlwaysOnTop());
+  const contextMenu = Menu.buildFromTemplate([
+    { label: 'Overview Dashboard', click: () => navigateWindow('overview') },
+    { label: 'Projects & Ports', click: () => navigateWindow('projects') },
+    { label: 'Shared Packages', click: () => navigateWindow('packages') },
+    { label: 'Computer & Performance', click: () => navigateWindow('computer') },
+    { label: 'Developer Hub & GitHub', click: () => navigateWindow('portal') },
+    { label: 'Integrated Terminal', click: () => navigateWindow('terminal') },
+    { type: 'separator' },
+    {
+      label: 'Everyday Utilities',
+      submenu: [
+        { label: 'Daily Overview', click: () => navigateWindow('everyday') },
+        { label: 'Tasks & Planner', click: () => navigateWindow('everyday/tasks') },
+        { label: 'Notes & Journal', click: () => navigateWindow('everyday/notes') },
+        { label: 'Focus Timer & Breathing', click: () => navigateWindow('everyday/focus') },
+      ],
+    },
+    {
+      label: 'Open Panel Window',
+      submenu: [
+        {
+          label: 'Workspace Changelog',
+          click: () => openPanelWindow({ hash: 'changelog', title: 'Workspace Changelog · Soul DevPortal', panelKey: 'changelog' }),
+        },
+        {
+          label: 'Integrated Terminal',
+          click: () => openPanelWindow({ hash: 'terminal', title: 'Integrated Terminal · Soul DevPortal', panelKey: 'terminal' }),
+        },
+        {
+          label: 'Notes & Journal',
+          click: () => openPanelWindow({ hash: 'everyday/notes', title: 'Notes & Journal · Soul DevPortal', panelKey: 'notes' }),
+        },
+      ],
+    },
+    { type: 'separator' },
+    {
+      label: 'Always on Top',
+      type: 'checkbox',
+      checked: isPinned,
+      click: () => toggleAlwaysOnTop(),
+    },
+    {
+      label: 'Open Workspace in VS Code',
+      click: () => openInVSCode(activeWorkspaceRoot),
+    },
+    {
+      label: 'Restart FastAPI Backend',
+      click: () => void restartBackend(),
+    },
+    {
+      label: 'Open Backend Logs',
+      click: () => {
+        const logPath = path.join(app.getPath('userData'), 'backend.log');
+        shell.openPath(fs.existsSync(logPath) ? logPath : app.getPath('userData'));
+      },
+    },
+    { type: 'separator' },
+    { label: 'Quit Soul DevPortal', click: () => { isQuitting = true; app.quit(); } },
+  ]);
+  tray.setContextMenu(contextMenu);
 }
 
 function createTray(iconPath) {
@@ -717,15 +1101,7 @@ function createTray(iconPath) {
   try {
     tray = new Tray(iconPath);
     tray.setToolTip('Soul DevPortal Desktop');
-    const contextMenu = Menu.buildFromTemplate([
-      { label: 'Open Soul DevPortal', click: () => navigateWindow('overview') },
-      { label: 'Computer & Performance', click: () => navigateWindow('computer') },
-      { label: 'Projects & Ports', click: () => navigateWindow('projects') },
-      { label: 'Developer Hub & GitHub', click: () => navigateWindow('portal') },
-      { type: 'separator' },
-      { label: 'Quit', click: () => { isQuitting = true; app.quit(); } },
-    ]);
-    tray.setContextMenu(contextMenu);
+    refreshTrayMenu();
     tray.on('click', () => {
       if (!mainWindow || mainWindow.isDestroyed()) return;
       if (mainWindow.isVisible()) {
@@ -743,15 +1119,20 @@ async function createMainWindow() {
   nativeTheme.themeSource = 'dark';
   const workspaceRoot = resolveWorkspaceRoot();
   const serverDir = resolveServerDir(workspaceRoot);
+  activeWorkspaceRoot = workspaceRoot;
+  activeServerDir = serverDir;
   const iconPng = path.join(__dirname, 'assets', 'icon.png');
   const iconIco = path.join(__dirname, 'assets', 'icon.ico');
   const windowIcon = process.platform === 'win32' && fs.existsSync(iconIco) ? iconIco : iconPng;
 
   buildAppMenu();
 
+  const savedState = loadWindowState();
   mainWindow = new BrowserWindow({
-    width: 1440,
-    height: 920,
+    width: savedState.width,
+    height: savedState.height,
+    x: savedState.x,
+    y: savedState.y,
     minWidth: 960,
     minHeight: 640,
     title: 'Soul Workspace Developer Portal',
@@ -765,6 +1146,23 @@ async function createMainWindow() {
       nodeIntegration: false,
       sandbox: true,
     },
+  });
+
+  if (savedState.isMaximized && !IS_SMOKE) {
+    mainWindow.maximize();
+  }
+
+  let saveStateTimer = null;
+  const scheduleSaveWindowState = () => {
+    if (IS_SMOKE) return;
+    if (saveStateTimer) clearTimeout(saveStateTimer);
+    saveStateTimer = setTimeout(() => saveWindowState(mainWindow), 300);
+  };
+  mainWindow.on('resize', scheduleSaveWindowState);
+  mainWindow.on('move', scheduleSaveWindowState);
+  mainWindow.on('close', () => {
+    if (saveStateTimer) clearTimeout(saveStateTimer);
+    saveWindowState(mainWindow);
   });
 
   mainWindow.once('ready-to-show', () => {
@@ -785,6 +1183,7 @@ async function createMainWindow() {
   });
 
   attachWindowOpenRouter(mainWindow);
+  attachContextMenu(mainWindow);
 
   // Show an immediate dark splash while booting the Desktop App's isolated FastAPI backend
   if (!IS_SMOKE && !IS_DEV) {
@@ -799,11 +1198,27 @@ async function createMainWindow() {
   await ensureBackend(workspaceRoot, serverDir);
 
   if (IS_DEV) {
-    if (!(await checkPortOpen(DEV_VITE_PORT))) {
-      spawnedVite = spawnViteDevServer(workspaceRoot);
-      await waitForPort(DEV_VITE_PORT, 15000);
+    if (await checkPortOpen(DEV_VITE_PORT)) {
+      activeDevVitePort = DEV_VITE_PORT;
+    } else {
+      activeDevVitePort = await findFreePortInRange(DEV_VITE_PORT, DEV_VITE_PORT + 20, DEV_VITE_PORT);
+      spawnedVite = spawnViteDevServer(workspaceRoot, activeDevVitePort);
+      await waitForPort(activeDevVitePort, 30000);
     }
-    await mainWindow.loadURL(`http://${BACKEND_HOST}:${DEV_VITE_PORT}/`);
+    const devUrl = `http://${BACKEND_HOST}:${activeDevVitePort}/`;
+    try {
+      await mainWindow.loadURL(devUrl);
+    } catch (err) {
+      await new Promise((r) => setTimeout(r, 1200));
+      try {
+        await mainWindow.loadURL(devUrl);
+      } catch (retryErr) {
+        dialog.showErrorBox(
+          'Soul DevPortal Dev Server Unreachable',
+          `Could not connect to Vite dev server at ${devUrl}.\n\n${retryErr?.message || err?.message || 'Connection refused'}`
+        );
+      }
+    }
   } else {
     const distDir = path.resolve(__dirname, '..', 'dist');
     if (!fs.existsSync(path.join(distDir, 'index.html'))) {
@@ -837,7 +1252,8 @@ async function createMainWindow() {
           let hasPortalHeading = false;
           for (let i = 0; i < 20; i += 1) {
             await wait(200);
-            if ((document.body.innerText || '').includes('Developer Portal Hub')) {
+            const txt = document.body.innerText || '';
+            if (txt.includes('Developer Hub & Platform Consoles') || txt.includes('Developer Portal Hub')) {
               hasPortalHeading = true;
               break;
             }
@@ -1024,6 +1440,13 @@ async function createMainWindow() {
         }
         staticServer = null;
       }
+      if (smokeUserDataDir) {
+        try {
+          fs.rmSync(smokeUserDataDir, { recursive: true, force: true });
+        } catch {
+          // ignore
+        }
+      }
       app.exit(smokePassed ? 0 : 1);
     }
     return;
@@ -1047,7 +1470,7 @@ async function createMainWindow() {
   }
 }
 
-const gotSingleInstanceLock = app.requestSingleInstanceLock();
+const gotSingleInstanceLock = IS_SMOKE ? true : app.requestSingleInstanceLock();
 if (!gotSingleInstanceLock) {
   app.quit();
 } else {
@@ -1080,6 +1503,72 @@ if (!gotSingleInstanceLock) {
     return true;
   });
 
+  ipcMain.handle('soul:get-runtime-info', () => ({
+    isDesktop: true,
+    isDev: IS_DEV,
+    backendPort: activeBackendPort,
+    clientPort: IS_DEV ? activeDevVitePort : activeClientPort,
+    workspaceRoot: activeWorkspaceRoot,
+    alwaysOnTop: Boolean(mainWindow && !mainWindow.isDestroyed() && mainWindow.isAlwaysOnTop()),
+    platform: process.platform,
+    arch: process.arch,
+    versions: {
+      electron: process.versions.electron,
+      chrome: process.versions.chrome,
+      node: process.versions.node,
+    },
+  }));
+
+  ipcMain.handle('soul:toggle-always-on-top', () => toggleAlwaysOnTop());
+
+  ipcMain.handle('soul:open-path', (_evt, targetPath) => {
+    const resolved = typeof targetPath === 'string' && targetPath.trim() ? targetPath : activeWorkspaceRoot;
+    if (!resolved || !fs.existsSync(resolved)) return false;
+    try {
+      const stat = fs.statSync(resolved);
+      if (stat.isDirectory()) {
+        void shell.openPath(resolved);
+      } else {
+        shell.showItemInFolder(resolved);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  });
+
+  ipcMain.handle('soul:open-vscode', (_evt, targetPath) => openInVSCode(targetPath));
+
+  ipcMain.handle('soul:restart-backend', async () => restartBackend());
+
+  ipcMain.handle('soul:show-notification', (_evt, payload) =>
+    showDesktopNotification(payload && typeof payload === 'object' ? payload : {})
+  );
+
+  ipcMain.handle('soul:copy-text', (_evt, text) => {
+    if (typeof text !== 'string') return false;
+    clipboard.writeText(text);
+    return true;
+  });
+
+  ipcMain.handle('soul:window-action', (_evt, action) => {
+    if (!mainWindow || mainWindow.isDestroyed()) return false;
+    if (action === 'minimize') {
+      mainWindow.minimize();
+      return true;
+    }
+    if (action === 'maximize') {
+      if (mainWindow.isMaximized()) mainWindow.unmaximize();
+      else mainWindow.maximize();
+      return true;
+    }
+    if (action === 'devtools') {
+      mainWindow.webContents.toggleDevTools();
+      return true;
+    }
+    return false;
+  });
+
   app.whenReady().then(createMainWindow);
 
   app.on('before-quit', () => {
@@ -1088,6 +1577,12 @@ if (!gotSingleInstanceLock) {
       clearInterval(backendWatchdog);
       backendWatchdog = null;
     }
+    for (const panelWin of panelWindows.values()) {
+      if (panelWin && !panelWin.isDestroyed()) {
+        panelWin.close();
+      }
+    }
+    panelWindows.clear();
     killChildTree(spawnedBackend);
     killChildTree(spawnedVite);
     if (staticServer) {
@@ -1101,6 +1596,13 @@ if (!gotSingleInstanceLock) {
     if (tray) {
       tray.destroy();
       tray = null;
+    }
+    if (smokeUserDataDir) {
+      try {
+        fs.rmSync(smokeUserDataDir, { recursive: true, force: true });
+      } catch {
+        // ignore smoke temp dir cleanup errors
+      }
     }
   });
 

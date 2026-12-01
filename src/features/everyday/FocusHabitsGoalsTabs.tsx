@@ -2,7 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { HeroArtworkBackdrop, MiniRadialRing } from '../../components/PortalVisuals';
 import { useSyncedWorkspaceState } from '../../services/workspaceStateStore';
 import { copyTextSafe } from '../../utils/clipboard';
+import { shiftIsoDate } from '../../utils/dateUtilities';
+import { useSelectedDate } from '../../utils/selectedDateStore';
 import {
+  AMBIENT_SOUND_PRESETS,
   AmbientSoundMode,
   getSharedAudioContext,
   playGentleChime,
@@ -602,6 +605,16 @@ export const FocusBreathingTab: React.FC<{ onSelectTab: (tab: EverydayTabId) => 
         ? `✓ ${doneMins}m Focus complete! Ready for a quick break.`
         : `✓ ${doneMins}m Break finished — back to focus!`
     );
+    if (typeof window !== 'undefined' && window.soulDesktop?.showNotification) {
+      void window.soulDesktop.showNotification({
+        title: pomo.mode === 'focus' ? 'Focus Session Complete' : 'Break Finished',
+        body:
+          pomo.mode === 'focus'
+            ? `${doneMins}m "${pomo.label.trim() || 'Focus Session'}" complete! Time for a short break.`
+            : `${doneMins}m break finished — ready to get back to focus!`,
+        route: 'everyday/focus',
+      });
+    }
     setPomo((prev) => ({
       ...prev,
       running: false,
@@ -1168,6 +1181,8 @@ const AmbientFocusSoundscapeCard: React.FC<{
     return () => window.removeEventListener('soul-everyday-ambient-stop', onAutoStop);
   }, []);
 
+  const [soundCategory, setSoundCategory] = useState<'all' | 'music' | 'nature' | 'binaural'>('all');
+
   const handleSelectMode = async (mode: AmbientSoundMode) => {
     setSoundMode(mode);
     if (mode === 'off') {
@@ -1223,34 +1238,32 @@ const AmbientFocusSoundscapeCard: React.FC<{
         </label>
       </div>
 
-      <div className="px-5 py-3.5 flex flex-wrap items-center gap-2">
-        {(
-          [
-            { id: 'off', label: '🔇 Off' },
-            { id: 'rain', label: '🌧️ Gentle Rain' },
-            { id: 'brown', label: '🌊 Deep Brown Noise' },
-            { id: 'pink', label: '🌫️ Warm Pink Noise' },
-            { id: 'gamma40', label: '🧠 40Hz Binaural (🎧)' },
-            { id: 'alpha10', label: '✨ 10Hz Alpha Calm (🎧)' },
-          ] as const
-        ).map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            onClick={() => void handleSelectMode(m.id)}
-            className={`neu-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition-all ${
-              soundMode === m.id
-                ? m.id === 'off'
-                  ? 'bg-[#212126] border-white/25 text-white font-bold'
-                  : 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200 font-bold'
-                : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white'
-            }`}
-          >
-            {m.label}
-          </button>
-        ))}
+      <div className="px-5 pt-3 pb-1 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.05]">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              { id: 'all', label: `All (${AMBIENT_SOUND_PRESETS.length})` },
+              { id: 'music', label: '🎵 Music' },
+              { id: 'nature', label: '🌿 Nature & Noise' },
+              { id: 'binaural', label: '🎧 Binaural' },
+            ] as const
+          ).map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSoundCategory(cat.id)}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer ${
+                soundCategory === cat.id
+                  ? 'bg-sky-500/20 border-sky-400/45 text-sky-200'
+                  : 'bg-[#15151a] border-white/[0.07] text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
 
-        <label className="neu-inset inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#09090c] border border-white/[0.08] text-xs font-mono text-zinc-300 ml-auto">
+        <label className="neu-inset inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-[#09090c] border border-white/[0.08] text-xs font-mono text-zinc-300">
           <span>Vol {Math.round(volume * 100)}%</span>
           <input
             type="range"
@@ -1264,6 +1277,37 @@ const AmbientFocusSoundscapeCard: React.FC<{
           />
         </label>
       </div>
+
+      <div className="px-5 py-3.5 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => void handleSelectMode('off')}
+          className={`neu-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition-all ${
+            soundMode === 'off'
+              ? 'bg-[#212126] border-white/25 text-white font-bold'
+              : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white'
+          }`}
+        >
+          🔇 Off
+        </button>
+
+        {AMBIENT_SOUND_PRESETS.filter(
+          (m) => soundCategory === 'all' || m.category === soundCategory
+        ).map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => void handleSelectMode(m.id)}
+            className={`neu-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition-all ${
+              soundMode === m.id
+                ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200 font-bold'
+                : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white'
+            }`}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
     </section>
   );
 };
@@ -1273,7 +1317,7 @@ const AmbientFocusSoundscapeCard: React.FC<{
 const HYDRATION_STORAGE_KEY = 'soul-everyday-hydration-v1';
 
 export const HabitsMoodTab: React.FC = () => {
-  const today = getLocalDateIso(0);
+  const [today] = useSelectedDate();
   const [habitsState, setHabitsState] = useSyncedWorkspaceState<HabitsState>(
     'habits',
     DEFAULT_HABITS_STATE
@@ -1307,7 +1351,7 @@ export const HabitsMoodTab: React.FC = () => {
   const last7Days = useMemo(
     () =>
       [-6, -5, -4, -3, -2, -1, 0].map((offset) => {
-        const iso = getLocalDateIso(offset);
+        const iso = shiftIsoDate(today, offset);
         const dt = new Date(`${iso}T12:00:00`);
         return {
           iso,
@@ -1315,7 +1359,7 @@ export const HabitsMoodTab: React.FC = () => {
           dateNum: iso.slice(8, 10),
         };
       }),
-    []
+    [today]
   );
 
   const weeklyCompletionPct = useMemo(() => {

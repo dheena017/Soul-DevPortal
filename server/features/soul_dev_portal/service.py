@@ -112,7 +112,7 @@ class SoulDevPortalService:
                     "modifiedAt": datetime.fromtimestamp(stat.st_mtime, timezone.utc).isoformat(),
                 })
 
-        artifacts.sort(key=lambda a: (0 if a["variant"] == "setup" else 1, a["name"]))
+        artifacts.sort(key=lambda a: 0 if a["variant"] == "setup" else 1)
         setup_art = next((a for a in artifacts if a["variant"] == "setup"), None)
         portable_art = next((a for a in artifacts if a["variant"] == "portable"), None)
         primary = setup_art or portable_art
@@ -126,7 +126,7 @@ class SoulDevPortalService:
             "recommendedVariant": primary["variant"] if primary else None,
             "primaryDownloadUrl": "/api/soul-dev-portal/desktop-download?variant=auto" if primary else None,
             "artifacts": artifacts,
-            "githubReleasesUrl": "https://github.com/dheena017/Soul-DevPortal/releases/tag/v0.0.1",
+            "githubReleasesUrl": f"https://github.com/dheena017/Soul-DevPortal/releases/tag/v{APP_VERSION}",
             "buildCommand": "npm run desktop:build",
             "launchCommand": "npm run desktop",
             "shortcutSupported": bool(os.name == "nt" and can_launch),

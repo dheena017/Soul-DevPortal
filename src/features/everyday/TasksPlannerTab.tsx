@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { HeroArtworkBackdrop, MiniRadialRing } from '../../components/PortalVisuals';
 import { useSyncedWorkspaceState } from '../../services/workspaceStateStore';
 import { copyTextSafe } from '../../utils/clipboard';
+import { useSelectedDate } from '../../utils/selectedDateStore';
 import { getSharedAudioContext, playGentleChime } from '../../utils/focusAudio';
 import { PROJECT_BRAND_MAP } from '../projects/projectsConstants';
 import type { HumanNote } from './NotesJournalTab';
@@ -36,6 +37,7 @@ import {
   todayIso,
 } from './taskTypes';
 import TaskEditorModal from './TaskEditorModal';
+import { AddTaskModal } from './AddTaskModal';
 import { TaskInsightsPanel, TaskToolboxModal } from './TaskInsightsPanel';
 
 export type {
@@ -254,10 +256,15 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
   const [search, setSearch] = useState<string>('');
 
   // Quick-add composer state
+  const [selectedDate] = useSelectedDate();
   const [newTitle, setNewTitle] = useState<string>('');
   const [newPriority, setNewPriority] = useState<TaskPriority>('medium');
   const [newCategory, setNewCategory] = useState<string>('Personal');
-  const [newDueDate, setNewDueDate] = useState<string>(() => todayIso());
+  const [newDueDate, setNewDueDate] = useState<string>(() => selectedDate || todayIso());
+
+  useEffect(() => {
+    setNewDueDate(selectedDate);
+  }, [selectedDate]);
   const [newDueTime, setNewDueTime] = useState<string>('');
   const [newRepeat, setNewRepeat] = useState<TaskRepeat>('none');
   const [newEstimate, setNewEstimate] = useState<number>(25);
@@ -268,6 +275,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
   const [addWarning, setAddWarning] = useState<boolean>(false);
 
   // Panels, selection & modals
+  const [addModalOpen, setAddModalOpen] = useState<boolean>(false);
   const [showInsights, setShowInsights] = useState<boolean>(false);
   const [toolboxOpen, setToolboxOpen] = useState<boolean>(false);
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
@@ -327,10 +335,10 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
     const onKey = (e: KeyboardEvent) => {
       const activeTag = document.activeElement?.tagName || '';
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return;
-      if (editingTaskId || toolboxOpen) return;
+      if (editingTaskId || toolboxOpen || addModalOpen) return;
       if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
-        titleInputRef.current?.focus();
+        setAddModalOpen(true);
       } else if (e.key === '/' && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         searchInputRef.current?.focus();
@@ -338,7 +346,7 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [editingTaskId, toolboxOpen]);
+  }, [editingTaskId, toolboxOpen, addModalOpen]);
 
   // Live Active Task Focus Timer Tick (StrictMode-safe & drift-free)
   useEffect(() => {
@@ -528,6 +536,8 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
     if (search.trim()) setSearch('');
     setNewTitle('');
     setNewNotes('');
+    setAddModalOpen(false);
+    showToast(`Added "${next.title}" ✓`);
   };
 
   const handleBoardQuickAdd = (status: 'todo' | 'doing') => {
@@ -1294,7 +1304,44 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               </div>
             </div>
 
+            {/* Center Command Search (fills header space cleanly) */}
+            <div className="relative flex-1 min-w-[200px] lg:max-w-md flex items-center">
+              <TaskSvg className="w-3.5 h-3.5 text-zinc-500 absolute left-3 pointer-events-none">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </TaskSvg>
+              <input
+                ref={searchInputRef}
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search tasks, tags, or notes..."
+                aria-label="Filter tasks"
+                className="w-full h-9 pl-9 pr-8 rounded-xl bg-[#09090c]/90 border border-white/[0.1] text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-400/50"
+              />
+              {!search && (
+                <kbd className="absolute right-2.5 px-1.5 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-[10px] font-mono text-zinc-400 pointer-events-none">
+                  /
+                </kbd>
+              )}
+            </div>
+
             <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setAddModalOpen(true)}
+                className="neu-btn inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white text-zinc-950 hover:bg-sky-100 font-extrabold text-xs transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <TaskSvg className="w-3.5 h-3.5 stroke-[2.5]">
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </TaskSvg>
+                <span>Add Task</span>
+                <kbd className="hidden sm:inline-block ml-0.5 px-1 py-0.5 rounded bg-zinc-900/15 text-[9.5px] font-mono font-bold text-zinc-800">
+                  N
+                </kbd>
+              </button>
+
               <div
                 className="inline-flex items-center h-9 p-1 rounded-xl neu-tray bg-[#09090c] border border-white/[0.08] gap-0.5"
                 role="tablist"
@@ -1431,6 +1478,153 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               <MiniRadialRing percent={stats.pct} color="#10b981" size={38} />
             </div>
           </div>
+          {/* Unified Filter, Search, Sort & Toolbar (Merged into Header) */}
+          <div className="pt-3 border-t border-white/[0.07] flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <TaskSelectBox
+                value={filter}
+                onChange={(val) => setFilter(val as TaskFilter)}
+                ariaLabel="Filter by task view"
+                prefix="View:"
+                selectClassName="text-xs font-semibold text-zinc-100"
+              >
+                <option value="all" className="bg-[#111115] text-zinc-100">All ({stats.total})</option>
+                <option value="starred" className="bg-[#111115] text-zinc-100">Focus ({stats.starredOpen})</option>
+                <option value="today" className="bg-[#111115] text-zinc-100">Today ({stats.dueToday})</option>
+                <option value="overdue" className="bg-[#111115] text-zinc-100">Overdue ({stats.overdue})</option>
+                <option value="doing" className="bg-[#111115] text-zinc-100">Doing ({stats.doingCount})</option>
+                <option value="upcoming" className="bg-[#111115] text-zinc-100">Upcoming ({stats.upcomingCount})</option>
+                <option value="high" className="bg-[#111115] text-zinc-100">High ({stats.highOpen})</option>
+                <option value="quick" className="bg-[#111115] text-zinc-100">Quick ≤15m ({stats.quickCount})</option>
+                <option value="recurring" className="bg-[#111115] text-zinc-100">Repeating ({stats.recurringCount})</option>
+                <option value="completed" className="bg-[#111115] text-zinc-100">Completed ({stats.completed})</option>
+                {stats.archivedCount > 0 && (
+                  <option value="archived" className="bg-[#111115] text-zinc-100">
+                    Archived ({stats.archivedCount})
+                  </option>
+                )}
+              </TaskSelectBox>
+
+              <TaskSelectBox
+              value={categoryFilter}
+              onChange={(val) => setCategoryFilter(val)}
+              ariaLabel="Filter by category"
+              prefix="Category:"
+              selectClassName="text-xs font-semibold text-zinc-100"
+            >
+              <option value="All" className="bg-[#111115] text-zinc-100">All</option>
+              {categories.map((c) => (
+                <option key={c} value={c} className="bg-[#111115] text-zinc-100">
+                  {c}
+                </option>
+              ))}
+            </TaskSelectBox>
+
+            <TaskSelectBox
+              value={energyFilter}
+              onChange={(val) => setEnergyFilter(val as 'all' | TaskEnergy)}
+              ariaLabel="Filter by energy"
+              prefix="Energy:"
+              selectClassName="text-xs font-semibold text-zinc-100"
+            >
+              <option value="all" className="bg-[#111115] text-zinc-100">All</option>
+              <option value="deep" className="bg-[#111115] text-zinc-100">Deep Focus</option>
+              <option value="normal" className="bg-[#111115] text-zinc-100">Normal</option>
+              <option value="low" className="bg-[#111115] text-zinc-100">Low Energy</option>
+            </TaskSelectBox>
+
+            {allTags.length > 0 && (
+              <TaskSelectBox
+                value={tagFilter}
+                onChange={(val) => setTagFilter(val)}
+                ariaLabel="Filter by tag"
+                prefix="Tag:"
+                selectClassName="text-xs font-semibold text-zinc-100"
+              >
+                <option value="All" className="bg-[#111115] text-zinc-100">All</option>
+                {allTags.map((t) => (
+                  <option key={t} value={t} className="bg-[#111115] text-zinc-100">
+                    #{t}
+                  </option>
+                ))}
+              </TaskSelectBox>
+            )}
+
+            <TaskSelectBox
+              value={sortBy}
+              onChange={(val) => setSortBy(val as TaskSort)}
+              ariaLabel="Sort tasks"
+              prefix="Sort:"
+              selectClassName="text-xs font-semibold text-zinc-100"
+              leading={
+                <TaskSvg className="w-3.5 h-3.5 text-zinc-400">
+                  <path d="m3 16 4 4 4-4" />
+                  <path d="M7 20V4" />
+                  <path d="m21 8-4-4-4 4" />
+                  <path d="M17 4v16" />
+                </TaskSvg>
+              }
+            >
+              <option value="smart" className="bg-[#111115] text-zinc-100">Smart Rank</option>
+              <option value="due" className="bg-[#111115] text-zinc-100">Due Date</option>
+              <option value="priority" className="bg-[#111115] text-zinc-100">Priority</option>
+              <option value="shortest" className="bg-[#111115] text-zinc-100">Shortest</option>
+              <option value="longest" className="bg-[#111115] text-zinc-100">Longest</option>
+              <option value="newest" className="bg-[#111115] text-zinc-100">Newest</option>
+              <option value="title" className="bg-[#111115] text-zinc-100">A–Z</option>
+            </TaskSelectBox>
+
+            {layout === 'list' && (
+              <TaskSelectBox
+                value={groupBy}
+                onChange={(val) => setGroupBy(val as TaskGroupBy)}
+                ariaLabel="Group tasks"
+                prefix="Group:"
+                selectClassName="text-xs font-semibold text-zinc-100"
+              >
+                <option value="none" className="bg-[#111115] text-zinc-100">Flat</option>
+                <option value="category" className="bg-[#111115] text-zinc-100">Category</option>
+                <option value="priority" className="bg-[#111115] text-zinc-100">Priority</option>
+                <option value="due" className="bg-[#111115] text-zinc-100">Schedule</option>
+              </TaskSelectBox>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectMode((m) => !m);
+                setSelectedIds([]);
+              }}
+              className={`neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                selectMode
+                  ? 'bg-sky-500/20 border-sky-400/45 text-sky-200 font-bold'
+                  : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2]'
+              }`}
+            >
+              <TaskSvg className={selectMode ? 'w-3.5 h-3.5 text-sky-300' : 'w-3.5 h-3.5 text-zinc-400'}>
+                <path d="m9 11 3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </TaskSvg>
+              <span>Select</span>
+            </button>
+
+            {stats.completed > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  commitWithUndo(`Cleared ${stats.completed} completed tasks`, (prev) =>
+                    prev.filter((t) => !t.done || t.archived)
+                  )
+                }
+                className="neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-xs font-semibold text-rose-300 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Clear Done ({stats.completed})
+              </button>
+            )}
+          </div>
+        </div>
         </div>
       </header>
 
@@ -1562,483 +1756,6 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
         </section>
       )}
 
-      {/* Smart Quick Add Task Form */}
-      <form
-        onSubmit={handleAddTask}
-        className="neu-card w-full rounded-2xl bg-[#111115] border border-white/[0.08] p-4 sm:p-5 flex flex-col gap-3"
-      >
-        <div className="flex flex-col lg:flex-row gap-2.5">
-          <div className="relative flex-1 flex items-center">
-            <input
-              ref={titleInputRef}
-              type="text"
-              value={newTitle}
-              onChange={(e) => {
-                setNewTitle(e.target.value);
-                if (addWarning && e.target.value.trim()) setAddWarning(false);
-              }}
-              placeholder={
-                addWarning
-                  ? 'Please type a task title here first...'
-                  : 'Add task (Press N · supports !high, @tomorrow, ~30m, *daily, ^deep, #Tag)...'
-              }
-              aria-label="New task title"
-              className={`w-full h-10 pl-3.5 pr-9 rounded-xl bg-[#09090c] border focus:outline-none text-sm text-white placeholder-zinc-500 ${
-                addWarning ? 'border-amber-400/70' : 'border-white/[0.1] focus:border-sky-400/50'
-              }`}
-            />
-            <kbd className="hidden sm:inline-block absolute right-2.5 px-1.5 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-[10px] font-mono text-zinc-400 pointer-events-none">
-              N
-            </kbd>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <TaskSelectBox
-              value={newPriority}
-              onChange={(val) => setNewPriority(val as TaskPriority)}
-              ariaLabel="Task priority"
-              className="h-10 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
-              selectClassName="text-xs font-mono text-zinc-100"
-              leading={
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    newPriority === 'high'
-                      ? 'bg-rose-400'
-                      : newPriority === 'medium'
-                      ? 'bg-amber-400'
-                      : 'bg-zinc-400'
-                  }`}
-                />
-              }
-            >
-              <option value="high" className="bg-[#111115] text-zinc-100">High</option>
-              <option value="medium" className="bg-[#111115] text-zinc-100">Medium</option>
-              <option value="low" className="bg-[#111115] text-zinc-100">Low</option>
-            </TaskSelectBox>
-
-            <TaskSelectBox
-              value={newCategory}
-              onChange={(val) => setNewCategory(val)}
-              ariaLabel="Task category"
-              className="h-10 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
-              selectClassName="text-xs font-mono text-zinc-100"
-            >
-              {categories.map((cat) => (
-                <option key={cat} value={cat} className="bg-[#111115] text-zinc-100">
-                  {cat}
-                </option>
-              ))}
-            </TaskSelectBox>
-
-            <TaskSelectBox
-              value={newRepeat}
-              onChange={(val) => setNewRepeat(val as TaskRepeat)}
-              ariaLabel="Repeat cadence"
-              className="h-10 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
-              selectClassName="text-xs font-mono text-zinc-100"
-              leading={
-                <TaskSvg className="w-3.5 h-3.5 text-zinc-400">
-                  <path d="m17 2 4 4-4 4" />
-                  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
-                  <path d="m7 22-4-4 4-4" />
-                  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
-                </TaskSvg>
-              }
-            >
-              <option value="none" className="bg-[#111115] text-zinc-100">Once</option>
-              <option value="daily" className="bg-[#111115] text-zinc-100">Daily</option>
-              <option value="weekly" className="bg-[#111115] text-zinc-100">Weekly</option>
-              <option value="monthly" className="bg-[#111115] text-zinc-100">Monthly</option>
-            </TaskSelectBox>
-
-            <TaskSelectBox
-              value={newEstimate}
-              onChange={(val) => setNewEstimate(Number(val))}
-              ariaLabel="Estimated duration"
-              className="h-10 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
-              selectClassName="text-xs font-mono text-zinc-100"
-              leading={
-                <TaskSvg className="w-3.5 h-3.5 text-zinc-400">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </TaskSvg>
-              }
-            >
-              <option value={10} className="bg-[#111115] text-zinc-100">10m</option>
-              <option value={15} className="bg-[#111115] text-zinc-100">15m</option>
-              <option value={25} className="bg-[#111115] text-zinc-100">25m</option>
-              <option value={45} className="bg-[#111115] text-zinc-100">45m</option>
-              <option value={60} className="bg-[#111115] text-zinc-100">1h</option>
-              <option value={120} className="bg-[#111115] text-zinc-100">2h</option>
-            </TaskSelectBox>
-
-            <input
-              type="date"
-              value={newDueDate}
-              onChange={(e) => setNewDueDate(e.target.value)}
-              aria-label="Due date"
-              className="h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2] text-xs font-mono text-zinc-200 focus:outline-none focus:border-sky-400/50"
-            />
-
-            <button
-              type="submit"
-              className="neu-btn inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white text-zinc-950 hover:bg-sky-100 font-extrabold text-xs transition-colors cursor-pointer shrink-0 whitespace-nowrap"
-            >
-              <TaskSvg className="w-3.5 h-3.5 stroke-[2.5]">
-                <path d="M5 12h14" />
-                <path d="M12 5v14" />
-              </TaskSvg>
-              <span>Add Task</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Live Smart Token Preview */}
-        {(smartPreview.priority ||
-          smartPreview.dueDate ||
-          smartPreview.dueTime ||
-          smartPreview.estimateMin ||
-          smartPreview.category ||
-          smartPreview.repeat ||
-          smartPreview.energy ||
-          smartPreview.tags.length > 0) && (
-          <div className="neu-inset flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#09090c] border border-sky-400/25 text-[11px] font-mono">
-            <span className="text-sky-300 font-bold">Smart Parsed:</span>
-            {smartPreview.priority && <span className="text-rose-300">!{smartPreview.priority}</span>}
-            {smartPreview.dueDate && <span className="text-emerald-300">@{smartPreview.dueDate}</span>}
-            {smartPreview.dueTime && <span className="text-emerald-300">@{smartPreview.dueTime}</span>}
-            {smartPreview.estimateMin && <span className="text-amber-300">~{smartPreview.estimateMin}m</span>}
-            {smartPreview.repeat && <span className="text-purple-300">*{smartPreview.repeat}</span>}
-            {smartPreview.energy && <span className="text-sky-200">^{smartPreview.energy}</span>}
-            {smartPreview.category && <span className="text-zinc-200">#{smartPreview.category}</span>}
-            {smartPreview.tags.map((t) => (
-              <span key={t} className="text-sky-300">
-                #{t}
-              </span>
-            ))}
-          </div>
-        )}
-
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-          <input
-            type="text"
-            value={newNotes}
-            onChange={(e) => setNewNotes(e.target.value)}
-            placeholder="Optional details or reminder note..."
-            aria-label="Optional task note"
-            className="flex-1 h-9 px-3.5 rounded-xl bg-[#09090c] border border-white/[0.08] focus:border-white/[0.2] focus:outline-none text-xs text-zinc-300 placeholder-zinc-600"
-          />
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono shrink-0">
-            <div className="neu-tray inline-flex items-center h-9 p-0.5 rounded-xl bg-[#09090c] border border-white/[0.08] gap-0.5">
-              {[
-                { label: 'Today', val: todayIso() },
-                { label: 'Tomorrow', val: offsetDateIso(1) },
-                { label: '+7d', val: offsetDateIso(7) },
-                { label: 'No Date', val: '' },
-              ].map((p) => (
-                <button
-                  key={p.label}
-                  type="button"
-                  onClick={() => setNewDueDate(p.val)}
-                  className={`h-full px-2.5 rounded-lg border transition-all cursor-pointer whitespace-nowrap ${
-                    newDueDate === p.val
-                      ? 'bg-sky-500/20 border-sky-400/40 text-sky-200 font-bold'
-                      : 'border-transparent text-zinc-400 hover:text-white hover:bg-white/[0.05]'
-                  }`}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowAdvancedAdd((v) => !v)}
-              className={`neu-btn h-9 px-3 rounded-xl border transition-all cursor-pointer whitespace-nowrap ${
-                showAdvancedAdd
-                  ? 'bg-[#212126] border-white/20 text-white font-bold'
-                  : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2]'
-              }`}
-            >
-              {showAdvancedAdd ? 'Less −' : 'More +'}
-            </button>
-          </div>
-        </div>
-
-        {showAdvancedAdd && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-white/[0.07] text-xs font-mono">
-            <label className="flex items-center gap-2">
-              <span className="text-zinc-400 shrink-0">Time:</span>
-              <input
-                type="time"
-                value={newDueTime}
-                onChange={(e) => setNewDueTime(e.target.value)}
-                className="flex-1 h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-zinc-200 focus:outline-none"
-              />
-            </label>
-            <div className="flex items-center gap-2">
-              <span className="text-zinc-400 shrink-0">Energy:</span>
-              <TaskSelectBox
-                value={newEnergy}
-                onChange={(val) => setNewEnergy(val as TaskEnergy)}
-                ariaLabel="Task energy"
-                className="flex-1 h-9 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
-                selectClassName="w-full text-xs font-mono text-zinc-200"
-              >
-                <option value="deep" className="bg-[#111115] text-zinc-100">Deep Focus</option>
-                <option value="normal" className="bg-[#111115] text-zinc-100">Normal</option>
-                <option value="low" className="bg-[#111115] text-zinc-100">Low Energy</option>
-              </TaskSelectBox>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-zinc-400 shrink-0">Project:</span>
-              <TaskSelectBox
-                value={newProjectId}
-                onChange={(val) => setNewProjectId(val)}
-                ariaLabel="Linked project"
-                className="flex-1 h-9 rounded-xl bg-[#09090c] border border-white/[0.1] hover:border-white/[0.2]"
-                selectClassName="w-full text-xs font-mono text-zinc-200"
-              >
-                <option value="" className="bg-[#111115] text-zinc-100">None</option>
-                {Object.entries(PROJECT_BRAND_MAP).map(([id, brand]) => (
-                  <option key={id} value={id} className="bg-[#111115] text-zinc-100">
-                    {brand.shortName}
-                  </option>
-                ))}
-              </TaskSelectBox>
-            </div>
-          </div>
-        )}
-
-        {/* One-Click Starter Template Chips */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-white/[0.07]">
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-400 mr-1">
-            Templates:
-          </span>
-          {[...prefs.customTemplates, ...STARTER_TASK_TEMPLATES].slice(0, 5).map((tpl) => (
-            <button
-              key={tpl.id}
-              type="button"
-              onClick={() => handleApplyTemplate(tpl)}
-              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.08] hover:border-white/[0.22] hover:bg-[#212126] text-xs font-medium text-zinc-200 hover:text-white cursor-pointer transition-all whitespace-nowrap"
-            >
-              {renderStarterTplIcon(tpl.id)}
-              <span>{tpl.name}</span>
-            </button>
-          ))}
-        </div>
-      </form>
-
-      {/* Unified Filter, Search, Sort & Bulk Toolbar */}
-      <div className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] p-3.5 sm:px-4 sm:py-3 flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Task views">
-          {(
-            [
-              { id: 'all', label: 'All', count: stats.total },
-              { id: 'starred', label: 'Focus', count: stats.starredOpen, star: true },
-              { id: 'today', label: 'Today', count: stats.dueToday },
-              { id: 'overdue', label: 'Overdue', count: stats.overdue, warn: stats.overdue > 0 },
-              { id: 'doing', label: 'Doing', count: stats.doingCount },
-              { id: 'upcoming', label: 'Upcoming', count: stats.upcomingCount },
-              { id: 'high', label: 'High', count: stats.highOpen },
-              { id: 'quick', label: 'Quick ≤15m', count: stats.quickCount },
-              { id: 'recurring', label: 'Repeating', count: stats.recurringCount },
-              { id: 'completed', label: 'Completed', count: stats.completed },
-              ...(stats.archivedCount > 0
-                ? [{ id: 'archived' as const, label: 'Archived', count: stats.archivedCount }]
-                : []),
-            ] as Array<{
-              id: TaskFilter;
-              label: string;
-              count: number;
-              star?: boolean;
-              warn?: boolean;
-            }>
-          ).map((tab) => {
-            const isActive = filter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => setFilter(tab.id)}
-                className={`neu-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs border transition-all cursor-pointer whitespace-nowrap ${
-                  isActive
-                    ? tab.warn
-                      ? 'bg-rose-500/20 border-rose-400/45 text-rose-100 font-bold'
-                      : 'bg-sky-500/15 border-sky-400/45 text-white font-bold'
-                    : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2] font-medium'
-                }`}
-              >
-                {tab.star && (
-                  <TaskSvg className={isActive ? 'w-3.5 h-3.5 text-amber-300 fill-amber-300' : 'w-3.5 h-3.5 text-amber-400/80'}>
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                  </TaskSvg>
-                )}
-                <span>{tab.label}</span>
-                <span
-                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono leading-none tabular-nums ${
-                    isActive
-                      ? tab.warn
-                        ? 'bg-rose-400/25 text-rose-100'
-                        : 'bg-sky-400/20 text-sky-200'
-                      : tab.warn
-                      ? 'bg-rose-500/15 text-rose-300'
-                      : tab.count > 0
-                      ? 'bg-white/[0.06] text-zinc-300'
-                      : 'bg-white/[0.03] text-zinc-500'
-                  }`}
-                >
-                  {tab.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 pt-3 border-t border-white/[0.07]">
-          <div className="flex flex-wrap items-center gap-2">
-            <TaskSelectBox
-              value={categoryFilter}
-              onChange={(val) => setCategoryFilter(val)}
-              ariaLabel="Filter by category"
-              prefix="Category:"
-              selectClassName="text-xs font-semibold text-zinc-100"
-            >
-              <option value="All" className="bg-[#111115] text-zinc-100">All</option>
-              {categories.map((c) => (
-                <option key={c} value={c} className="bg-[#111115] text-zinc-100">
-                  {c}
-                </option>
-              ))}
-            </TaskSelectBox>
-
-            <TaskSelectBox
-              value={energyFilter}
-              onChange={(val) => setEnergyFilter(val as 'all' | TaskEnergy)}
-              ariaLabel="Filter by energy"
-              prefix="Energy:"
-              selectClassName="text-xs font-semibold text-zinc-100"
-            >
-              <option value="all" className="bg-[#111115] text-zinc-100">All</option>
-              <option value="deep" className="bg-[#111115] text-zinc-100">Deep Focus</option>
-              <option value="normal" className="bg-[#111115] text-zinc-100">Normal</option>
-              <option value="low" className="bg-[#111115] text-zinc-100">Low Energy</option>
-            </TaskSelectBox>
-
-            {allTags.length > 0 && (
-              <TaskSelectBox
-                value={tagFilter}
-                onChange={(val) => setTagFilter(val)}
-                ariaLabel="Filter by tag"
-                prefix="Tag:"
-                selectClassName="text-xs font-semibold text-zinc-100"
-              >
-                <option value="All" className="bg-[#111115] text-zinc-100">All</option>
-                {allTags.map((t) => (
-                  <option key={t} value={t} className="bg-[#111115] text-zinc-100">
-                    #{t}
-                  </option>
-                ))}
-              </TaskSelectBox>
-            )}
-
-            <TaskSelectBox
-              value={sortBy}
-              onChange={(val) => setSortBy(val as TaskSort)}
-              ariaLabel="Sort tasks"
-              prefix="Sort:"
-              selectClassName="text-xs font-semibold text-zinc-100"
-              leading={
-                <TaskSvg className="w-3.5 h-3.5 text-zinc-400">
-                  <path d="m3 16 4 4 4-4" />
-                  <path d="M7 20V4" />
-                  <path d="m21 8-4-4-4 4" />
-                  <path d="M17 4v16" />
-                </TaskSvg>
-              }
-            >
-              <option value="smart" className="bg-[#111115] text-zinc-100">Smart Rank</option>
-              <option value="due" className="bg-[#111115] text-zinc-100">Due Date</option>
-              <option value="priority" className="bg-[#111115] text-zinc-100">Priority</option>
-              <option value="shortest" className="bg-[#111115] text-zinc-100">Shortest</option>
-              <option value="longest" className="bg-[#111115] text-zinc-100">Longest</option>
-              <option value="newest" className="bg-[#111115] text-zinc-100">Newest</option>
-              <option value="title" className="bg-[#111115] text-zinc-100">A–Z</option>
-            </TaskSelectBox>
-
-            {layout === 'list' && (
-              <TaskSelectBox
-                value={groupBy}
-                onChange={(val) => setGroupBy(val as TaskGroupBy)}
-                ariaLabel="Group tasks"
-                prefix="Group:"
-                selectClassName="text-xs font-semibold text-zinc-100"
-              >
-                <option value="none" className="bg-[#111115] text-zinc-100">Flat</option>
-                <option value="category" className="bg-[#111115] text-zinc-100">Category</option>
-                <option value="priority" className="bg-[#111115] text-zinc-100">Priority</option>
-                <option value="due" className="bg-[#111115] text-zinc-100">Schedule</option>
-              </TaskSelectBox>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <div className="relative flex items-center">
-              <TaskSvg className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 pointer-events-none">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </TaskSvg>
-              <input
-                ref={searchInputRef}
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Filter tasks..."
-                aria-label="Filter tasks"
-                className="h-8 w-44 sm:w-52 pl-8 pr-7 rounded-xl bg-[#09090c] border border-white/[0.09] text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-400/45"
-              />
-              {!search && (
-                <kbd className="absolute right-2 px-1.5 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-[10px] font-mono text-zinc-400 pointer-events-none">
-                  /
-                </kbd>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setSelectMode((m) => !m);
-                setSelectedIds([]);
-              }}
-              className={`neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                selectMode
-                  ? 'bg-sky-500/20 border-sky-400/45 text-sky-200 font-bold'
-                  : 'bg-[#16161c] border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/[0.2]'
-              }`}
-            >
-              <TaskSvg className={selectMode ? 'w-3.5 h-3.5 text-sky-300' : 'w-3.5 h-3.5 text-zinc-400'}>
-                <path d="m9 11 3 3L22 4" />
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-              </TaskSvg>
-              <span>Select</span>
-            </button>
-
-            {stats.completed > 0 && (
-              <button
-                type="button"
-                onClick={() =>
-                  commitWithUndo(`Cleared ${stats.completed} completed tasks`, (prev) =>
-                    prev.filter((t) => !t.done || t.archived)
-                  )
-                }
-                className="neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-xs font-semibold text-rose-300 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                Clear Done ({stats.completed})
-              </button>
-            )}
-          </div>
-        </div>
-
         {/* Multi-Select Bulk Action Bar */}
         {selectMode && (
           <div className="neu-card p-3 rounded-xl bg-[#111115] border border-sky-400/35 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -2084,7 +1801,6 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
             </div>
           </div>
         )}
-      </div>
 
       {/* Main Content Area across 4 Views */}
       {tasks.length === 0 ? (
@@ -2308,6 +2024,40 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
           ))}
         </div>
       )}
+
+      {/* Dedicated Add Task Modal */}
+      <AddTaskModal
+        open={addModalOpen}
+        onClose={() => setAddModalOpen(false)}
+        onSubmit={handleAddTask}
+        newTitle={newTitle}
+        setNewTitle={setNewTitle}
+        addWarning={addWarning}
+        setAddWarning={setAddWarning}
+        newPriority={newPriority}
+        setNewPriority={setNewPriority}
+        newCategory={newCategory}
+        setNewCategory={setNewCategory}
+        categories={categories}
+        newRepeat={newRepeat}
+        setNewRepeat={setNewRepeat}
+        newEstimate={newEstimate}
+        setNewEstimate={setNewEstimate}
+        newDueDate={newDueDate}
+        setNewDueDate={setNewDueDate}
+        newNotes={newNotes}
+        setNewNotes={setNewNotes}
+        showAdvancedAdd={showAdvancedAdd}
+        setShowAdvancedAdd={setShowAdvancedAdd}
+        newDueTime={newDueTime}
+        setNewDueTime={setNewDueTime}
+        newEnergy={newEnergy}
+        setNewEnergy={setNewEnergy}
+        newProjectId={newProjectId}
+        setNewProjectId={setNewProjectId}
+        templates={[...prefs.customTemplates, ...STARTER_TASK_TEMPLATES]}
+        onApplyTemplate={handleApplyTemplate}
+      />
 
       {/* Full Task Edit Inspector Modal */}
       <TaskEditorModal

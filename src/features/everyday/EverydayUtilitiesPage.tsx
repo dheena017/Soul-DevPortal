@@ -8,6 +8,8 @@ import {
   WorldClockTab,
 } from './CalculatorsClockVaultTabs';
 import { DailyOverviewTab } from './DailyOverviewTab';
+import { getDateMetadata, shiftIsoDate } from '../../utils/dateUtilities';
+import { useSelectedDate } from '../../utils/selectedDateStore';
 import {
   ChecklistsAndReadingTab,
   type ChecklistsWorkspaceState,
@@ -159,7 +161,9 @@ export default function EverydayUtilitiesPage({
   }, [activeTab, selectTab]);
 
   const today = getLocalDateIso(0);
-  const monthPrefix = today.slice(0, 7);
+  const [selectedDate, setSelectedDate, resetToToday] = useSelectedDate();
+  const activeDayMeta = useMemo(() => getDateMetadata(selectedDate, today), [selectedDate, today]);
+  const monthPrefix = selectedDate.slice(0, 7);
   const [tasks] = useSyncedWorkspaceState<HumanTask[]>('tasks', []);
   const [notes] = useSyncedWorkspaceState<HumanNote[]>('notes', []);
   const [habitsState] = useSyncedWorkspaceState<HabitsState>('habits', DEFAULT_HABITS_STATE);
@@ -203,8 +207,8 @@ export default function EverydayUtilitiesPage({
   );
 
   const habitsDoneToday = useMemo(
-    () => habitsState.habits.filter((h) => h.completedDates.includes(today)).length,
-    [habitsState.habits, today]
+    () => habitsState.habits.filter((h) => h.completedDates.includes(selectedDate)).length,
+    [habitsState.habits, selectedDate]
   );
   const habitsPct = useMemo(() => {
     if (habitsState.habits.length === 0) return 0;
@@ -218,8 +222,8 @@ export default function EverydayUtilitiesPage({
   );
 
   const openScheduleBlocksToday = useMemo(
-    () => (schedule.blocksByDate?.[today] || []).filter((b) => !b.done).length,
-    [schedule.blocksByDate, today]
+    () => (schedule.blocksByDate?.[selectedDate] || []).filter((b) => !b.done).length,
+    [schedule.blocksByDate, selectedDate]
   );
 
   const checklistStats = useMemo(() => {
@@ -323,7 +327,7 @@ export default function EverydayUtilitiesPage({
   };
 
   const tabClass = (isActive: boolean) =>
-    `inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+    `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] transition-all whitespace-nowrap cursor-pointer shrink-0 ${
       isActive
         ? 'text-white font-bold border border-white/20'
         : 'text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent font-medium'
@@ -391,6 +395,45 @@ export default function EverydayUtilitiesPage({
                     {grp.label.split(',')[0].split('&')[0].trim()}
                   </button>
                 ))}
+              </div>
+
+              {/* Global Active Day Switcher */}
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#09090c] border border-white/[0.08]">
+                <button
+                  type="button"
+                  onClick={() => setSelectedDate((prev) => shiftIsoDate(prev, -1))}
+                  className="w-6 h-6 rounded hover:bg-white/[0.08] text-zinc-400 hover:text-white text-xs font-mono cursor-pointer"
+                  title="Previous day"
+                  aria-label="Previous day"
+                >
+                  ‹
+                </button>
+                <input
+                  type="date"
+                  value={selectedDate}
+                  onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
+                  aria-label="Active Everyday Utilities date"
+                  title={`Active Day: ${activeDayMeta.fullReadable} (W${activeDayMeta.isoWeek})`}
+                  className="h-6 px-1.5 rounded bg-transparent text-[11px] font-mono text-sky-300 font-semibold focus:outline-none cursor-pointer"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSelectedDate((prev) => shiftIsoDate(prev, 1))}
+                  className="w-6 h-6 rounded hover:bg-white/[0.08] text-zinc-400 hover:text-white text-xs font-mono cursor-pointer"
+                  title="Next day"
+                  aria-label="Next day"
+                >
+                  ›
+                </button>
+                {selectedDate !== today && (
+                  <button
+                    type="button"
+                    onClick={resetToToday}
+                    className="px-1.5 h-6 rounded bg-sky-500/15 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300 hover:bg-sky-500/25 cursor-pointer"
+                  >
+                    Today
+                  </button>
+                )}
               </div>
 
               <div className="relative flex items-center">
@@ -506,86 +549,118 @@ export default function EverydayUtilitiesPage({
             </button>
           </div>
 
-          {/* Row 3: Integrated Single-Row Icon + Pill Strip with Left / Right Scroll Arrows */}
-          <div className="pt-3.5 border-t border-white/[0.06] flex items-center gap-2">
-            {(canScrollLeft || canScrollRight) && (
-              <button
-                type="button"
-                onClick={() => scrollTabs(-1)}
-                disabled={!canScrollLeft}
-                aria-label="Scroll tabs left"
-                title="Scroll tabs left"
-                className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 transition-all ${
-                  canScrollLeft
-                    ? 'neu-btn bg-[#16161c] border-white/[0.14] text-zinc-200 hover:text-white hover:border-sky-400/50 hover:bg-sky-500/15 cursor-pointer'
-                    : 'neu-inset bg-[#111115] border-white/[0.05] text-zinc-600 opacity-45 cursor-not-allowed'
-                }`}
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-            )}
+          {/* Row 3: Structured Grouped Tab Dock (Matched to SystemHeaderCard) */}
+          <div className="pt-3.5 border-t border-white/[0.06] flex flex-col gap-2.5">
+            {/* Overview Bar + Group Breadcrumb */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {(() => {
+                const overviewTab = EVERYDAY_TABS.find((t) => t.id === 'overview');
+                if (!overviewTab) return null;
+                const isOverview = activeTab === 'overview';
+                return (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isOverview}
+                    title={overviewTab.subtitle}
+                    onClick={(e) => handleTabClick('overview', e)}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs transition-all cursor-pointer border ${
+                      isOverview
+                        ? 'bg-sky-500/15 text-white font-bold border-sky-400/45 shadow-[0_0_18px_rgba(56,189,248,0.18)]'
+                        : 'bg-[#111115]/90 text-zinc-300 hover:text-white hover:border-white/20 border-white/[0.08] font-medium'
+                    }`}
+                  >
+                    <span aria-hidden="true">{overviewTab.icon}</span>
+                    <span>{overviewTab.label}</span>
+                  </button>
+                );
+              })()}
 
-            <div
-              ref={tabsRef}
-              role="tablist"
-              aria-label="Everyday Utilities sections"
-              onScroll={updateScrollArrows}
-              className="neu-tray relative flex-1 min-w-0 flex items-center gap-1.5 p-1 rounded-xl border border-white/[0.06] overflow-x-auto system-tabs-scroller"
-            >
-              {visibleTabs.length === 0 ? (
-                <span className="text-xs text-zinc-400 px-2 py-1">
-                  No tabs match &ldquo;{tabSearch}&rdquo;
-                </span>
-              ) : (
-                visibleTabs.map((tab) => {
-                  const isActive = activeTab === tab.id;
-                  const badge = badgeByTab[tab.id];
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      title={tab.subtitle}
-                      onClick={(e) => handleTabClick(tab.id, e)}
-                      className={tabClass(isActive)}
-                    >
-                      <span aria-hidden="true">{tab.icon}</span>
-                      <span>{tab.shortLabel}</span>
-                      {badge && (
-                        <span
-                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono tabular-nums ${
-                            tab.accentBadge
-                          }`}
-                        >
-                          {badge}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })
-              )}
+              <span className="text-[10px] font-mono text-zinc-400 hidden sm:inline">
+                1 · Daily Productivity &nbsp;·&nbsp; 2 · Focus, Habits &amp; Health &nbsp;·&nbsp; 3 · Budget, Finance &amp; Math &nbsp;·&nbsp; 4 · Time, Lists &amp; Vault
+              </span>
             </div>
 
-            {(canScrollLeft || canScrollRight) && (
-              <button
-                type="button"
-                onClick={() => scrollTabs(1)}
-                disabled={!canScrollRight}
-                aria-label="Scroll tabs right"
-                title="Scroll tabs right"
-                className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 transition-all ${
-                  canScrollRight
-                    ? 'neu-btn bg-[#16161c] border-white/[0.14] text-zinc-200 hover:text-white hover:border-sky-400/50 hover:bg-sky-500/15 cursor-pointer'
-                    : 'neu-inset bg-[#111115] border-white/[0.05] text-zinc-600 opacity-45 cursor-not-allowed'
-                }`}
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
+            {/* 4-Group Tab Dock (All tabs in one clean row per group) */}
+            <div ref={tabsRef} role="tablist" aria-label="Everyday Utilities sections" className="flex flex-wrap xl:flex-nowrap items-stretch gap-2">
+              {(
+                [
+                  {
+                    id: 'command',
+                    title: '1 · Daily Productivity',
+                    borderCls: 'border-sky-500/20',
+                    titleCls: 'text-sky-300/90',
+                  },
+                  {
+                    id: 'wellness',
+                    title: '2 · Focus, Habits & Health',
+                    borderCls: 'border-emerald-500/20',
+                    titleCls: 'text-emerald-300/90',
+                  },
+                  {
+                    id: 'finance',
+                    title: '3 · Budget, Finance & Math',
+                    borderCls: 'border-amber-500/20',
+                    titleCls: 'text-amber-300/90',
+                  },
+                  {
+                    id: 'timedev',
+                    title: '4 · Time, Lists & Vault',
+                    borderCls: 'border-indigo-500/20',
+                    titleCls: 'text-indigo-300/90',
+                  },
+                ] as const
+              ).map((grp) => {
+                const groupTabs = visibleTabs.filter(
+                  (t) => t.id !== 'overview' && t.group === grp.id
+                );
+                if (groupTabs.length === 0) return null;
+                return (
+                  <div
+                    key={grp.id}
+                    className={`flex-1 min-w-fit p-2 rounded-xl bg-[#111115]/90 border ${grp.borderCls} flex flex-col gap-1.5`}
+                  >
+                    <span className={`px-1.5 text-[10px] font-mono font-bold uppercase tracking-wider whitespace-nowrap ${grp.titleCls}`}>
+                      {grp.title}
+                    </span>
+                    <div className="flex items-center gap-1 flex-nowrap">
+                      {groupTabs.map((tab) => {
+                        const isActive = activeTab === tab.id;
+                        const badge = badgeByTab[tab.id];
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            title={tab.subtitle}
+                            onClick={(e) => handleTabClick(tab.id, e)}
+                            className={tabClass(isActive)}
+                          >
+                            <span aria-hidden="true">{tab.icon}</span>
+                            <span>{tab.shortLabel}</span>
+                            {badge && (
+                              <span
+                                className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono tabular-nums ${
+                                  tab.accentBadge
+                                }`}
+                              >
+                                {badge}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {visibleTabs.length === 0 && (
+              <span className="text-xs text-zinc-400 px-2 py-1">
+                No tabs match &ldquo;{tabSearch}&rdquo;
+              </span>
             )}
           </div>
         </div>

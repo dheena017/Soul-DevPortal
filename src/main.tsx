@@ -421,7 +421,7 @@ function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [menuOpen, showShortcuts]);
+  }, [active, menuOpen, showShortcuts]);
 
   useEffect(() => {
     const root = document.documentElement;
