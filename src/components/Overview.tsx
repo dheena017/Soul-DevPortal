@@ -328,7 +328,7 @@ export default function Overview({
       {/* ── Tab 1: Integrated Consumer Applications ── */}
       {activeTab === 'apps' && projects && projects.length > 0 && (
         <section key="tab-apps" className="w-full flex flex-col gap-4 tab-content-animate min-w-0" aria-label="Integrated monorepo applications">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/[0.06]">
+          <div className="neu-card flex flex-wrap items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-[#111115] border border-white/[0.08]">
             <div className="flex flex-col gap-0.5 min-w-0">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400">PILLAR 1: APPLICATIONS</span>
               <h2 className="text-lg font-bold text-white">Integrated Consumer Applications</h2>
@@ -445,7 +445,7 @@ export default function Overview({
       {/* ── Tab 2: Core Monorepo Packages ── */}
       {activeTab === 'packages' && (
         <section key="tab-packages" className="w-full flex flex-col gap-4 tab-content-animate" aria-label="Shared packages explorer">
-          <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pb-2 border-b border-[#19191d]">
+          <div className="neu-card flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-[#111115] border border-white/[0.08]">
             <div className="flex flex-col gap-0.5">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-500">PILLAR 2: SHARED LIBRARIES</span>
               <h2 className="text-lg font-bold text-white">Core Monorepo Packages</h2>
@@ -588,7 +588,7 @@ export default function Overview({
       {/* ── Tab 3: Documentation Hub Overview ── */}
       {activeTab === 'docs' && (
         <section key="tab-docs" className="w-full flex flex-col gap-4 tab-content-animate" aria-label="Docs Dashboard and architectural specifications">
-          <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+          <div className="neu-card flex flex-wrap items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-[#111115] border border-white/[0.08]">
             <div className="flex flex-col gap-0.5">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">PILLAR 3: SPECIFICATIONS</span>
               <h2 className="text-lg font-bold text-white">Official Architecture Documentation</h2>
@@ -637,7 +637,7 @@ export default function Overview({
 
       {/* ── Unified Everyday Utilities Hub ── */}
       <section className="w-full flex flex-col gap-3" aria-label="Everyday Utilities Unified Hub">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="neu-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-[#111115] border border-white/[0.08]">
           <div>
             <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-white">
               Everyday Utilities
