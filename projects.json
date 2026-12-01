@@ -153,6 +153,17 @@
     "db_info": "Client-Only (No Database)",
     "ai_engine": "3D Interactive Canvas & Telemetry"
   },
+  "github-monitoring": {
+    "title": "GITHUB LIVE REPOSITORY MONITOR",
+    "frontend_port": 5188,
+    "backend_port": 8012,
+    "frontend_cmd": ["npm", "run", "dev", "--prefix", "client"],
+    "backend_cmd": ["python", "server/main.py", "--port", "8012", "--reload"],
+    "framework": "React 19 + Vite 8 + Tailwind CSS v4",
+    "server_stack": "Python FastAPI + Uvicorn",
+    "db_info": "SQLite (server/data/github_monitor.db)",
+    "ai_engine": "Deterministic Repo Scoring + OSINT & Secret Pattern Engine"
+  },
   "devportal": {
     "title": "Soul Developer Portal",
     "frontend_port": 5181,

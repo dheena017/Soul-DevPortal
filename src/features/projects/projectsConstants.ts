@@ -24,6 +24,7 @@ export const PROJECT_LOGOS: Record<string, string> = {
   'blogs': '/project-logos/blogs.svg',
   'personal-email-assistant': '/project-logos/personal-email-assistant.svg',
   'daily-standup-generator': '/project-logos/daily-standup-generator.svg',
+  'github-monitoring': '/project-logos/github-monitoring.svg',
   'devportal': '/favicon.svg',
 };
 
@@ -164,6 +165,15 @@ export const PROJECT_BRAND_MAP: Record<string, ProjectBrandInfo> = {
     tag: 'Sprint Planner',
     primaryCapability: 'Gemini AI + Heuristic Stand-Up Planner',
   },
+  'github-monitoring': {
+    name: 'GitHub Live Repository Monitor',
+    shortName: 'RepoPulse',
+    icon: '🔭',
+    themeColor: '#3b82f6',
+    accentBg: 'rgba(59, 130, 246, 0.12)',
+    tag: 'Live GitHub Monitor',
+    primaryCapability: 'Real-Time WS Feed, OSINT & Secret Pattern Alerts',
+  },
   'devportal': {
     name: 'Soul Developer Portal',
     shortName: 'DevPortal',
@@ -212,6 +222,7 @@ export const PROJECT_DESCRIPTIONS: Record<string, string> = {
   'blogs': 'Personal and editorial publishing platform with a client-side niche and article idea generator.',
   'personal-email-assistant': 'AI-powered inbox copilot with Gemini drafting, smart triage, and offline heuristic fallback.',
   'daily-standup-generator': 'Automated daily stand-up and sprint planner combining Gemini AI summaries with heuristic task tracking.',
+  'github-monitoring': '24/7 live GitHub repository monitor with deterministic scoring, WebSocket story feed, OSINT profile tracking, and pattern-only secret alerting.',
 };
 
 export const PROJECT_TAGS: Record<string, string[]> = {
@@ -229,6 +240,7 @@ export const PROJECT_TAGS: Record<string, string[]> = {
   'blogs': ['React 19', 'Vite', 'Tailwind v4', 'localStorage', 'Client-Only'],
   'personal-email-assistant': ['React 19', 'FastAPI', 'Vite', 'Tailwind v4', 'Gemini AI'],
   'daily-standup-generator': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'Gemini AI'],
+  'github-monitoring': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'WebSocket'],
 };
 
 export const PROJECT_FEATURES_MAP: Record<string, string[]> = {
