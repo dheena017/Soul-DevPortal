@@ -4,6 +4,7 @@ import { useSyncedWorkspaceState } from '../../services/workspaceStateStore';
 import { copyTextSafe } from '../../utils/clipboard';
 import { useScrollEdgeFade } from '../../utils/useScrollEdgeFade';
 import { useSelectedDate } from '../../utils/selectedDateStore';
+import { EverydayAddModal } from './EverydayAddModal';
 import { getLocalDateIso } from './everydayTabsRegistry';
 
 export type ScheduleCategory = 'Deep Work' | 'Meetings' | 'Study' | 'Health' | 'Meals' | 'Rest';
@@ -70,6 +71,7 @@ export const SchedulePlannerTab: React.FC = () => {
   const [title, setTitle] = useState<string>('');
   const [category, setCategory] = useState<ScheduleCategory>('Deep Work');
   const [copiedSchedule, setCopiedSchedule] = useState<boolean>(false);
+  const [blockModalOpen, setBlockModalOpen] = useState<boolean>(false);
 
   const dayBlocks = useMemo(() => {
     const raw = state.blocksByDate?.[selectedDate] || [];
@@ -110,6 +112,7 @@ export const SchedulePlannerTab: React.FC = () => {
     ]);
     setTitle('');
     setStartHour((h) => (h < 22 ? h + 1 : 9));
+    setBlockModalOpen(false);
   };
 
   const applyPresetDay = (preset: 'workday' | 'study' | 'weekend') => {
@@ -195,9 +198,16 @@ export const SchedulePlannerTab: React.FC = () => {
                 type="button"
                 onClick={copyMarkdownAgenda}
                 disabled={dayBlocks.length === 0}
-                className="neu-btn h-8 px-3 rounded-lg bg-[#16161c] border border-white/[0.1] disabled:opacity-40 text-xs font-mono text-sky-300 cursor-pointer"
+                className="neu-btn h-8 px-3 rounded-lg bg-[#09090c]/90 backdrop-blur-sm border border-white/[0.15] disabled:opacity-50 text-xs font-mono text-sky-300 cursor-pointer"
               >
                 {copiedSchedule ? '✓ Copied .md' : 'Copy .md'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setBlockModalOpen(true)}
+                className="neu-btn h-8 px-3 rounded-lg bg-white text-zinc-950 hover:bg-sky-100 text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              >
+                + Add Block
               </button>
             </div>
           </div>
@@ -229,59 +239,106 @@ export const SchedulePlannerTab: React.FC = () => {
               </button>
             </div>
 
-            <form onSubmit={addBlock} className="grid grid-cols-1 sm:grid-cols-[105px_75px_125px_1fr_auto] gap-2 shrink-0">
-              <select
-                value={startHour}
-                onChange={(e) => setStartHour(Number(e.target.value))}
-                aria-label="Block start hour"
-                className="neu-inset h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white"
-              >
-                {Array.from({ length: 17 }, (_, idx) => idx + 6).map((hr) => (
-                  <option key={hr} value={hr}>{formatHourLabel(hr)}</option>
-                ))}
-              </select>
-              <select
-                value={durationHrs}
-                onChange={(e) => setDurationHrs(Number(e.target.value))}
-                aria-label="Block duration"
-                className="neu-inset h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-zinc-200"
-              >
-                {[1, 2, 3, 4].map((d) => (
-                  <option key={d} value={d}>{d}h</option>
-                ))}
-              </select>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value as ScheduleCategory)}
-                aria-label="Block category"
-                className="neu-inset h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200"
-              >
-                {Object.keys(CATEGORY_STYLES).map((cat) => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
-              </select>
-              <input
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="Time block activity..."
-                aria-label="Time block title"
-                className="neu-inset h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white"
-              />
-              <button
-                type="submit"
-                className="neu-btn h-9 px-4 rounded-xl bg-white text-zinc-950 text-xs font-extrabold cursor-pointer"
-              >
-                + Block
-              </button>
-            </form>
+            <EverydayAddModal
+              open={blockModalOpen}
+              onClose={() => setBlockModalOpen(false)}
+              title="Add Time Block"
+              subtitle={`Schedule an activity block for ${selectedDate}`}
+            >
+              <form onSubmit={addBlock} className="flex flex-col gap-3">
+                <input
+                  type="text"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Time block activity..."
+                  aria-label="Time block title"
+                  autoFocus
+                  className="neu-inset h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/50"
+                />
+                <div className="grid grid-cols-3 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[10px] font-mono uppercase text-zinc-400">Start</span>
+                    <select
+                      value={startHour}
+                      onChange={(e) => setStartHour(Number(e.target.value))}
+                      aria-label="Block start hour"
+                      className="neu-inset h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white"
+                    >
+                      {Array.from({ length: 17 }, (_, idx) => idx + 6).map((hr) => (
+                        <option key={hr} value={hr}>{formatHourLabel(hr)}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[10px] font-mono uppercase text-zinc-400">Duration</span>
+                    <select
+                      value={durationHrs}
+                      onChange={(e) => setDurationHrs(Number(e.target.value))}
+                      aria-label="Block duration"
+                      className="neu-inset h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-zinc-200"
+                    >
+                      {[1, 2, 3, 4].map((d) => (
+                        <option key={d} value={d}>{d}h</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[10px] font-mono uppercase text-zinc-400">Category</span>
+                    <select
+                      value={category}
+                      onChange={(e) => setCategory(e.target.value as ScheduleCategory)}
+                      aria-label="Block category"
+                      className="neu-inset h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200"
+                    >
+                      {Object.keys(CATEGORY_STYLES).map((cat) => (
+                        <option key={cat} value={cat}>{cat}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.07]">
+                  <button
+                    type="button"
+                    onClick={() => setBlockModalOpen(false)}
+                    className="neu-btn h-9 px-4 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-semibold text-zinc-300 cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!title.trim()}
+                    className="neu-btn h-9 px-4 rounded-xl bg-white text-zinc-950 disabled:opacity-45 text-xs font-extrabold cursor-pointer"
+                  >
+                    + Add Block
+                  </button>
+                </div>
+              </form>
+            </EverydayAddModal>
 
             {dayBlocks.length === 0 ? (
-              <div className="neu-inset flex-1 min-h-[180px] p-8 rounded-xl bg-[#09090c] border border-dashed border-white/[0.08] flex flex-col items-center justify-center gap-2 text-center text-xs text-zinc-400">
-                <span className="text-zinc-300 font-semibold">No time blocks scheduled for {selectedDate}</span>
-                <span className="text-[11px] text-zinc-500 max-w-sm">
-                  Add a custom block above or load a day template like Focused Workday or Deep Study.
-                </span>
+              <div className="neu-inset flex-1 min-h-[180px] p-8 rounded-xl bg-[#09090c] border border-dashed border-white/[0.08] flex flex-col items-center justify-center gap-3 text-center text-xs text-zinc-400">
+                <div className="flex flex-col gap-1">
+                  <span className="text-zinc-300 font-semibold">No time blocks scheduled for {selectedDate}</span>
+                  <span className="text-[11px] text-zinc-500 max-w-sm">
+                    Add a custom block or load a day template to structure your day.
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setBlockModalOpen(true)}
+                    className="neu-btn h-8 px-3.5 rounded-xl bg-white hover:bg-sky-100 text-zinc-950 text-xs font-extrabold cursor-pointer"
+                  >
+                    + Add Time Block
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => applyPresetDay('workday')}
+                    className="neu-btn h-8 px-3 rounded-xl bg-[#16161c] border border-white/[0.1] hover:border-sky-400/40 text-xs font-semibold text-zinc-200 cursor-pointer"
+                  >
+                    ⚡ Load Focused Workday
+                  </button>
+                </div>
               </div>
             ) : (
               <div
@@ -521,7 +578,10 @@ export const ChecklistsAndReadingTab: React.FC = () => {
   });
   const [newListName, setNewListName] = useState('');
   const [newListIcon, setNewListIcon] = useState('📋');
+  const [newListStarterItems, setNewListStarterItems] = useState('');
   const [newItemText, setNewItemText] = useState('');
+  const [newItemPosition, setNewItemPosition] = useState<'top' | 'bottom'>('top');
+  const [keepItemModalOpen, setKeepItemModalOpen] = useState(false);
   const [copiedChecklist, setCopiedChecklist] = useState(false);
 
   const [mediaTitle, setMediaTitle] = useState('');
@@ -529,6 +589,9 @@ export const ChecklistsAndReadingTab: React.FC = () => {
   const [mediaNote, setMediaNote] = useState('');
   const [mediaFilter, setMediaFilter] = useState<'All' | MediaQueueEntry['status']>('All');
   const [mediaKindFilter, setMediaKindFilter] = useState<'All' | MediaQueueEntry['kind']>('All');
+  const [checklistTargetChoice, setChecklistTargetChoice] = useState<'existing' | 'new'>('existing');
+  const [checklistAddModalOpen, setChecklistAddModalOpen] = useState(false);
+  const [mediaModalOpen, setMediaModalOpen] = useState(false);
 
   const selectedList = lists.find((l) => l.id === activeListId) || lists[0] || null;
   const checklistScroll = useScrollEdgeFade([selectedList?.id, selectedList?.items.length]);
@@ -578,29 +641,50 @@ export const ChecklistsAndReadingTab: React.FC = () => {
     }
   };
 
-  const addChecklistGroup = (e: React.FormEvent) => {
+  const handleUnifiedChecklistSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newListName.trim()) return;
-    const id = `chk-${Date.now()}`;
-    updateLists((prev) => [{ id, title: newListName.trim(), icon: newListIcon || '📋', items: [] }, ...prev]);
-    selectList(id);
-    setNewListName('');
-  };
+    const parsedItems = newItemText
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((text, idx) => ({
+        id: `ci-${Date.now()}-${idx}`,
+        text,
+        checked: false,
+      }));
 
-  const addItemToList = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedList || !newItemText.trim()) return;
+    if (checklistTargetChoice === 'new' || !selectedList) {
+      if (!newListName.trim()) return;
+      const id = `chk-${Date.now()}`;
+      updateLists((prev) => [
+        { id, title: newListName.trim(), icon: newListIcon || '📋', items: parsedItems },
+        ...prev,
+      ]);
+      selectList(id);
+      setNewListName('');
+      setNewItemText('');
+      setChecklistAddModalOpen(false);
+      return;
+    }
+
+    if (parsedItems.length === 0) return;
     updateLists((prev) =>
       prev.map((l) =>
         l.id === selectedList.id
           ? {
               ...l,
-              items: [{ id: `ci-${Date.now()}`, text: newItemText.trim(), checked: false }, ...l.items],
+              items:
+                newItemPosition === 'top'
+                  ? [...parsedItems, ...l.items]
+                  : [...l.items, ...parsedItems],
             }
           : l
       )
     );
     setNewItemText('');
+    if (!keepItemModalOpen) {
+      setChecklistAddModalOpen(false);
+    }
   };
 
   const toggleItem = (listId: string, itemId: string) => {
@@ -670,6 +754,7 @@ export const ChecklistsAndReadingTab: React.FC = () => {
     }));
     setMediaTitle('');
     setMediaNote('');
+    setMediaModalOpen(false);
   };
 
   return (
@@ -684,62 +769,34 @@ export const ChecklistsAndReadingTab: React.FC = () => {
             opacityClass="opacity-75 sm:opacity-90"
           />
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex flex-col gap-2 min-w-0">
-              <div>
-                <h2 className="text-base font-extrabold text-white">Shopping, Packing &amp; Checklists</h2>
-                <p className="text-xs text-zinc-300/90">
-                  Manage reusable grocery, travel packing &amp; home reset templates.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5 text-[11px]">
-                <button
-                  type="button"
-                  onClick={() =>
-                    addPresetTemplate({
-                      id: 'tmp',
-                      title: 'Sunday Reset Audit',
-                      icon: '🧹',
-                      items: [
-                        { id: 'r1', text: 'Clear desk & wash water bottle', checked: false },
-                        { id: 'r2', text: 'Review next week tasks & meals', checked: false },
-                        { id: 'r3', text: 'Back up important files', checked: false },
-                      ],
-                    })
-                  }
-                  className="px-2.5 py-1 rounded-lg bg-[#151519]/90 border border-white/[0.1] hover:border-emerald-400/45 text-zinc-200 cursor-pointer transition-colors"
-                >
-                  + Sunday Reset Kit
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    addPresetTemplate({
-                      id: 'tmp',
-                      title: 'Day Trip Bag',
-                      icon: '🎒',
-                      items: [
-                        { id: 'd1', text: 'USB-C Cable & Power Bank', checked: false },
-                        { id: 'd2', text: 'Sunglasses, Wallet & Keys', checked: false },
-                        { id: 'd3', text: 'Hydration Bottle & Snacks', checked: false },
-                      ],
-                    })
-                  }
-                  className="neu-btn px-2.5 py-1 rounded-lg bg-[#151519]/90 border border-white/[0.1] hover:border-sky-400/45 text-zinc-200 cursor-pointer transition-colors"
-                >
-                  + Day Trip Bag
-                </button>
-              </div>
+            <div className="flex flex-col gap-1 min-w-0">
+              <h2 className="text-base font-extrabold text-white">Shopping, Packing &amp; Checklists</h2>
+              <p className="text-xs text-zinc-300/90">
+                Manage reusable grocery, travel packing &amp; home reset templates.
+              </p>
             </div>
 
-            <div className="neu-inset shrink-0 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#09090c]/90 border border-emerald-400/25">
-              <MiniRadialRing percent={listStats.pct} color="#34d399" size={40} />
-              <div className="flex flex-col">
-                <span className="text-xs font-extrabold font-mono text-white tabular-nums">
-                  {listStats.done}/{listStats.total} checked
-                </span>
-                <span className="text-[10px] font-mono text-emerald-300">
-                  {listStats.pct}% · {lists.length} {lists.length === 1 ? 'list' : 'lists'}
-                </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setChecklistTargetChoice(selectedList ? 'existing' : 'new');
+                  setChecklistAddModalOpen(true);
+                }}
+                className="neu-btn h-9 px-3.5 rounded-xl bg-white text-zinc-950 hover:bg-emerald-100 text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors"
+              >
+                + Add
+              </button>
+              <div className="neu-inset flex items-center gap-3 px-3.5 py-2 rounded-xl bg-[#09090c]/90 border border-emerald-400/25">
+                <MiniRadialRing percent={listStats.pct} color="#34d399" size={36} />
+                <div className="flex flex-col">
+                  <span className="text-xs font-extrabold font-mono text-white tabular-nums">
+                    {listStats.done}/{listStats.total} checked
+                  </span>
+                  <span className="text-[10px] font-mono text-emerald-300">
+                    {listStats.pct}% · {lists.length} {lists.length === 1 ? 'list' : 'lists'}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -747,146 +804,37 @@ export const ChecklistsAndReadingTab: React.FC = () => {
 
         {/* Organized List Switcher & Active List Controls */}
         <div className="px-4 sm:px-5 pt-3.5 pb-3.5 border-b border-white/[0.06] bg-[#111115] flex flex-col gap-3 shrink-0">
-          {/* Row 1: Segmented List Tabs + Compact New List Form */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div className="neu-tray flex items-center gap-1 p-1 rounded-xl bg-[#09090c] border border-white/[0.07] overflow-x-auto scrollbar-none min-w-0" role="tablist" aria-label="Checklists">
-              {lists.map((l) => {
-                const done = l.items.filter((i) => i.checked).length;
-                const active = selectedList?.id === l.id;
-                return (
-                  <button
-                    key={l.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => selectList(l.id)}
-                    className={`shrink-0 px-2.5 py-1.5 rounded-lg text-xs border flex items-center gap-1.5 cursor-pointer transition-colors ${
-                      active
-                        ? 'bg-sky-500/20 border-sky-400/45 text-white font-bold'
-                        : 'bg-transparent border-transparent text-zinc-400 hover:text-white hover:bg-white/[0.04]'
+          {/* Row 1: Segmented List Tabs */}
+          <div className="neu-tray flex items-center gap-1 p-1 rounded-xl bg-[#09090c] border border-white/[0.07] overflow-x-auto scrollbar-none min-w-0" role="tablist" aria-label="Checklists">
+            {lists.map((l) => {
+              const done = l.items.filter((i) => i.checked).length;
+              const active = selectedList?.id === l.id;
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => selectList(l.id)}
+                  className={`shrink-0 px-2.5 py-1.5 rounded-lg text-xs border flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    active
+                      ? 'bg-sky-500/20 border-sky-400/45 text-white font-bold'
+                      : 'bg-transparent border-transparent text-zinc-400 hover:text-white hover:bg-white/[0.04]'
+                  }`}
+                >
+                  <span>{l.icon}</span>
+                  <span className="truncate max-w-[160px]">{l.title}</span>
+                  <span
+                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono tabular-nums ${
+                      active ? 'bg-sky-400/20 text-sky-200' : 'bg-white/[0.06] text-zinc-400'
                     }`}
                   >
-                    <span>{l.icon}</span>
-                    <span className="truncate max-w-[160px]">{l.title}</span>
-                    <span
-                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono tabular-nums ${
-                        active ? 'bg-sky-400/20 text-sky-200' : 'bg-white/[0.06] text-zinc-400'
-                      }`}
-                    >
-                      {done}/{l.items.length}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <form onSubmit={addChecklistGroup} className="flex items-center gap-1.5 shrink-0">
-              <select
-                value={newListIcon}
-                onChange={(e) => setNewListIcon(e.target.value)}
-                aria-label="New list icon"
-                className="neu-inset h-8 px-1.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none"
-              >
-                {['📋', '🛒', '✈️', '🎒', '🧹', '🏠', '💻', '🎁'].map((ic) => (
-                  <option key={ic} value={ic}>{ic}</option>
-                ))}
-              </select>
-              <input
-                type="text"
-                value={newListName}
-                onChange={(e) => setNewListName(e.target.value)}
-                placeholder="Create new list..."
-                aria-label="New checklist name"
-                className="neu-inset h-8 w-36 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/45"
-              />
-              <button
-                type="submit"
-                disabled={!newListName.trim()}
-                className="neu-btn h-8 px-3 rounded-lg bg-sky-500/20 border border-sky-400/45 hover:bg-sky-500/30 disabled:opacity-45 disabled:cursor-not-allowed text-sky-100 text-xs font-bold cursor-pointer whitespace-nowrap"
-              >
-                + List
-              </button>
-            </form>
-          </div>
-
-          {/* Row 2: Active List Progress Meter + Clean Action Bar + Add Item Input */}
-          {selectedList && (
-            <div className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.07] flex flex-col gap-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2.5">
-                <div className="flex items-center gap-2.5 flex-1 min-w-[180px]">
-                  <span className="text-[11px] font-mono text-zinc-400 whitespace-nowrap">
-                    Progress:{' '}
-                    <strong className="text-emerald-300 tabular-nums">{listStats.pct}%</strong>
+                    {done}/{l.items.length}
                   </span>
-                  <div className="neu-inset flex-1 max-w-[220px] h-2 rounded-full bg-[#16161c] overflow-hidden border border-white/[0.06]">
-                    <div
-                      className="h-full bg-gradient-to-r from-emerald-500 to-sky-400 transition-all duration-300"
-                      style={{ width: `${listStats.pct}%` }}
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={copyActiveChecklist}
-                    disabled={selectedList.items.length === 0}
-                    className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] text-[11px] font-mono text-sky-300 hover:border-sky-400/35 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                  >
-                    {copiedChecklist ? '✓ Copied' : 'Copy .md'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => uncheckAll(selectedList.id)}
-                    disabled={listStats.done === 0}
-                    title="Reset all checkmarks to reuse this list"
-                    className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] text-[11px] text-zinc-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                  >
-                    ↺ Uncheck All
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => clearChecked(selectedList.id)}
-                    disabled={listStats.done === 0}
-                    className="neu-btn px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] text-[11px] text-zinc-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                  >
-                    Clear Checked ({listStats.done})
-                  </button>
-                  {lists.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const nextRemaining = lists.filter((l) => l.id !== selectedList.id);
-                        updateLists(() => nextRemaining);
-                        if (nextRemaining[0]) selectList(nextRemaining[0].id);
-                      }}
-                      className="neu-btn px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 hover:bg-rose-500/25 text-[11px] text-rose-300 cursor-pointer"
-                    >
-                      Delete
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <form onSubmit={addItemToList} className="flex gap-2">
-                <input
-                  type="text"
-                  value={newItemText}
-                  onChange={(e) => setNewItemText(e.target.value)}
-                  placeholder={`Add item to ${selectedList.title}...`}
-                  aria-label="New checklist item"
-                  className="neu-inset flex-1 h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400/45"
-                />
-                <button
-                  type="submit"
-                  disabled={!newItemText.trim()}
-                  className="neu-btn h-9 px-4 rounded-xl bg-emerald-500/20 border border-emerald-400/45 hover:bg-emerald-500/30 disabled:opacity-45 disabled:cursor-not-allowed text-emerald-100 text-xs font-extrabold cursor-pointer shrink-0"
-                >
-                  + Add Item
                 </button>
-              </form>
-            </div>
-          )}
+              );
+            })}
+          </div>
         </div>
 
         {/* Checklist Items Body */}
@@ -976,38 +924,29 @@ export const ChecklistsAndReadingTab: React.FC = () => {
                   Keep books, documentaries, courses &amp; podcasts organized.
                 </p>
               </div>
-              <div className="flex items-center gap-3 text-[10px] font-mono">
-                <span className="text-emerald-300">● {mediaStats.finished} Finished</span>
-                <span className="text-sky-300">● {mediaStats.inProgress} Active</span>
-                <span className="text-zinc-400">● {mediaStats.queued} Queued</span>
-              </div>
             </div>
 
-            <div className="neu-tile shrink-0 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#09090c]/90 border border-purple-400/25">
-              <MiniRadialRing percent={mediaStats.finishedPct} color="#c084fc" size={40} />
-              <div className="flex flex-col">
-                <span className="text-xs font-extrabold font-mono text-white tabular-nums">
-                  {mediaStats.total} tracked
-                </span>
-                <span className="text-[10px] font-mono text-purple-300">
-                  {mediaStats.finishedPct}% finished
-                </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setMediaModalOpen(true)}
+                className="neu-btn h-9 px-3.5 rounded-xl bg-white text-zinc-950 hover:bg-purple-100 text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              >
+                + Add Entry
+              </button>
+              <div className="neu-tile flex items-center gap-3 px-3.5 py-2 rounded-xl bg-[#09090c]/90 border border-purple-400/25">
+                <MiniRadialRing percent={mediaStats.finishedPct} color="#c084fc" size={36} />
+                <div className="flex flex-col">
+                  <span className="text-xs font-extrabold font-mono text-white tabular-nums">
+                    {mediaStats.total} tracked
+                  </span>
+                  <span className="text-[10px] font-mono text-purple-300">
+                    {mediaStats.finishedPct}% finished
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-
-          {/* Spectrum Completion Strip */}
-          {mediaStats.total > 0 && (
-            <div className="neu-inset relative z-10 mt-3 w-full h-1.5 rounded-full bg-black/50 overflow-hidden flex">
-              {mediaStats.finished > 0 && (
-                <div className="h-full bg-emerald-400" style={{ width: `${mediaStats.finishedPct}%` }} />
-              )}
-              {mediaStats.inProgress > 0 && (
-                <div className="h-full bg-sky-400" style={{ width: `${mediaStats.inProgressPct}%` }} />
-              )}
-              <div className="flex-1 h-full bg-zinc-700/60" />
-            </div>
-          )}
         </div>
 
         {/* Add Form & Status Filters */}
@@ -1060,60 +999,6 @@ export const ChecklistsAndReadingTab: React.FC = () => {
               <option value="Podcast">🎙️ Podcasts</option>
             </select>
           </div>
-
-          {/* Row 2: Structured Add Entry Box */}
-          <form
-            onSubmit={addMedia}
-            className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.07] flex flex-col gap-2.5"
-          >
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(['Book', 'Course', 'Movie', 'Podcast'] as const).map((k) => {
-                const km = MEDIA_KIND_STYLES[k];
-                const selected = mediaKind === k;
-                return (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => setMediaKind(k)}
-                    className={`neu-btn px-2.5 py-1 rounded-lg text-[11px] font-mono border inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                      selected
-                        ? `${km.badge} font-bold`
-                        : 'bg-[#111115] border-white/[0.07] text-zinc-400 hover:text-white'
-                    }`}
-                  >
-                    <span>{km.icon}</span>
-                    <span>{k}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-[1.25fr_1fr_auto] gap-2">
-              <input
-                type="text"
-                value={mediaTitle}
-                onChange={(e) => setMediaTitle(e.target.value)}
-                placeholder={`${mediaKind} title...`}
-                aria-label="Media queue title"
-                className="h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-purple-400/45 min-w-0"
-              />
-              <input
-                type="text"
-                value={mediaNote}
-                onChange={(e) => setMediaNote(e.target.value)}
-                placeholder="Page, chapter or author..."
-                aria-label="Media note"
-                className="neu-inset h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-purple-400/45 min-w-0"
-              />
-              <button
-                type="submit"
-                disabled={!mediaTitle.trim()}
-                className="neu-btn h-9 px-4 rounded-xl bg-purple-500/20 border border-purple-400/45 hover:bg-purple-500/30 disabled:opacity-45 disabled:cursor-not-allowed text-purple-100 text-xs font-extrabold cursor-pointer whitespace-nowrap"
-              >
-                + Save
-              </button>
-            </div>
-          </form>
         </div>
 
         {/* Media Queue Cards */}
@@ -1203,6 +1088,323 @@ export const ChecklistsAndReadingTab: React.FC = () => {
           <span className="text-zinc-600">Click status to cycle</span>
         </div>
       </section>
+
+      {/* Unified Single-Form Checklist Add Modal */}
+      <EverydayAddModal
+        open={checklistAddModalOpen}
+        onClose={() => setChecklistAddModalOpen(false)}
+        title="Add to Checklists"
+        subtitle="Add items to any list, manage the active list, or create a new checklist."
+      >
+        <form onSubmit={handleUnifiedChecklistSubmit} className="flex flex-col gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label className="flex flex-col gap-1">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Checklist</span>
+              <select
+                value={checklistTargetChoice === 'new' || !selectedList ? '__new__' : selectedList.id}
+                onChange={(e) => {
+                  if (e.target.value === '__new__') {
+                    setChecklistTargetChoice('new');
+                  } else {
+                    setChecklistTargetChoice('existing');
+                    selectList(e.target.value);
+                  }
+                }}
+                aria-label="Target checklist"
+                className="neu-inset h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none"
+              >
+                {lists.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.icon} {l.title} ({l.items.length})
+                  </option>
+                ))}
+                <option value="__new__">✨ + Create New List...</option>
+              </select>
+            </label>
+
+            {checklistTargetChoice === 'new' || !selectedList ? (
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Quick Template</span>
+                <select
+                  value=""
+                  onChange={(e) => {
+                    const presets: Record<string, { icon: string; name: string; items: string }> = {
+                      groceries: {
+                        icon: '🛒',
+                        name: 'Weekly Groceries',
+                        items: 'Fresh Fruits & Greens\nMilk / Oats\nCoffee Beans\nBread & Eggs',
+                      },
+                      travel: {
+                        icon: '✈️',
+                        name: 'Travel Packing Kit',
+                        items: 'Passport / ID & Boarding Pass\nPhone Charger & Power Bank\nRefillable Water Bottle',
+                      },
+                      reset: {
+                        icon: '🧹',
+                        name: 'Sunday Reset Audit',
+                        items: 'Clear desk & wash water bottle\nReview next week tasks & meals\nBack up important files',
+                      },
+                    };
+                    const p = presets[e.target.value];
+                    if (p) {
+                      setNewListIcon(p.icon);
+                      setNewListName(p.name);
+                      setNewItemText(p.items);
+                    }
+                  }}
+                  aria-label="Quick fill checklist template"
+                  className="neu-inset h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-sky-300 focus:outline-none"
+                >
+                  <option value="">Optional: Pick starter template...</option>
+                  <option value="groceries">🛒 Weekly Groceries</option>
+                  <option value="travel">✈️ Travel Packing Kit</option>
+                  <option value="reset">🧹 Sunday Reset Audit</option>
+                </select>
+              </label>
+            ) : (
+              <div className="flex flex-col gap-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Insert Position</span>
+                <div className="neu-tray inline-flex h-9 p-0.5 rounded-xl bg-[#09090c] border border-white/[0.08]">
+                  <button
+                    type="button"
+                    onClick={() => setNewItemPosition('top')}
+                    className={`flex-1 rounded-lg text-[11px] font-mono cursor-pointer ${
+                      newItemPosition === 'top' ? 'bg-emerald-500/20 text-emerald-200 font-bold' : 'text-zinc-400'
+                    }`}
+                  >
+                    Top of List
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNewItemPosition('bottom')}
+                    className={`flex-1 rounded-lg text-[11px] font-mono cursor-pointer ${
+                      newItemPosition === 'bottom' ? 'bg-emerald-500/20 text-emerald-200 font-bold' : 'text-zinc-400'
+                    }`}
+                  >
+                    Bottom
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {(checklistTargetChoice === 'new' || !selectedList) && (
+            <div className="p-3 rounded-xl bg-[#09090c] border border-sky-400/25 flex flex-col gap-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">List Icon</span>
+                <span className="text-[10px] font-mono text-sky-300">Selected: {newListIcon}</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {['📋', '🛒', '✈️', '🎒', '🧹', '🏠', '💻', '🎁'].map((ic) => (
+                  <button
+                    key={ic}
+                    type="button"
+                    onClick={() => setNewListIcon(ic)}
+                    className={`w-8 h-8 rounded-lg border text-sm flex items-center justify-center cursor-pointer transition-colors ${
+                      newListIcon === ic
+                        ? 'bg-sky-500/20 border-sky-400/50'
+                        : 'bg-[#111115] border-white/[0.08] hover:border-white/25'
+                    }`}
+                  >
+                    {ic}
+                  </button>
+                ))}
+              </div>
+              <input
+                type="text"
+                value={newListName}
+                onChange={(e) => setNewListName(e.target.value)}
+                placeholder="New checklist name (e.g. Weekend Trip, Groceries)..."
+                aria-label="New checklist name"
+                className="neu-inset h-9 px-3 rounded-xl bg-[#111115] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/50"
+              />
+            </div>
+          )}
+
+          <label className="flex flex-col gap-1">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                Item(s) · One per line
+              </span>
+              <div className="flex items-center gap-2">
+                {newItemText.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => setNewItemText('')}
+                    className="text-[10px] font-mono text-zinc-400 hover:text-white cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                )}
+                <span className="text-[10px] font-mono text-emerald-300">
+                  {newItemText.split('\n').filter((l) => l.trim()).length} ready
+                </span>
+              </div>
+            </div>
+            <textarea
+              rows={3}
+              value={newItemText}
+              onChange={(e) => setNewItemText(e.target.value)}
+              onKeyDown={(e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                  e.preventDefault();
+                  e.currentTarget.form?.requestSubmit();
+                }
+              }}
+              placeholder={'Add item(s)...\n(Paste multiple lines to bulk add · Ctrl+Enter to save)'}
+              aria-label="New checklist item"
+              autoFocus
+              className="neu-inset p-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400/50 resize-none"
+            />
+          </label>
+
+          {checklistTargetChoice === 'existing' && selectedList && (
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-[#09090c] border border-white/[0.06] text-[10.5px] font-mono">
+              <span className="text-zinc-400">
+                Active: <strong className="text-zinc-200">{selectedList.icon} {selectedList.title}</strong> ({listStats.done}/{listStats.total} done)
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={copyActiveChecklist}
+                  disabled={selectedList.items.length === 0}
+                  className="px-2 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-sky-300 hover:border-sky-400/35 disabled:opacity-40 cursor-pointer"
+                >
+                  {copiedChecklist ? '✓ Copied' : 'Copy .md'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => uncheckAll(selectedList.id)}
+                  disabled={listStats.done === 0}
+                  className="px-2 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-zinc-300 hover:text-white disabled:opacity-40 cursor-pointer"
+                >
+                  ↺ Uncheck
+                </button>
+                <button
+                  type="button"
+                  onClick={() => clearChecked(selectedList.id)}
+                  disabled={listStats.done === 0}
+                  className="px-2 py-0.5 rounded bg-[#16161c] border border-white/[0.08] text-zinc-300 hover:text-white disabled:opacity-40 cursor-pointer"
+                >
+                  Clear Done
+                </button>
+                {lists.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextRemaining = lists.filter((l) => l.id !== selectedList.id);
+                      updateLists(() => nextRemaining);
+                      if (nextRemaining[0]) selectList(nextRemaining[0].id);
+                      setChecklistAddModalOpen(false);
+                    }}
+                    className="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 cursor-pointer"
+                  >
+                    Delete List
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.07]">
+            <label className="inline-flex items-center gap-2 text-[11px] font-mono text-zinc-300 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={keepItemModalOpen}
+                onChange={(e) => setKeepItemModalOpen(e.target.checked)}
+                className="rounded border-white/20 bg-[#09090c]"
+              />
+              <span>Keep open to add more</span>
+            </label>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setChecklistAddModalOpen(false)}
+                className="neu-btn h-9 px-4 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-semibold text-zinc-300 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={
+                  checklistTargetChoice === 'new' || !selectedList
+                    ? !newListName.trim()
+                    : !newItemText.trim()
+                }
+                className="neu-btn h-9 px-4 rounded-xl bg-white text-zinc-950 hover:bg-emerald-100 disabled:opacity-45 text-xs font-extrabold cursor-pointer"
+              >
+                {checklistTargetChoice === 'new' || !selectedList ? '+ Create & Save' : '+ Add Item(s)'}
+              </button>
+            </div>
+          </div>
+        </form>
+      </EverydayAddModal>
+
+      {/* Modal 3: Add Reading / Course / Watchlist Entry */}
+      <EverydayAddModal
+        open={mediaModalOpen}
+        onClose={() => setMediaModalOpen(false)}
+        title="Add Reading & Watchlist Entry"
+        subtitle="Save a book, course, movie, or podcast to your queue."
+      >
+        <form onSubmit={addMedia} className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(['Book', 'Course', 'Movie', 'Podcast'] as const).map((k) => {
+              const km = MEDIA_KIND_STYLES[k];
+              const selected = mediaKind === k;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setMediaKind(k)}
+                  className={`neu-btn px-3 py-1.5 rounded-lg text-xs font-mono border inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    selected
+                      ? `${km.badge} font-bold`
+                      : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <span>{km.icon}</span>
+                  <span>{k}</span>
+                </button>
+              );
+            })}
+          </div>
+          <input
+            type="text"
+            value={mediaTitle}
+            onChange={(e) => setMediaTitle(e.target.value)}
+            placeholder={`${mediaKind} title...`}
+            aria-label="Media queue title"
+            autoFocus
+            className="neu-inset h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-purple-400/50"
+          />
+          <input
+            type="text"
+            value={mediaNote}
+            onChange={(e) => setMediaNote(e.target.value)}
+            placeholder="Page, chapter, or author..."
+            aria-label="Media note"
+            className="neu-inset h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-purple-400/50"
+          />
+          <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.07]">
+            <button
+              type="button"
+              onClick={() => setMediaModalOpen(false)}
+              className="neu-btn h-9 px-4 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-semibold text-zinc-300 cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={!mediaTitle.trim()}
+              className="neu-btn h-9 px-4 rounded-xl bg-white text-zinc-950 hover:bg-purple-100 disabled:opacity-45 text-xs font-extrabold cursor-pointer"
+            >
+              + Save Entry
+            </button>
+          </div>
+        </form>
+      </EverydayAddModal>
     </div>
   );
 };

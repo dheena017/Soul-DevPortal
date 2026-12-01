@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { consoleLogger } from '@workspace/logger';
 import { SoulLogo } from './SoulLogo';
 import { HeaderEqualizerBars } from './PortalVisuals';
+import { LiveLogsModal } from './LiveLogsModal';
 import { useSharedTelemetry } from '../services/telemetryStore';
 import { PackageData, ProjectData } from '../types';
 import { DOCUMENTATION_GUIDES_REGISTRY, GuideMeta } from '../features/docs/docsConstants';
@@ -128,6 +129,7 @@ export default function Sidebar({
 }: SidebarProps) {
   const { isBackendLive, backendPort } = useSharedTelemetry(true);
   const [commonFilter, setCommonFilter] = useState<string>('');
+  const [liveLogsOpen, setLiveLogsOpen] = useState<boolean>(false);
   const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>({
     projects: false,
     packages: false,
@@ -309,8 +311,59 @@ export default function Sidebar({
 
         {/* ── Scrollable Navigation ── */}
         <nav className="flex-1 overflow-y-auto overflow-x-hidden sidebar-scroll px-3 py-2.5 flex flex-col gap-3 text-xs font-medium" aria-label="Monorepo navigation">
-          {/* Top Global Hubs & Tools */}
+          {/* Section 1: Workspace */}
           <div className="flex flex-col gap-0.5">
+            <div className="pt-0.5 pb-1 px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">
+              Workspace
+            </div>
+
+            <button
+              type="button"
+              aria-current={isActive('overview') ? 'page' : undefined}
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
+                isActive('overview')
+                  ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
+                  : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
+              }`}
+              onClick={() => onNavigate('overview')}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="text-sm" aria-hidden="true">🏠</span>
+                <span className="truncate font-medium text-zinc-200">Workspace Overview</span>
+              </div>
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                isActive('overview')
+                  ? 'bg-sky-500/15 text-sky-300 border border-sky-400/35 font-bold'
+                  : 'text-zinc-500'
+              }`}>
+                Hub
+              </span>
+            </button>
+
+            <button
+              type="button"
+              aria-current={(isActive('portal') || isActive('hub')) ? 'page' : undefined}
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
+                (isActive('portal') || isActive('hub'))
+                  ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
+                  : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
+              }`}
+              onClick={() => onNavigate('portal')}
+              title="Developer Hub & Platform Consoles"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="text-sm" aria-hidden="true">🚀</span>
+                <span className="truncate font-medium text-zinc-200">Developer Hub</span>
+              </div>
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                (isActive('portal') || isActive('hub'))
+                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold'
+                  : 'text-zinc-500'
+              }`}>
+                15
+              </span>
+            </button>
+
             <button
               type="button"
               aria-current={isActive('profile') ? 'page' : undefined}
@@ -337,24 +390,25 @@ export default function Sidebar({
 
             <button
               type="button"
-              aria-current={isActive('overview') ? 'page' : undefined}
+              aria-current={['code-updates', 'codebase-updates', 'git-updates', 'updates'].includes(active) ? 'page' : undefined}
               className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
-                isActive('overview')
+                ['code-updates', 'codebase-updates', 'git-updates', 'updates'].includes(active)
                   ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
                   : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
-              onClick={() => onNavigate('overview')}
+              onClick={() => onNavigate('code-updates')}
+              title="Automatic git & workspace file updates grouped by date"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="text-sm" aria-hidden="true">🏠</span>
-                <span className="truncate font-medium text-zinc-200">Workspace Overview</span>
+                <span className="text-sm" aria-hidden="true">🧬</span>
+                <span className="truncate font-medium text-zinc-200">Codebase Updates</span>
               </div>
               <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
-                isActive('overview')
-                  ? 'bg-sky-500/15 text-sky-300 border border-sky-400/35 font-bold'
+                ['code-updates', 'codebase-updates', 'git-updates', 'updates'].includes(active)
+                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold'
                   : 'text-zinc-500'
               }`}>
-                Hub
+                Auto
               </span>
             </button>
 
@@ -385,29 +439,10 @@ export default function Sidebar({
               </span>
             </button>
 
-            <button
-              type="button"
-              aria-current={['code-updates', 'codebase-updates', 'git-updates', 'updates'].includes(active) ? 'page' : undefined}
-              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-all ${
-                ['code-updates', 'codebase-updates', 'git-updates', 'updates'].includes(active)
-                  ? 'bg-white/[0.08] text-white font-semibold border border-white/[0.12] neu-tile'
-                  : 'text-zinc-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
-              }`}
-              onClick={() => onNavigate('code-updates')}
-              title="Automatic git & workspace file updates grouped by date"
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="text-sm" aria-hidden="true">🧬</span>
-                <span className="truncate font-medium text-zinc-200">Codebase Updates</span>
-              </div>
-              <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
-                ['code-updates', 'codebase-updates', 'git-updates', 'updates'].includes(active)
-                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold'
-                  : 'text-zinc-500'
-              }`}>
-                Auto
-              </span>
-            </button>
+            {/* Section 2: System & Dev Tools */}
+            <div className="pt-2.5 pb-1 px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500 border-t border-white/[0.05] mt-1.5">
+              System &amp; Dev Tools
+            </div>
 
             <button
               type="button"
@@ -494,7 +529,7 @@ export default function Sidebar({
               </span>
             </button>
 
-            <div className="pt-2 pb-0.5 px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">
+            <div className="pt-2.5 pb-1 px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500 border-t border-white/[0.05] mt-1.5">
               Everyday Workspace
             </div>
 
@@ -1021,23 +1056,32 @@ export default function Sidebar({
             </div>
           </div>
 
-          <div
-            className={`neu-tile inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-[11px] font-mono border shrink-0 transition-all ${
+          <button
+            type="button"
+            onClick={() => setLiveLogsOpen(true)}
+            className={`neu-tile inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-[11px] font-mono border shrink-0 transition-all cursor-pointer ${
               isBackendLive
-                ? 'bg-[#151519] border-emerald-500/30 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.16)]'
-                : 'bg-[#151519] border-white/[0.08] text-zinc-400'
+                ? 'bg-[#151519] border-emerald-500/30 hover:border-emerald-400/60 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.16)]'
+                : 'bg-[#151519] border-white/[0.08] hover:border-white/25 text-zinc-400 hover:text-white'
             }`}
             title={
               isBackendLive
-                ? `Workspace service is active (port ${backendPort})`
-                : `Connecting to workspace service (port ${backendPort})`
+                ? `Click to view Website Live Logs (port ${backendPort})`
+                : `Click to view Website Live Logs`
             }
           >
             <HeaderEqualizerBars active={isBackendLive} tone="emerald" />
             <span className="font-semibold">{isBackendLive ? 'Live' : 'Sync'}</span>
-          </div>
+          </button>
         </div>
       </aside>
+
+      <LiveLogsModal
+        open={liveLogsOpen}
+        onClose={() => setLiveLogsOpen(false)}
+        isBackendLive={isBackendLive}
+        backendPort={backendPort}
+      />
 
       {/* ── Backdrop Overlay ── */}
       {menuOpen && (

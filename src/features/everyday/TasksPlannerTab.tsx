@@ -1434,11 +1434,23 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
 
           {/* KPI Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-3.5 border-t border-white/[0.07]">
-            <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
+            <button
+              type="button"
+              onClick={() => setFilter('active')}
+              className={`text-left p-3 rounded-xl bg-[#09090c]/90 border transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
+                filter === 'active' ? 'border-white/25' : 'border-white/[0.08] hover:border-white/20'
+              }`}
+            >
               <span className="text-[11px] font-mono text-zinc-400">Active Tasks</span>
               <span className="text-xl font-extrabold font-mono text-white tabular-nums">{stats.pending}</span>
-            </div>
-            <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilter(filter === 'starred' ? 'all' : 'starred')}
+              className={`text-left p-3 rounded-xl bg-[#09090c]/90 border transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
+                filter === 'starred' ? 'border-amber-400/45' : 'border-white/[0.08] hover:border-amber-400/30'
+              }`}
+            >
               <span className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400">
                 <TaskSvg className="w-3 h-3 text-amber-300 fill-amber-300">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -1446,17 +1458,29 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
                 <span>Focus Starred</span>
               </span>
               <span className="text-xl font-extrabold font-mono text-amber-300 tabular-nums">{stats.starredOpen}</span>
-            </div>
-            <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilter(filter === 'today' ? 'all' : 'today')}
+              className={`text-left p-3 rounded-xl bg-[#09090c]/90 border transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
+                filter === 'today' ? 'border-sky-400/45' : 'border-white/[0.08] hover:border-sky-400/30'
+              }`}
+            >
               <span className="text-[11px] font-mono text-zinc-400">Due Today</span>
               <span className="text-xl font-extrabold font-mono text-sky-300 tabular-nums">{stats.dueToday}</span>
-            </div>
-            <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilter(filter === 'overdue' ? 'all' : 'overdue')}
+              className={`text-left p-3 rounded-xl bg-[#09090c]/90 border transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
+                filter === 'overdue' ? 'border-rose-400/45' : 'border-white/[0.08] hover:border-rose-400/30'
+              }`}
+            >
               <span className="text-[11px] font-mono text-zinc-400">Overdue</span>
               <span className={`text-xl font-extrabold font-mono tabular-nums ${stats.overdue > 0 ? 'text-rose-300' : 'text-zinc-300'}`}>
                 {stats.overdue}
               </span>
-            </div>
+            </button>
             <div className="p-3 rounded-xl bg-[#09090c]/90 border border-white/[0.08] flex flex-col justify-between gap-1">
               <span className="text-[11px] font-mono text-zinc-400">Est. Queue Left</span>
               <span className="text-xl font-extrabold font-mono text-purple-300 tabular-nums">
@@ -1609,6 +1633,21 @@ export default function TasksPlannerTab({ onNavigate, embedded = false }: TasksP
               </TaskSvg>
               <span>Select</span>
             </button>
+
+            {stats.overdue > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  commitWithUndo(`Moved ${stats.overdue} overdue tasks to Today`, (prev) =>
+                    prev.map((t) => (!t.done && !t.archived && t.dueDate && t.dueDate < today ? { ...t, dueDate: today } : t))
+                  )
+                }
+                title="Reschedule all overdue tasks to Today"
+                className="neu-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 text-xs font-semibold text-amber-200 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Overdue → Today ({stats.overdue})
+              </button>
+            )}
 
             {stats.completed > 0 && (
               <button

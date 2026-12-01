@@ -3,6 +3,7 @@ import { HeroArtworkBackdrop, MiniRadialRing } from '../../components/PortalVisu
 import { useSyncedWorkspaceState } from '../../services/workspaceStateStore';
 import { useSelectedDate } from '../../utils/selectedDateStore';
 import { useScrollEdgeFade } from '../../utils/useScrollEdgeFade';
+import { EverydayAddModal } from './EverydayAddModal';
 
 export interface ExpenseEntry {
   id: string;
@@ -38,7 +39,9 @@ export const BudgetExpensesTab: React.FC = () => {
   const [category, setCategory] = useState<string>('Food & Coffee');
   const [date, setDate] = useState<string>(() => selectedDate || todayIso());
   const [catFilter, setCatFilter] = useState<string>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [editingBudget, setEditingBudget] = useState<boolean>(false);
+  const [addModalOpen, setAddModalOpen] = useState<boolean>(false);
 
   useEffect(() => {
     setDate(selectedDate);
@@ -99,6 +102,7 @@ export const BudgetExpensesTab: React.FC = () => {
     }));
     setTitle('');
     setAmount('');
+    setAddModalOpen(false);
   };
 
   const handleExportCsv = () => {
@@ -150,6 +154,13 @@ export const BudgetExpensesTab: React.FC = () => {
                 className="neu-btn h-8 px-3 rounded-lg bg-[#16161c]/95 border border-white/[0.12] text-xs font-mono text-zinc-200 hover:text-white cursor-pointer"
               >
                 Export .csv
+              </button>
+              <button
+                type="button"
+                onClick={() => setAddModalOpen(true)}
+                className="neu-btn h-8 px-3 rounded-lg bg-white text-zinc-950 hover:bg-emerald-100 text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              >
+                + Log Expense
               </button>
             </div>
           </div>
@@ -210,74 +221,46 @@ export const BudgetExpensesTab: React.FC = () => {
             </div>
           </div>
 
-          {/* Quick Expense Form */}
-          <form onSubmit={handleAdd} className="grid grid-cols-1 sm:grid-cols-[1.4fr_0.8fr_1fr_auto_auto] gap-2">
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Expense description (Lunch, Coffee, Cab...)"
-              aria-label="Expense description"
-              className="h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/45"
-            />
-            <input
-              type="number"
-              step="0.01"
-              min="0.01"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              placeholder={`Amount (${state.currency})`}
-              aria-label="Expense amount"
-              className="h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
-            />
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              aria-label="Expense category"
-              className="h-10 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200 focus:outline-none"
-            >
-              {EXPENSE_CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-            <input
-              type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              aria-label="Expense date"
-              className="h-10 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-zinc-200"
-            />
-            <button
-              type="submit"
-              className="neu-btn h-10 px-4 rounded-xl bg-white text-zinc-950 hover:bg-sky-100 text-xs font-extrabold cursor-pointer"
-            >
-              + Log
-            </button>
-          </form>
-
           {/* Entries List */}
           <div className="flex-1 flex flex-col gap-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <select
-                value={catFilter}
-                onChange={(e) => setCatFilter(e.target.value)}
-                className="h-8 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.08] text-xs text-zinc-200"
-              >
-                <option value="All">All Categories</option>
-                {EXPENSE_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-              <span className="text-[11px] font-mono text-zinc-500">{visibleEntries.length} records</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={catFilter}
+                  onChange={(e) => setCatFilter(e.target.value)}
+                  className="h-8 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.08] text-xs text-zinc-200"
+                >
+                  <option value="All">All Categories</option>
+                  {EXPENSE_CATEGORIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search expenses..."
+                  aria-label="Search expenses"
+                  className="h-8 w-44 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.08] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/45"
+                />
+              </div>
+              <span className="text-[11px] font-mono text-zinc-400 tabular-nums">
+                {visibleEntries.filter((e) => !searchQuery.trim() || e.title.toLowerCase().includes(searchQuery.trim().toLowerCase()) || e.category.toLowerCase().includes(searchQuery.trim().toLowerCase())).length} records ·{' '}
+                <strong className="text-emerald-300">
+                  {state.currency}
+                  {visibleEntries
+                    .filter((e) => !searchQuery.trim() || e.title.toLowerCase().includes(searchQuery.trim().toLowerCase()) || e.category.toLowerCase().includes(searchQuery.trim().toLowerCase()))
+                    .reduce((acc, e) => acc + (Number(e.amount) || 0), 0)
+                    .toLocaleString()}
+                </strong>
+              </span>
             </div>
 
-            {visibleEntries.length === 0 ? (
+            {visibleEntries.filter((e) => !searchQuery.trim() || e.title.toLowerCase().includes(searchQuery.trim().toLowerCase()) || e.category.toLowerCase().includes(searchQuery.trim().toLowerCase())).length === 0 ? (
               <div className="neu-inset flex-1 min-h-[110px] flex items-center justify-center py-6 text-center text-xs text-zinc-500 rounded-xl bg-[#111115] border border-dashed border-white/[0.08]">
-                No expenses logged yet. Add one above to see live spending analytics.
+                No matching expenses found. Click + Log Expense to record spending.
               </div>
             ) : (
               <div
@@ -285,7 +268,9 @@ export const BudgetExpensesTab: React.FC = () => {
                 onScroll={ledgerScroll.onScroll}
                 className={`flex flex-col gap-1.5 max-h-64 overflow-y-auto overflow-x-hidden custom-scrollbar pr-1.5 ${ledgerScroll.fadeClass}`}
               >
-                {visibleEntries.map((item) => (
+                {visibleEntries
+                  .filter((e) => !searchQuery.trim() || e.title.toLowerCase().includes(searchQuery.trim().toLowerCase()) || e.category.toLowerCase().includes(searchQuery.trim().toLowerCase()))
+                  .map((item) => (
                   <div
                     key={item.id}
                     className="neu-tile flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#16161c] border border-white/[0.06] text-xs shrink-0"
@@ -373,6 +358,72 @@ export const BudgetExpensesTab: React.FC = () => {
           <span className="text-sky-300/80 tabular-nums">{state.currency}{summary.spentMonth.toLocaleString()}</span>
         </div>
       </section>
+
+      <EverydayAddModal
+        open={addModalOpen}
+        onClose={() => setAddModalOpen(false)}
+        title="Log New Expense"
+        subtitle="Record an expense against your monthly budget."
+      >
+        <form onSubmit={handleAdd} className="flex flex-col gap-3">
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Expense description (Lunch, Coffee, Cab...)"
+            aria-label="Expense description"
+            autoFocus
+            className="neu-inset h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/50"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input
+              type="number"
+              step="0.01"
+              min="0.01"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              placeholder={`Amount (${state.currency})`}
+              aria-label="Expense amount"
+              className="neu-inset h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/50"
+            />
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              aria-label="Expense category"
+              className="neu-inset h-10 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200 focus:outline-none"
+            >
+              {EXPENSE_CATEGORIES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+            <input
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              aria-label="Expense date"
+              className="neu-inset h-10 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-zinc-200"
+            />
+          </div>
+          <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.07]">
+            <button
+              type="button"
+              onClick={() => setAddModalOpen(false)}
+              className="neu-btn h-9 px-4 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-semibold text-zinc-300 cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={!title.trim() || !amount}
+              className="neu-btn h-9 px-4 rounded-xl bg-white text-zinc-950 hover:bg-emerald-100 disabled:opacity-45 text-xs font-extrabold cursor-pointer"
+            >
+              + Log Expense
+            </button>
+          </div>
+        </form>
+      </EverydayAddModal>
     </div>
   );
 };

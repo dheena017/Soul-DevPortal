@@ -3,6 +3,7 @@ import { HeroArtworkBackdrop, MiniRadialRing } from '../../components/PortalVisu
 import { useSyncedWorkspaceState } from '../../services/workspaceStateStore';
 import { useScrollEdgeFade } from '../../utils/useScrollEdgeFade';
 import { copyTextSafe } from '../../utils/clipboard';
+import { EverydayAddModal } from './EverydayAddModal';
 import { BookmarkItem, DEFAULT_BOOKMARKS } from './everydayTabsRegistry';
 
 type UnitCategory = 'length' | 'weight' | 'volume' | 'temp' | 'data' | 'time';
@@ -602,6 +603,7 @@ const AnalogClockDial: React.FC<{
 export const WorldClockTab: React.FC = () => {
   const [nowTick, setNowTick] = useState<number>(() => Date.now());
   const [hour24, setHour24] = useState<boolean>(false);
+  const [hourShift, setHourShift] = useState<number>(0);
   const [copiedSchedule, setCopiedSchedule] = useState<boolean>(false);
 
   useEffect(() => {
@@ -609,7 +611,7 @@ export const WorldClockTab: React.FC = () => {
     return () => window.clearInterval(id);
   }, []);
 
-  const targetInstant = useMemo(() => new Date(nowTick), [nowTick]);
+  const targetInstant = useMemo(() => new Date(nowTick + hourShift * 3600000), [nowTick, hourShift]);
   const localTimeZone = useMemo(() => {
     try {
       return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
@@ -681,7 +683,32 @@ export const WorldClockTab: React.FC = () => {
             Live analog dials, solar day/night progression, and relative offsets across 12 global hubs.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 px-2.5 py-1 rounded-xl neu-inset bg-[#09090c] border border-white/[0.08] text-[11px] font-mono">
+            <span className="text-zinc-400">Shift:</span>
+            <input
+              type="range"
+              min={-12}
+              max={12}
+              step={0.5}
+              value={hourShift}
+              onChange={(e) => setHourShift(Number(e.target.value))}
+              aria-label="Meeting time shift in hours"
+              className="w-24 sm:w-28 accent-sky-400 cursor-pointer"
+            />
+            <span className={`min-w-[44px] text-right font-bold tabular-nums ${hourShift === 0 ? 'text-zinc-400' : 'text-sky-300'}`}>
+              {hourShift === 0 ? 'Live' : `${hourShift > 0 ? '+' : ''}${hourShift}h`}
+            </span>
+            {hourShift !== 0 && (
+              <button
+                type="button"
+                onClick={() => setHourShift(0)}
+                className="px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-400/35 text-[10px] text-sky-200 hover:bg-sky-500/25 cursor-pointer"
+              >
+                Now
+              </button>
+            )}
+          </div>
           <div className="flex items-center p-0.5 rounded-xl neu-tray bg-[#09090c] border border-white/[0.08] text-[11px] font-mono" role="tablist" aria-label="Clock format">
             <button
               type="button"
@@ -802,8 +829,16 @@ export const WorldClockTab: React.FC = () => {
                 </div>
 
                 <div className="flex items-center justify-between gap-2 text-[10.5px] font-mono">
-                  <span className="text-zinc-400 truncate">{city.dayStr}</span>
-                  <span className={isSameAsLocal ? 'text-sky-300 font-semibold shrink-0' : 'text-zinc-500 shrink-0'}>
+                  <span className="text-zinc-300 truncate">{city.dayStr}</span>
+                  <span
+                    className={
+                      isSameAsLocal
+                        ? 'text-sky-300 font-bold shrink-0'
+                        : city.diffLabel.startsWith('+')
+                        ? 'text-emerald-300 font-semibold shrink-0'
+                        : 'text-amber-300/90 font-semibold shrink-0'
+                    }
+                  >
                     {city.diffLabel}
                   </span>
                 </div>
@@ -830,12 +865,15 @@ export const BookmarksSecurityTab: React.FC = () => {
   const [bmCategory, setBmCategory] = useState<string>('Daily');
   const [bmSearch, setBmSearch] = useState<string>('');
   const [bmCatFilter, setBmCatFilter] = useState<string>('All');
+  const [bmModalOpen, setBmModalOpen] = useState<boolean>(false);
 
   const [pwLength, setPwLength] = useState<number>(16);
   const [pwSymbols, setPwSymbols] = useState<boolean>(true);
   const [pwMode, setPwMode] = useState<'random' | 'passphrase'>('random');
   const [generatedPw, setGeneratedPw] = useState<string>('');
   const [pwCopied, setPwCopied] = useState<boolean>(false);
+  const [scratchCopied, setScratchCopied] = useState<boolean>(false);
+  const [copiedBmId, setCopiedBmId] = useState<string | null>(null);
 
   const [decisionInput, setDecisionInput] = useState<string>(
     'Walk outside\nRead a chapter\nCook fresh food\nStretch'
@@ -896,6 +934,7 @@ export const BookmarksSecurityTab: React.FC = () => {
     ]);
     setBmTitle('');
     setBmUrl('');
+    setBmModalOpen(false);
   };
 
   const visibleBookmarks = useMemo(() => {
@@ -931,75 +970,101 @@ export const BookmarksSecurityTab: React.FC = () => {
       <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
         <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
           <HeroArtworkBackdrop src="/visuals/tab-api-rest.jpg" alt="Personal Quick Links Visual" opacityClass="opacity-75 sm:opacity-90" />
-          <div className="relative z-10 flex items-start justify-between gap-2">
-            <div>
+          <div className="relative z-10 flex items-center justify-between gap-2">
+            <div className="min-w-0">
               <h2 className="text-base font-extrabold text-white">Personal Quick Links</h2>
               <p className="text-xs text-zinc-300/90">Pin favorite sites, docs &amp; destinations.</p>
             </div>
-            <span className="shrink-0 px-2.5 py-1 rounded-md neu-inset bg-[#09090c]/90 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
-              {bookmarks.length} pinned
-            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setBmModalOpen(true)}
+                className="neu-btn h-8 px-3 rounded-lg bg-white hover:bg-sky-100 text-zinc-950 text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              >
+                + Pin Link
+              </button>
+              <span className="px-2.5 py-1 rounded-md neu-inset bg-[#09090c]/90 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
+                {bookmarks.length} pinned
+              </span>
+            </div>
           </div>
-          <div className="relative z-10 mt-3 flex items-center gap-2">
+        </div>
+
+        <div className="px-4 sm:px-5 pt-3 pb-3 border-b border-white/[0.06] bg-[#111115] flex flex-col gap-2.5 shrink-0">
+          <EverydayAddModal
+            open={bmModalOpen}
+            onClose={() => setBmModalOpen(false)}
+            title="Pin Quick Link"
+            subtitle="Save a favorite site, docs page, or tool to your vault."
+          >
+            <form onSubmit={addBookmark} className="flex flex-col gap-3">
+              <input
+                type="text"
+                value={bmTitle}
+                onChange={(e) => setBmTitle(e.target.value)}
+                placeholder="Site name"
+                aria-label="Bookmark name"
+                autoFocus
+                className="neu-inset h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/50"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-[1.4fr_1fr] gap-2">
+                <input
+                  type="text"
+                  value={bmUrl}
+                  onChange={(e) => setBmUrl(e.target.value)}
+                  placeholder="https://..."
+                  aria-label="Bookmark URL"
+                  className="neu-inset h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/50"
+                />
+                <select
+                  value={bmCategory}
+                  onChange={(e) => setBmCategory(e.target.value)}
+                  aria-label="Bookmark category"
+                  className="neu-inset h-10 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200 focus:outline-none"
+                >
+                  {['Daily', 'Work', 'Learning', 'Finance', 'Health', 'Fun'].map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.07]">
+                <button
+                  type="button"
+                  onClick={() => setBmModalOpen(false)}
+                  className="neu-btn h-9 px-4 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-semibold text-zinc-300 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={!bmTitle.trim() || !bmUrl.trim()}
+                  className="neu-btn h-9 px-4 rounded-xl bg-white hover:bg-sky-100 disabled:opacity-45 text-zinc-950 text-xs font-extrabold cursor-pointer"
+                >
+                  + Pin Bookmark
+                </button>
+              </div>
+            </form>
+          </EverydayAddModal>
+
+          <div className="flex items-center gap-2">
             <input
-              type="text"
+              type="search"
               value={bmSearch}
               onChange={(e) => setBmSearch(e.target.value)}
               placeholder="Filter links or tags..."
               aria-label="Filter bookmarks"
-              className="flex-1 h-8 px-2.5 rounded-lg bg-[#09090c]/90 border border-white/[0.12] text-xs text-white focus:outline-none focus:border-sky-400/45"
-            />
-          </div>
-        </div>
-
-        <div className="px-4 sm:px-5 pt-3.5 pb-3 border-b border-white/[0.06] bg-[#111115] flex flex-col gap-2.5 shrink-0">
-          <form onSubmit={addBookmark} className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input
-              type="text"
-              value={bmTitle}
-              onChange={(e) => setBmTitle(e.target.value)}
-              placeholder="Site name"
-              aria-label="Bookmark name"
-              className="h-8 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/45"
-            />
-            <input
-              type="text"
-              value={bmUrl}
-              onChange={(e) => setBmUrl(e.target.value)}
-              placeholder="https://..."
-              aria-label="Bookmark URL"
-              className="h-8 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/45"
+              className="flex-1 min-w-0 h-8 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/45"
             />
             <select
-              value={bmCategory}
-              onChange={(e) => setBmCategory(e.target.value)}
-              aria-label="Bookmark category"
-              className="h-8 px-2 rounded-lg bg-[#09090c] border border-white/[0.1] text-xs text-zinc-200 focus:outline-none"
+              value={bmCatFilter}
+              onChange={(e) => setBmCatFilter(e.target.value)}
+              aria-label="Filter bookmarks by category"
+              className="h-8 px-2.5 rounded-lg bg-[#09090c] border border-white/[0.1] text-[11px] font-mono text-zinc-200 focus:outline-none focus:border-sky-400/45 shrink-0"
             >
-              {['Daily', 'Work', 'Learning', 'Finance', 'Health', 'Fun'].map((c) => (
-                <option key={c} value={c}>{c}</option>
+              {['All', 'Daily', 'Work', 'Learning', 'Finance', 'Health', 'Fun'].map((cat) => (
+                <option key={cat} value={cat}>{cat === 'All' ? 'All Categories' : cat}</option>
               ))}
             </select>
-            <button type="submit" className="h-8 px-3 rounded-lg bg-white hover:bg-sky-100 text-zinc-950 text-xs font-extrabold cursor-pointer">
-              + Pin Bookmark
-            </button>
-          </form>
-
-          <div className="flex items-center gap-1 overflow-x-auto scrollbar-none text-[10.5px] font-mono">
-            {['All', 'Daily', 'Work', 'Learning', 'Finance', 'Health', 'Fun'].map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setBmCatFilter(cat)}
-                className={`shrink-0 px-2 py-0.5 rounded-md border cursor-pointer transition-colors ${
-                  bmCatFilter === cat
-                    ? 'bg-sky-500/20 border-sky-400/40 text-sky-200 font-bold'
-                    : 'bg-[#16161c] border-white/[0.07] text-zinc-400 hover:text-white'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
           </div>
         </div>
 
@@ -1014,33 +1079,62 @@ export const BookmarksSecurityTab: React.FC = () => {
               onScroll={bookmarksScroll.onScroll}
               className={`flex flex-col gap-1.5 max-h-56 overflow-y-auto overflow-x-hidden pr-1.5 custom-scrollbar ${bookmarksScroll.fadeClass}`}
             >
-              {visibleBookmarks.map((b) => (
-                <div
-                  key={b.id}
-                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#111115] border border-white/[0.07] hover:border-white/[0.15] transition-colors"
-                >
-                  <a
-                    href={b.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 min-w-0 flex-1 text-xs font-semibold text-sky-300 hover:text-sky-200 hover:underline truncate"
+              {visibleBookmarks.map((b) => {
+                let host = b.url;
+                try {
+                  host = new URL(b.url).hostname.replace(/^www\./, '');
+                } catch {
+                  // keep raw url
+                }
+                return (
+                  <div
+                    key={b.id}
+                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#111115] border border-white/[0.07] hover:border-white/[0.15] transition-colors"
                   >
-                    <span className="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.06] text-[10px] font-mono text-zinc-300 shrink-0">
-                      {b.category}
-                    </span>
-                    <span className="truncate">{b.title}</span>
-                    <span className="text-[10px] opacity-60 shrink-0">↗</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setBookmarks((prev) => prev.filter((item) => item.id !== b.id))}
-                    className="text-zinc-500 hover:text-rose-300 text-xs px-1 cursor-pointer shrink-0"
-                    aria-label={`Remove ${b.title}`}
-                  >
-                    ✕
-                  </button>
-                </div>
-              ))}
+                    <a
+                      href={b.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 min-w-0 flex-1 text-xs group"
+                    >
+                      <span className="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.06] text-[10px] font-mono text-zinc-300 shrink-0">
+                        {b.category}
+                      </span>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-semibold text-sky-300 group-hover:text-sky-200 group-hover:underline truncate">
+                          {b.title} <span className="text-[10px] opacity-60">↗</span>
+                        </span>
+                        <span className="text-[10px] font-mono text-zinc-500 truncate">{host}</span>
+                      </div>
+                    </a>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void copyTextSafe(b.url).then((ok) => {
+                            if (ok) {
+                              setCopiedBmId(b.id);
+                              window.setTimeout(() => setCopiedBmId((p) => (p === b.id ? null : p)), 1400);
+                            }
+                          });
+                        }}
+                        className="px-1.5 py-0.5 rounded bg-[#16161c] border border-white/[0.07] text-[10px] font-mono text-zinc-400 hover:text-sky-300 cursor-pointer"
+                        title="Copy URL"
+                      >
+                        {copiedBmId === b.id ? '✓' : 'Copy'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setBookmarks((prev) => prev.filter((item) => item.id !== b.id))}
+                        className="text-zinc-500 hover:text-rose-300 text-xs px-1 cursor-pointer"
+                        aria-label={`Remove ${b.title}`}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
@@ -1086,6 +1180,15 @@ export const BookmarksSecurityTab: React.FC = () => {
                 aria-label="Generated password"
                 className="flex-1 bg-transparent text-sm font-mono font-bold text-emerald-300 focus:outline-none min-w-0"
               />
+              <button
+                type="button"
+                onClick={() => generatePassword(pwMode)}
+                className="neu-btn px-2 py-1 rounded-lg bg-[#16161c] border border-white/[0.1] hover:border-sky-400/40 text-xs font-mono text-zinc-300 hover:text-white cursor-pointer shrink-0"
+                title="Regenerate"
+                aria-label="Regenerate password"
+              >
+                ↻
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -1204,15 +1307,15 @@ export const BookmarksSecurityTab: React.FC = () => {
               <span>{decisionOptions.length} choices</span>
             </div>
             <textarea
-              rows={3}
+              rows={4}
               value={decisionInput}
               onChange={(e) => setDecisionInput(e.target.value)}
               aria-label="Decision options"
-              className="neu-inset w-full p-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] focus:border-amber-400/45 focus:outline-none text-xs text-zinc-200 custom-scrollbar resize-none"
+              className="neu-inset w-full p-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] focus:border-amber-400/45 focus:outline-none text-xs text-zinc-200 custom-scrollbar resize-none leading-relaxed"
             />
           </div>
 
-          <div className="flex items-center gap-2 min-h-[32px]">
+          <div className="flex items-center gap-2 min-h-[34px]">
             <button
               type="button"
               onClick={rollDecision}
@@ -1220,17 +1323,50 @@ export const BookmarksSecurityTab: React.FC = () => {
             >
               🎲 Pick One
             </button>
-            {pickedOption && (
-              <div className="neu-tile px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-xs font-bold text-emerald-200 truncate">
+            {pickedOption ? (
+              <div className="neu-tile flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-xs font-bold text-emerald-200 truncate">
                 Winner: {pickedOption}
               </div>
+            ) : (
+              <span className="text-[11px] font-mono text-zinc-500 truncate">
+                Click Pick One to choose randomly
+              </span>
             )}
           </div>
 
           <div className="flex-1 flex flex-col gap-1.5 min-h-[96px]">
             <div className="flex items-center justify-between text-[10.5px] font-mono text-zinc-400">
               <span>Quick Scratchpad</span>
-              <span>{scratchpadText.length} chars</span>
+              <div className="flex items-center gap-1.5">
+                {scratchpadText && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void copyTextSafe(scratchpadText).then((ok) => {
+                          if (ok) {
+                            setScratchCopied(true);
+                            window.setTimeout(() => setScratchCopied(false), 1400);
+                          }
+                        });
+                      }}
+                      className="text-sky-300 hover:text-sky-200 cursor-pointer"
+                    >
+                      {scratchCopied ? 'Copied ✓' : 'Copy'}
+                    </button>
+                    <span className="text-zinc-600">·</span>
+                    <button
+                      type="button"
+                      onClick={() => setScratchpad({ text: '', counter: counterVal })}
+                      className="text-zinc-400 hover:text-rose-300 cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                    <span className="text-zinc-600">·</span>
+                  </>
+                )}
+                <span className="tabular-nums">{scratchpadText.length} chars</span>
+              </div>
             </div>
             <textarea
               rows={3}

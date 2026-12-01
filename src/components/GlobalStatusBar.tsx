@@ -488,12 +488,16 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
             {/* 1. Clock Hero + Time Controls */}
             <div className="flex items-start justify-between gap-2">
               <div className="flex flex-col min-w-0">
-                <div className="text-2xl font-extrabold font-mono tracking-tight text-white tabular-nums">
+                <div className="text-2xl font-extrabold font-mono tracking-tight text-white tabular-nums leading-tight">
                   {formattedTime}
                 </div>
-                <div className="text-[11px] text-zinc-300 font-medium truncate">{fullDate}</div>
-                <div className="text-[10px] font-mono text-zinc-400 truncate mt-0.5">
-                  {timeZoneInfo.name} · {timeZoneInfo.utcOffset} · UTC {formattedUtcTime}
+                <div className="text-[11.5px] text-zinc-200 font-semibold mt-0.5">{fullDate}</div>
+                <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-zinc-400 mt-0.5">
+                  <span>{timeZoneInfo.name}</span>
+                  <span className="text-zinc-600">·</span>
+                  <span className="text-zinc-300">{timeZoneInfo.utcOffset}</span>
+                  <span className="text-zinc-600">·</span>
+                  <span className="text-sky-300/90 tabular-nums">UTC {formattedUtcTime}</span>
                 </div>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
@@ -613,47 +617,49 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                 })}
               </div>
 
-              {/* Selected Date Metadata Strip */}
-              <div className="pt-1.5 border-t border-white/[0.06] flex items-center justify-between gap-1.5 text-[9.5px] font-mono">
-                <div className="flex items-center gap-1.5 text-zinc-400 truncate">
-                  <span className="px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.06] text-sky-300 font-semibold">
-                    W{String(selectedDateMeta.isoWeek).padStart(2, '0')} · Q{selectedDateMeta.quarter}
-                  </span>
-                  <span className="tabular-nums">
-                    Day {selectedDateMeta.dayOfYear}/{selectedDateMeta.daysInYear}
-                  </span>
-                  <span className="text-zinc-500">·</span>
-                  <span className="text-amber-300 font-semibold">{selectedDateMeta.relativeLabel}</span>
-                </div>
-              </div>
-
-              {/* Selected Date Connected Agenda */}
-              <div className="pt-2 border-t border-white/[0.07] flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="text-[10.5px] font-mono font-bold text-zinc-200 truncate">
-                    {selectedDateLabel}
-                  </span>
+              {/* Selected Date Connected Agenda & Metadata */}
+              <div className="pt-2 border-t border-white/[0.07] flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-col min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[11px] font-mono font-bold text-zinc-100 truncate">
+                        {selectedDateLabel}
+                      </span>
+                      {selectedDate !== todayIsoStr && (
+                        <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-[9px] font-mono font-semibold text-amber-300 shrink-0">
+                          {selectedDateMeta.relativeLabel}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[9.5px] font-mono text-zinc-400 tabular-nums mt-0.5">
+                      W{String(selectedDateMeta.isoWeek).padStart(2, '0')} · Q{selectedDateMeta.quarter} · Day{' '}
+                      {selectedDateMeta.dayOfYear}/{selectedDateMeta.daysInYear}
+                    </span>
+                  </div>
                   <div className="flex items-center gap-1 shrink-0 font-mono text-[9.5px]">
                     <button
                       type="button"
                       onClick={() => navigateFromPopover('everyday/tasks')}
                       className="px-1.5 py-0.5 rounded bg-sky-500/12 border border-sky-400/25 text-sky-300 hover:bg-sky-500/20 cursor-pointer"
                     >
-                      {workspaceSummary.dayTasks.length} tasks
+                      {workspaceSummary.dayTasks.length}{' '}
+                      {workspaceSummary.dayTasks.length === 1 ? 'task' : 'tasks'}
                     </button>
                     <button
                       type="button"
                       onClick={() => navigateFromPopover('everyday/schedule')}
                       className="px-1.5 py-0.5 rounded bg-indigo-500/12 border border-indigo-400/25 text-indigo-300 hover:bg-indigo-500/20 cursor-pointer"
                     >
-                      {workspaceSummary.dayBlocks.length} blocks
+                      {workspaceSummary.dayBlocks.length}{' '}
+                      {workspaceSummary.dayBlocks.length === 1 ? 'block' : 'blocks'}
                     </button>
                     <button
                       type="button"
                       onClick={() => navigateFromPopover('everyday/notes')}
                       className="px-1.5 py-0.5 rounded bg-emerald-500/12 border border-emerald-400/25 text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
                     >
-                      {workspaceSummary.dayNotes.length} notes
+                      {workspaceSummary.dayNotes.length}{' '}
+                      {workspaceSummary.dayNotes.length === 1 ? 'note' : 'notes'}
                     </button>
                   </div>
                 </div>
@@ -789,7 +795,7 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
                     route: 'everyday/tasks',
                     label: 'Tasks',
                     value: `${workspaceSummary.openTasksCount} open${
-                      workspaceSummary.overdueCount > 0 ? ` · ${workspaceSummary.overdueCount}!` : ''
+                      workspaceSummary.overdueCount > 0 ? ` · ${workspaceSummary.overdueCount} due` : ''
                     }`,
                     tone: 'hover:border-emerald-400/40',
                     valueCls: workspaceSummary.overdueCount > 0 ? 'text-amber-300' : 'text-emerald-300',
@@ -845,41 +851,6 @@ export const GlobalStatusBar: React.FC<GlobalStatusBarProps> = ({
               ))}
             </div>
 
-            {/* 6. Session & System Footer */}
-            <div className="flex items-center justify-between text-[10.5px] font-mono text-zinc-400 pt-2 border-t border-white/[0.08]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full ${isBackendLive ? 'bg-emerald-400' : 'bg-amber-400'}`} />
-                <span>Session {formatSessionDuration(now.getTime() - APP_SESSION_START)}</span>
-              </span>
-              <div className="flex items-center gap-2.5">
-                {onFocusSearch && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCalendarOpen(false);
-                      onFocusSearch();
-                    }}
-                    className="text-sky-300 hover:text-sky-200 cursor-pointer"
-                  >
-                    Search
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => navigateFromPopover('everyday')}
-                  className="text-zinc-300 hover:text-white cursor-pointer"
-                >
-                  Tools
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigateFromPopover('computer')}
-                  className="text-emerald-300 hover:text-emerald-200 cursor-pointer"
-                >
-                  System
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       )}

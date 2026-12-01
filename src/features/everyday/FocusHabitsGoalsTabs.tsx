@@ -4,6 +4,7 @@ import { useSyncedWorkspaceState } from '../../services/workspaceStateStore';
 import { copyTextSafe } from '../../utils/clipboard';
 import { shiftIsoDate } from '../../utils/dateUtilities';
 import { useSelectedDate } from '../../utils/selectedDateStore';
+import { EverydayAddModal } from './EverydayAddModal';
 import {
   AMBIENT_SOUND_PRESETS,
   AmbientSoundMode,
@@ -869,6 +870,14 @@ export const FocusBreathingTab: React.FC<{ onSelectTab: (tab: EverydayTabId) => 
                     ✓ Done
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => onSelectTab('tasks')}
+                  title="Open Tasks tab"
+                  className="neu-btn h-8 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.1] text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 hover:border-emerald-400/35 cursor-pointer shrink-0"
+                >
+                  Tasks →
+                </button>
               </div>
             </div>
 
@@ -914,18 +923,19 @@ export const FocusBreathingTab: React.FC<{ onSelectTab: (tab: EverydayTabId) => 
                 </button>
                 <button
                   type="button"
+                  onClick={() => adjustPomodoroMinutes(-1)}
+                  title="Subtract 1 minute"
+                  className="neu-btn px-2.5 py-2 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-mono text-zinc-300 hover:text-white cursor-pointer"
+                >
+                  -1m
+                </button>
+                <button
+                  type="button"
                   onClick={() => adjustPomodoroMinutes(1)}
                   title="Add 1 minute"
                   className="neu-btn px-2.5 py-2 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-mono text-sky-300 hover:text-white cursor-pointer"
                 >
                   +1m
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onSelectTab('tasks')}
-                  className="neu-btn px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 cursor-pointer"
-                >
-                  Tasks →
                 </button>
               </div>
             </div>
@@ -973,9 +983,9 @@ export const FocusBreathingTab: React.FC<{ onSelectTab: (tab: EverydayTabId) => 
                 />
                 <button
                   type="submit"
-                  className="neu-btn h-7 px-2 rounded-lg bg-[#16161c] border border-white/[0.1] text-[11px] font-mono text-zinc-300 hover:text-white cursor-pointer"
+                  className="neu-btn h-7 px-2.5 rounded-lg bg-[#16161c] border border-white/[0.1] text-[11px] font-mono text-zinc-300 hover:text-white cursor-pointer"
                 >
-                  Set m
+                  Set
                 </button>
               </form>
             </div>
@@ -1016,24 +1026,34 @@ export const FocusBreathingTab: React.FC<{ onSelectTab: (tab: EverydayTabId) => 
                   {sw.laps.length} laps
                 </span>
                 {sw.laps.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const text = [...sw.laps]
-                        .reverse()
-                        .map((l) => `Lap #${l.index}\tSplit +${formatStopwatch(l.splitMs)}\tTotal ${formatStopwatch(l.totalMs)}`)
-                        .join('\n');
-                      void copyTextSafe(text).then((ok) => {
-                        if (ok) {
-                          setCopiedLaps(true);
-                          window.setTimeout(() => setCopiedLaps(false), 1600);
-                        }
-                      });
-                    }}
-                    className="neu-btn px-2 py-1 rounded-lg bg-[#16161c]/95 border border-white/[0.1] text-[11px] font-mono text-sky-300 cursor-pointer"
-                  >
-                    {copiedLaps ? '✓ Copied' : 'Copy'}
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const text = [...sw.laps]
+                          .reverse()
+                          .map((l) => `Lap #${l.index}\tSplit +${formatStopwatch(l.splitMs)}\tTotal ${formatStopwatch(l.totalMs)}`)
+                          .join('\n');
+                        void copyTextSafe(text).then((ok) => {
+                          if (ok) {
+                            setCopiedLaps(true);
+                            window.setTimeout(() => setCopiedLaps(false), 1600);
+                          }
+                        });
+                      }}
+                      className="neu-btn px-2 py-1 rounded-lg bg-[#16161c]/95 border border-white/[0.1] text-[11px] font-mono text-sky-300 cursor-pointer"
+                    >
+                      {copiedLaps ? '✓ Copied' : 'Copy'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSw((prev) => ({ ...prev, laps: [] }))}
+                      title="Clear recorded laps"
+                      className="neu-btn px-2 py-1 rounded-lg bg-[#16161c]/95 border border-white/[0.1] text-[11px] font-mono text-zinc-400 hover:text-rose-300 cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  </>
                 )}
               </div>
             </div>
@@ -1115,7 +1135,11 @@ export const FocusBreathingTab: React.FC<{ onSelectTab: (tab: EverydayTabId) => 
 
           <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
             <span>{sw.running ? 'Recording active' : 'Standing by'}</span>
-            <span className="text-sky-300/80">Delta split tracking</span>
+            <span className="text-sky-300/80 tabular-nums">
+              {lapExtremes.fastestId
+                ? `Best: +${formatStopwatch(sw.laps.find((l) => l.id === lapExtremes.fastestId)?.splitMs || 0)}`
+                : 'Delta split tracking'}
+            </span>
           </div>
         </section>
 
@@ -1238,7 +1262,7 @@ const AmbientFocusSoundscapeCard: React.FC<{
         </label>
       </div>
 
-      <div className="px-5 pt-3 pb-1 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.05]">
+      <div className="px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.05]">
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
@@ -1308,6 +1332,15 @@ const AmbientFocusSoundscapeCard: React.FC<{
           </button>
         ))}
       </div>
+
+      <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+        <span>
+          {soundMode === 'off'
+            ? 'Audio output idle'
+            : `Playing: ${AMBIENT_SOUND_PRESETS.find((m) => m.id === soundMode)?.label || soundMode} · ${Math.round(volume * 100)}% vol`}
+        </span>
+        <span className="text-emerald-300/80">Web Audio API · Offline</span>
+      </div>
     </section>
   );
 };
@@ -1315,6 +1348,7 @@ const AmbientFocusSoundscapeCard: React.FC<{
 // ── 2. Habits, Mood & Hydration Tab ──
 
 const HYDRATION_STORAGE_KEY = 'soul-everyday-hydration-v1';
+const HYDRATION_GOAL_KEY = 'soul-everyday-hydration-goal-v1';
 
 export const HabitsMoodTab: React.FC = () => {
   const [today] = useSelectedDate();
@@ -1324,6 +1358,7 @@ export const HabitsMoodTab: React.FC = () => {
   );
   const [newHabitName, setNewHabitName] = useState<string>('');
   const [newHabitEmoji, setNewHabitEmoji] = useState<string>('✨');
+  const [habitModalOpen, setHabitModalOpen] = useState<boolean>(false);
 
   const [glassesByDate, setGlassesByDate] = useState<Record<string, number>>(() => {
     try {
@@ -1333,7 +1368,24 @@ export const HabitsMoodTab: React.FC = () => {
       return {};
     }
   });
+  const [hydrationGoal, setHydrationGoal] = useState<number>(() => {
+    try {
+      const raw = Number(window.localStorage.getItem(HYDRATION_GOAL_KEY));
+      return [6, 8, 10, 12].includes(raw) ? raw : 8;
+    } catch {
+      return 8;
+    }
+  });
   const glassesToday = glassesByDate[today] || 0;
+
+  const updateHydrationGoal = (goal: number) => {
+    setHydrationGoal(goal);
+    try {
+      window.localStorage.setItem(HYDRATION_GOAL_KEY, String(goal));
+    } catch {
+      // ignore quota errors
+    }
+  };
 
   const setGlasses = (count: number) => {
     const safe = Math.max(0, Math.min(20, count));
@@ -1400,12 +1452,34 @@ export const HabitsMoodTab: React.FC = () => {
       ],
     }));
     setNewHabitName('');
+    setHabitModalOpen(false);
   };
 
   const deleteHabit = (id: string) => {
     setHabitsState((prev) => ({
       ...prev,
       habits: prev.habits.filter((h) => h.id !== id),
+    }));
+  };
+
+  const todayDoneCount = useMemo(
+    () => habitsState.habits.filter((h) => h.completedDates.includes(today)).length,
+    [habitsState.habits, today]
+  );
+  const allDoneToday = habitsState.habits.length > 0 && todayDoneCount === habitsState.habits.length;
+
+  const toggleAllToday = () => {
+    setHabitsState((prev) => ({
+      ...prev,
+      habits: prev.habits.map((h) => {
+        const hasToday = h.completedDates.includes(today);
+        if (allDoneToday) {
+          return hasToday
+            ? { ...h, completedDates: h.completedDates.filter((d) => d !== today) }
+            : h;
+        }
+        return hasToday ? h : { ...h, completedDates: [...h.completedDates, today] };
+      }),
     }));
   };
 
@@ -1430,105 +1504,183 @@ export const HabitsMoodTab: React.FC = () => {
             <h2 className="text-base font-extrabold text-white">7-Day Daily Habit Streak Tracker</h2>
             <p className="text-xs text-zinc-300/90">Build consistent routines across the past 7 days.</p>
           </div>
-          <div className="neu-tile relative z-10 flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#09090c]/90 border border-emerald-400/25 shrink-0">
-            <MiniRadialRing percent={weeklyCompletionPct} color="#34d399" size={26} />
-            <span className="text-xs font-mono font-bold text-emerald-300 tabular-nums">
-              Weekly Consistency: {weeklyCompletionPct}%
-            </span>
+          <div className="relative z-10 flex flex-wrap items-center gap-2 shrink-0">
+            {habitsState.habits.length > 0 && (
+              <button
+                type="button"
+                onClick={toggleAllToday}
+                className={`neu-btn h-8 px-3 rounded-xl border text-xs font-bold cursor-pointer whitespace-nowrap transition-colors ${
+                  allDoneToday
+                    ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200'
+                    : 'bg-[#16161c]/90 border-white/[0.1] text-zinc-200 hover:text-white hover:border-emerald-400/40'
+                }`}
+              >
+                {allDoneToday ? '✓ All Done Today' : 'Mark All Today'}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setHabitModalOpen(true)}
+              className="neu-btn h-8 px-3 rounded-xl bg-white hover:bg-emerald-100 text-zinc-950 text-xs font-extrabold cursor-pointer whitespace-nowrap"
+            >
+              + Add Habit
+            </button>
+            <div className="neu-tile flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#09090c]/90 border border-emerald-400/25 shrink-0">
+              <MiniRadialRing percent={weeklyCompletionPct} color="#34d399" size={26} />
+              <span className="text-xs font-mono font-bold text-emerald-300 tabular-nums">
+                Weekly Consistency: {weeklyCompletionPct}%
+              </span>
+            </div>
           </div>
         </div>
 
         <div className="p-4 sm:p-5 flex flex-col gap-4">
-          <form onSubmit={addHabit} className="flex flex-wrap gap-2">
-            <select
-              value={newHabitEmoji}
-              onChange={(e) => setNewHabitEmoji(e.target.value)}
-              aria-label="Habit icon"
-              className="neu-inset h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm text-white"
-            >
-              {['✨', '💧', '🏃', '📖', '🧘', '🥗', '💤', '🧹', '💻', '🎸'].map((ic) => (
-                <option key={ic} value={ic}>{ic}</option>
-              ))}
-            </select>
-            <input
-              type="text"
-              value={newHabitName}
-              onChange={(e) => setNewHabitName(e.target.value)}
-              placeholder="Add new daily habit (e.g., 10k steps, Evening walk)..."
-              aria-label="New habit name"
-              className="neu-inset flex-1 min-w-[200px] h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-emerald-400/45"
-            />
-            <button
-              type="submit"
-              className="neu-btn h-9 px-4 rounded-xl bg-white hover:bg-emerald-100 text-zinc-950 text-xs font-extrabold cursor-pointer"
-            >
-              + Add Habit
-            </button>
-          </form>
+          <EverydayAddModal
+            open={habitModalOpen}
+            onClose={() => setHabitModalOpen(false)}
+            title="Add Daily Habit"
+            subtitle="Track a new daily habit across your 7-day streak grid."
+          >
+            <form onSubmit={addHabit} className="flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <select
+                  value={newHabitEmoji}
+                  onChange={(e) => setNewHabitEmoji(e.target.value)}
+                  aria-label="Habit icon"
+                  className="neu-inset h-10 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-sm text-white"
+                >
+                  {['✨', '💧', '🏃', '📖', '🧘', '🥗', '💤', '🧹', '💻', '🎸'].map((ic) => (
+                    <option key={ic} value={ic}>{ic}</option>
+                  ))}
+                </select>
+                <input
+                  type="text"
+                  value={newHabitName}
+                  onChange={(e) => setNewHabitName(e.target.value)}
+                  placeholder="Habit name (e.g., 10k steps, Evening walk)..."
+                  aria-label="New habit name"
+                  autoFocus
+                  className="neu-inset flex-1 h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-emerald-400/50"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.07]">
+                <button
+                  type="button"
+                  onClick={() => setHabitModalOpen(false)}
+                  className="neu-btn h-9 px-4 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-semibold text-zinc-300 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={!newHabitName.trim()}
+                  className="neu-btn h-9 px-4 rounded-xl bg-white hover:bg-emerald-100 disabled:opacity-45 text-zinc-950 text-xs font-extrabold cursor-pointer"
+                >
+                  + Add Habit
+                </button>
+              </div>
+            </form>
+          </EverydayAddModal>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-white/[0.08] text-[11px] font-mono text-zinc-400">
-                  <th className="py-2 pr-3">Habit</th>
-                  {last7Days.map((d) => (
-                    <th key={d.iso} className="py-2 px-1.5 text-center">
-                      <div>{d.dayLabel}</div>
-                      <div className={`text-[10px] ${d.iso === today ? 'text-sky-300 font-bold' : 'text-zinc-500'}`}>
-                        {d.dateNum}
-                      </div>
-                    </th>
-                  ))}
-                  <th className="py-2 pl-2 text-right">Streak</th>
-                  <th className="py-2 pl-2" />
-                </tr>
-              </thead>
-              <tbody>
-                {habitsState.habits.map((h) => {
-                  const count7 = last7Days.filter((d) => h.completedDates.includes(d.iso)).length;
-                  return (
-                    <tr key={h.id} className="border-b border-white/[0.05] hover:bg-white/[0.02]">
-                      <td className="py-2.5 pr-3 text-xs font-semibold text-white">
-                        {h.emoji} {h.name}
-                      </td>
-                      {last7Days.map((d) => {
-                        const done = h.completedDates.includes(d.iso);
-                        return (
-                          <td key={d.iso} className="py-2.5 px-1.5 text-center">
-                            <button
-                              type="button"
-                              onClick={() => toggleHabitDay(h.id, d.iso)}
-                              aria-label={`Toggle ${h.name} for ${d.iso}`}
-                              className={`neu-btn w-7 h-7 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                                done
-                                  ? 'bg-emerald-500/25 border-emerald-400/50 text-emerald-200'
-                                  : 'bg-[#09090c] border-white/[0.08] text-zinc-600 hover:border-white/[0.22]'
+            {habitsState.habits.length === 0 ? (
+              <div className="py-8 text-center flex flex-col items-center gap-2">
+                <p className="text-xs text-zinc-500">No daily habits yet. Add one to start tracking your 7-day streak.</p>
+                <button
+                  type="button"
+                  onClick={() => setHabitModalOpen(true)}
+                  className="neu-btn h-8 px-3.5 rounded-xl bg-white hover:bg-emerald-100 text-zinc-950 text-xs font-extrabold cursor-pointer"
+                >
+                  + Add First Habit
+                </button>
+              </div>
+            ) : (
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-white/[0.08] text-[11px] font-mono text-zinc-400">
+                    <th className="py-2 pr-3">Habit</th>
+                    {last7Days.map((d) => {
+                      const isTodayCol = d.iso === today;
+                      return (
+                        <th
+                          key={d.iso}
+                          className={`py-2 px-1.5 text-center rounded-t-lg ${
+                            isTodayCol ? 'bg-sky-500/[0.08] text-sky-200' : ''
+                          }`}
+                        >
+                          <div>{d.dayLabel}</div>
+                          <div className={`text-[10px] ${isTodayCol ? 'text-sky-300 font-bold' : 'text-zinc-500'}`}>
+                            {d.dateNum}
+                          </div>
+                        </th>
+                      );
+                    })}
+                    <th className="py-2 pl-2 text-right">Streak</th>
+                    <th className="py-2 pl-2" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {habitsState.habits.map((h) => {
+                    const count7 = last7Days.filter((d) => h.completedDates.includes(d.iso)).length;
+                    return (
+                      <tr key={h.id} className="border-b border-white/[0.05] hover:bg-white/[0.02]">
+                        <td className="py-2.5 pr-3 text-xs font-semibold text-white">
+                          {h.emoji} {h.name}
+                        </td>
+                        {last7Days.map((d) => {
+                          const done = h.completedDates.includes(d.iso);
+                          const isTodayCol = d.iso === today;
+                          return (
+                            <td
+                              key={d.iso}
+                              className={`py-2.5 px-1.5 text-center ${
+                                isTodayCol ? 'bg-sky-500/[0.04]' : ''
                               }`}
                             >
-                              {done ? '✓' : '·'}
-                            </button>
-                          </td>
-                        );
-                      })}
-                      <td className="py-2.5 pl-2 text-right text-xs font-mono text-emerald-300 font-bold">
-                        {count7}/7
-                      </td>
-                      <td className="py-2.5 pl-2 text-right">
-                        <button
-                          type="button"
-                          onClick={() => deleteHabit(h.id)}
-                          className="text-zinc-500 hover:text-rose-300 text-xs cursor-pointer"
-                          aria-label={`Delete ${h.name}`}
-                        >
-                          ✕
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                              <button
+                                type="button"
+                                onClick={() => toggleHabitDay(h.id, d.iso)}
+                                aria-label={`Toggle ${h.name} for ${d.iso}`}
+                                className={`neu-btn w-7 h-7 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                                  done
+                                    ? 'bg-emerald-500/25 border-emerald-400/50 text-emerald-200'
+                                    : isTodayCol
+                                    ? 'bg-[#0c1118] border-sky-400/25 text-zinc-500 hover:border-sky-400/50'
+                                    : 'bg-[#09090c] border-white/[0.08] text-zinc-600 hover:border-white/[0.22]'
+                                }`}
+                              >
+                                {done ? '✓' : '·'}
+                              </button>
+                            </td>
+                          );
+                        })}
+                        <td className="py-2.5 pl-2 text-right text-xs font-mono text-emerald-300 font-bold tabular-nums">
+                          {count7}/7
+                        </td>
+                        <td className="py-2.5 pl-2 text-right">
+                          <button
+                            type="button"
+                            onClick={() => deleteHabit(h.id)}
+                            className="text-zinc-500 hover:text-rose-300 text-xs cursor-pointer"
+                            aria-label={`Delete ${h.name}`}
+                          >
+                            ✕
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
           </div>
+        </div>
+
+        <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
+          <span>
+            {habitsState.habits.length} habits · {todayDoneCount}/{habitsState.habits.length} done today
+          </span>
+          <span className="text-zinc-600">Active day: {today}</span>
         </div>
       </section>
 
@@ -1566,6 +1718,21 @@ export const HabitsMoodTab: React.FC = () => {
                 </button>
               ))}
             </div>
+            <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+              <span>Daily Reflection</span>
+              <div className="flex items-center gap-2.5">
+                {todayMood.reflection && (
+                  <button
+                    type="button"
+                    onClick={() => setTodayMood({ reflection: '' })}
+                    className="text-zinc-500 hover:text-rose-300 cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                )}
+                <span className="tabular-nums">{todayMood.reflection.length} chars</span>
+              </div>
+            </div>
             <textarea
               rows={3}
               value={todayMood.reflection}
@@ -1578,7 +1745,7 @@ export const HabitsMoodTab: React.FC = () => {
 
           <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
             <span>{today}</span>
-            <span className="text-zinc-600">Synced live</span>
+            <span className="text-sky-300/80">{todayMood.mood ? `Mood: ${todayMood.mood}` : 'No mood selected'}</span>
           </div>
         </section>
 
@@ -1591,7 +1758,11 @@ export const HabitsMoodTab: React.FC = () => {
                 <p className="text-xs text-zinc-300/90">Tap glasses or use quick controls to log water intake.</p>
               </div>
               <div className="neu-tile shrink-0 flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#09090c]/90 border border-sky-400/25">
-                <MiniRadialRing percent={Math.min(100, Math.round((glassesToday / 8) * 100))} color="#38bdf8" size={26} />
+                <MiniRadialRing
+                  percent={Math.min(100, Math.round((glassesToday / hydrationGoal) * 100))}
+                  color="#38bdf8"
+                  size={26}
+                />
                 <span className="text-xs font-mono text-sky-300 font-bold tabular-nums">
                   {glassesToday * 250} ml
                 </span>
@@ -1600,8 +1771,12 @@ export const HabitsMoodTab: React.FC = () => {
           </div>
 
           <div className="flex-1 px-4 sm:px-5 py-4 flex flex-col justify-between gap-3">
-            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2 py-1">
-              {Array.from({ length: 8 }, (_, idx) => {
+            <div
+              className={`grid gap-2 py-1 ${
+                hydrationGoal === 8 ? 'grid-cols-4 sm:grid-cols-8' : 'grid-cols-4 sm:grid-cols-6'
+              }`}
+            >
+              {Array.from({ length: hydrationGoal }, (_, idx) => {
                 const filled = idx < glassesToday;
                 return (
                   <button
@@ -1622,38 +1797,63 @@ export const HabitsMoodTab: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setGlasses(glassesToday + 1)}
-                  className="neu-btn px-3.5 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 hover:bg-sky-500/30 text-xs font-bold text-sky-200 cursor-pointer"
+                  className="neu-btn px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 hover:bg-sky-500/30 text-xs font-bold text-sky-200 cursor-pointer"
                 >
-                  +1 Glass (250ml)
+                  +1 (250ml)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGlasses(glassesToday + 2)}
+                  className="neu-btn px-2.5 py-1.5 rounded-xl bg-sky-500/10 border border-sky-400/30 hover:bg-sky-500/20 text-xs font-bold text-sky-200 cursor-pointer"
+                >
+                  +2 (500ml)
                 </button>
                 <button
                   type="button"
                   onClick={() => setGlasses(Math.max(0, glassesToday - 1))}
-                  className="neu-btn px-3 py-1.5 rounded-xl bg-[#16161c] border border-white/[0.08] text-xs font-mono text-zinc-300 cursor-pointer"
+                  className="neu-btn px-2.5 py-1.5 rounded-xl bg-[#16161c] border border-white/[0.08] text-xs font-mono text-zinc-300 cursor-pointer"
                 >
                   -1
                 </button>
                 <button
                   type="button"
                   onClick={() => setGlasses(0)}
-                  className="neu-btn px-3 py-1.5 rounded-xl bg-[#16161c] border border-white/[0.08] text-xs text-zinc-400 hover:text-white cursor-pointer"
+                  className="neu-btn px-2.5 py-1.5 rounded-xl bg-[#16161c] border border-white/[0.08] text-xs text-zinc-400 hover:text-white cursor-pointer"
                 >
-                  Reset Today
+                  Reset
                 </button>
               </div>
-              <span className="text-xs font-mono text-sky-300 font-bold tabular-nums">
-                {glassesToday}/8 glasses
-              </span>
+              <div className="flex items-center gap-1.5 text-[11px] font-mono">
+                <span className="text-zinc-500">Goal:</span>
+                {[6, 8, 10, 12].map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => updateHydrationGoal(g)}
+                    className={`px-2 py-0.5 rounded-lg border cursor-pointer transition-colors ${
+                      hydrationGoal === g
+                        ? 'bg-sky-500/20 border-sky-400/45 text-sky-200 font-bold'
+                        : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {g}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
           <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
-            <span>Goal: 2000 ml</span>
-            <span className="text-sky-300/80 tabular-nums">{glassesToday * 250} / 2000 ml</span>
+            <span>
+              {glassesToday}/{hydrationGoal} glasses ({hydrationGoal * 250} ml goal)
+            </span>
+            <span className="text-sky-300/80 tabular-nums">
+              {glassesToday * 250} / {hydrationGoal * 250} ml · {Math.round((glassesToday / hydrationGoal) * 100)}%
+            </span>
           </div>
         </section>
       </div>
@@ -1668,6 +1868,7 @@ export const PersonalGoalsCard: React.FC = () => {
   const [title, setTitle] = useState<string>('');
   const [target, setTarget] = useState<string>('10');
   const [unit, setUnit] = useState<string>('steps');
+  const [goalModalOpen, setGoalModalOpen] = useState<boolean>(false);
 
   const handleAddGoal = (e: React.FormEvent) => {
     e.preventDefault();
@@ -1679,6 +1880,7 @@ export const PersonalGoalsCard: React.FC = () => {
       ...prev,
     ]);
     setTitle('');
+    setGoalModalOpen(false);
   };
 
   const avgPct = useMemo(() => {
@@ -1698,49 +1900,108 @@ export const PersonalGoalsCard: React.FC = () => {
           <h2 className="text-base font-extrabold text-white">Personal Goals &amp; Milestones</h2>
           <p className="text-xs text-zinc-300/90">Track measurable life targets like books, savings, fitness, or projects.</p>
         </div>
-        <div className="neu-tile relative z-10 shrink-0 flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#09090c]/90 border border-sky-400/25">
-          <MiniRadialRing percent={avgPct} color="#38bdf8" size={26} />
-          <span className="text-xs font-mono font-bold text-sky-300 tabular-nums">
-            {goals.length} active · {avgPct}% avg
-          </span>
+        <div className="relative z-10 flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setGoalModalOpen(true)}
+            className="neu-btn h-8 px-3 rounded-xl bg-white hover:bg-sky-100 text-zinc-950 text-xs font-extrabold cursor-pointer whitespace-nowrap"
+          >
+            + Add Goal
+          </button>
+          <div className="neu-tile flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#09090c]/90 border border-sky-400/25">
+            <MiniRadialRing percent={avgPct} color="#38bdf8" size={26} />
+            <span className="text-xs font-mono font-bold text-sky-300 tabular-nums">
+              {goals.length} active · {avgPct}% avg
+            </span>
+          </div>
         </div>
       </div>
 
       <div className="p-4 sm:p-5 flex flex-col gap-4">
-        <form onSubmit={handleAddGoal} className="grid grid-cols-1 sm:grid-cols-[1.5fr_80px_90px_auto] gap-2">
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="New goal (e.g., Save emergency fund, Learn Spanish)..."
-            aria-label="Goal title"
-            className="neu-inset h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/45"
-          />
-          <input
-            type="number"
-            min={1}
-            value={target}
-            onChange={(e) => setTarget(e.target.value)}
-            aria-label="Goal target"
-            className="neu-inset h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white"
-          />
-          <input
-            type="text"
-            value={unit}
-            onChange={(e) => setUnit(e.target.value)}
-            placeholder="unit"
-            aria-label="Goal unit"
-            className="neu-inset h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white"
-          />
-          <button
-            type="submit"
-            className="neu-btn h-9 px-4 rounded-xl bg-white hover:bg-sky-100 text-zinc-950 text-xs font-extrabold cursor-pointer"
-          >
-            + Goal
-          </button>
-        </form>
+        <EverydayAddModal
+          open={goalModalOpen}
+          onClose={() => setGoalModalOpen(false)}
+          title="Add Personal Goal"
+          subtitle="Track a measurable target like books, savings, fitness, or projects."
+        >
+          <form onSubmit={handleAddGoal} className="flex flex-col gap-3">
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Goal title (e.g., Save emergency fund, Learn Spanish)..."
+              aria-label="Goal title"
+              autoFocus
+              className="neu-inset h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-sky-400/50"
+            />
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] font-mono uppercase text-zinc-400">Target</span>
+                <input
+                  type="number"
+                  min={1}
+                  value={target}
+                  onChange={(e) => setTarget(e.target.value)}
+                  aria-label="Goal target"
+                  className="neu-inset h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] font-mono uppercase text-zinc-400">Unit</span>
+                <input
+                  type="text"
+                  value={unit}
+                  onChange={(e) => setUnit(e.target.value)}
+                  placeholder="steps, books, $"
+                  aria-label="Goal unit"
+                  className="neu-inset h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white"
+                />
+              </label>
+            </div>
+            <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.07]">
+              <button
+                type="button"
+                onClick={() => setGoalModalOpen(false)}
+                className="neu-btn h-9 px-4 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-semibold text-zinc-300 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={!title.trim()}
+                className="neu-btn h-9 px-4 rounded-xl bg-white hover:bg-sky-100 disabled:opacity-45 text-zinc-950 text-xs font-extrabold cursor-pointer"
+              >
+                + Add Goal
+              </button>
+            </div>
+          </form>
+        </EverydayAddModal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        {goals.length === 0 ? (
+          <div className="neu-inset p-5 rounded-xl bg-[#09090c] border border-dashed border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-xs font-semibold text-zinc-300">No personal goals yet</span>
+              <span className="text-[11px] text-zinc-500">
+                Click + Add Goal above or start with a quick milestone template.
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  setGoals([
+                    { id: `goal-${Date.now()}-1`, title: 'Read 12 Books', current: 0, target: 12, unit: 'books' },
+                    { id: `goal-${Date.now()}-2`, title: '100 Workouts', current: 0, target: 100, unit: 'sessions' },
+                  ])
+                }
+                className="neu-btn px-3 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.1] hover:border-sky-400/40 text-xs font-semibold text-sky-200 cursor-pointer"
+              >
+                + Load Starter Goals
+              </button>
+            </div>
+          </div>
+        ) : (
+        <div className="grid grid-cols-1 gap-2.5 max-h-72 overflow-y-auto pr-1 custom-scrollbar">
           {goals.map((g) => {
             const pct = Math.min(100, Math.round((g.current / Math.max(1, g.target)) * 100));
             return (
@@ -1803,6 +2064,7 @@ export const PersonalGoalsCard: React.FC = () => {
             );
           })}
         </div>
+        )}
       </div>
     </section>
   );
@@ -1831,8 +2093,17 @@ export const DateCountdownCalculatorCard: React.FC = () => {
       years -= 1;
       months += 12;
     }
+    const absDays = Math.abs(days);
+    const weeks = Math.floor(absDays / 7);
+    const remDays = absDays % 7;
+    const totalLivedDays = Number.isNaN(b.getTime())
+      ? 0
+      : Math.max(0, Math.round((startToday - b.getTime()) / 86400000));
     return {
       days,
+      weeks,
+      remDays,
+      totalLivedDays,
       ageValid: !Number.isNaN(b.getTime()) && years >= 0,
       ageText: `${years}y ${months}m ${d}d`,
     };
@@ -1872,6 +2143,25 @@ export const DateCountdownCalculatorCard: React.FC = () => {
                 ? `${diffInfo.days} days remaining`
                 : `${Math.abs(diffInfo.days)} days ago`}
             </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-zinc-400">
+              <span>{diffInfo.weeks}w {diffInfo.remDays}d</span>
+              <div className="flex items-center gap-1">
+                {[
+                  { label: '+30d', val: getLocalDateIso(30) },
+                  { label: '+90d', val: getLocalDateIso(90) },
+                  { label: 'EOY', val: `${new Date().getFullYear()}-12-31` },
+                ].map((p) => (
+                  <button
+                    key={p.label}
+                    type="button"
+                    onClick={() => setTargetDate(p.val)}
+                    className="px-1.5 py-0.5 rounded bg-[#09090c] border border-white/[0.08] hover:border-sky-400/40 text-zinc-300 hover:text-white cursor-pointer"
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="neu-tile p-3.5 rounded-xl bg-[#16161c] border border-white/[0.07] flex flex-col gap-2">
@@ -1887,6 +2177,11 @@ export const DateCountdownCalculatorCard: React.FC = () => {
             <div className="text-sm font-mono font-extrabold text-emerald-300">
               {diffInfo.ageValid ? diffInfo.ageText : 'Pick a valid past date'}
             </div>
+            {diffInfo.ageValid && (
+              <div className="text-[10.5px] font-mono text-zinc-400 tabular-nums">
+                {diffInfo.totalLivedDays.toLocaleString()} total days elapsed
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -1921,6 +2216,7 @@ export const GoalsCountdownTab: React.FC = () => {
 
   const [evLabel, setEvLabel] = useState<string>('');
   const [evDate, setEvDate] = useState<string>(() => getLocalDateIso(14));
+  const [eventModalOpen, setEventModalOpen] = useState<boolean>(false);
 
   const persistEvents = (next: SavedEventCountdown[]) => {
     setEvents(next);
@@ -1936,18 +2232,17 @@ export const GoalsCountdownTab: React.FC = () => {
     if (!evLabel.trim() || !evDate) return;
     persistEvents([{ id: `ev-${Date.now()}`, label: evLabel.trim(), date: evDate }, ...events]);
     setEvLabel('');
+    setEventModalOpen(false);
   };
 
   const todayMs = new Date(`${getLocalDateIso(0)}T00:00:00`).getTime();
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="grid grid-cols-1 xl:grid-cols-3 gap-5 items-stretch">
       <PersonalGoalsCard />
+      <DateCountdownCalculatorCard />
 
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 items-stretch">
-        <DateCountdownCalculatorCard />
-
-        <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
+      <section className="neu-card rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col">
           <div className="relative overflow-hidden p-4 sm:p-5 border-b border-white/[0.07] bg-[#111115] shrink-0">
             <HeroArtworkBackdrop src="/visuals/reading-queue.jpg" alt="Event Countdowns Visual" opacityClass="opacity-75 sm:opacity-90" />
             <div className="relative z-10 flex items-center justify-between gap-2">
@@ -1955,36 +2250,66 @@ export const GoalsCountdownTab: React.FC = () => {
                 <h2 className="text-base font-extrabold text-white">Saved Event Countdowns</h2>
                 <p className="text-xs text-zinc-300/90">Pin important launches, birthdays, exams, or holidays.</p>
               </div>
-              <span className="shrink-0 px-2.5 py-1 rounded-md neu-inset bg-[#09090c]/90 border border-purple-400/35 text-[10px] font-mono font-bold text-purple-300">
-                {events.length} pinned
-              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setEventModalOpen(true)}
+                  className="neu-btn h-8 px-3 rounded-xl bg-white hover:bg-purple-100 text-zinc-950 text-xs font-extrabold cursor-pointer whitespace-nowrap"
+                >
+                  + Pin Event
+                </button>
+                <span className="px-2.5 py-1 rounded-md neu-inset bg-[#09090c]/90 border border-purple-400/35 text-[10px] font-mono font-bold text-purple-300">
+                  {events.length} pinned
+                </span>
+              </div>
             </div>
           </div>
 
           <div className="flex-1 px-4 sm:px-5 py-4 flex flex-col gap-4">
-            <form onSubmit={addEvent} className="grid grid-cols-1 sm:grid-cols-[1fr_140px_auto] gap-2">
-              <input
-                type="text"
-                value={evLabel}
-                onChange={(e) => setEvLabel(e.target.value)}
-                placeholder="Event title (e.g., Product Launch)..."
-                aria-label="Event countdown label"
-                className="neu-inset h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-purple-400/45"
-              />
-              <input
-                type="date"
-                value={evDate}
-                onChange={(e) => setEvDate(e.target.value)}
-                aria-label="Event countdown date"
-                className="neu-inset h-9 px-2.5 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white"
-              />
-              <button
-                type="submit"
-                className="neu-btn h-9 px-4 rounded-xl bg-white hover:bg-purple-100 text-zinc-950 text-xs font-extrabold cursor-pointer"
-              >
-                + Pin
-              </button>
-            </form>
+            <EverydayAddModal
+              open={eventModalOpen}
+              onClose={() => setEventModalOpen(false)}
+              title="Pin Event Countdown"
+              subtitle="Save an important launch, birthday, exam, or holiday."
+            >
+              <form onSubmit={addEvent} className="flex flex-col gap-3">
+                <input
+                  type="text"
+                  value={evLabel}
+                  onChange={(e) => setEvLabel(e.target.value)}
+                  placeholder="Event title (e.g., Product Launch)..."
+                  aria-label="Event countdown label"
+                  autoFocus
+                  className="neu-inset h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-purple-400/50"
+                />
+                <label className="flex flex-col gap-1">
+                  <span className="text-[10px] font-mono uppercase text-zinc-400">Target Date</span>
+                  <input
+                    type="date"
+                    value={evDate}
+                    onChange={(e) => setEvDate(e.target.value)}
+                    aria-label="Event countdown date"
+                    className="neu-inset h-10 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white"
+                  />
+                </label>
+                <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.07]">
+                  <button
+                    type="button"
+                    onClick={() => setEventModalOpen(false)}
+                    className="neu-btn h-9 px-4 rounded-xl bg-[#16161c] border border-white/[0.1] text-xs font-semibold text-zinc-300 cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!evLabel.trim() || !evDate}
+                    className="neu-btn h-9 px-4 rounded-xl bg-white hover:bg-purple-100 disabled:opacity-45 text-zinc-950 text-xs font-extrabold cursor-pointer"
+                  >
+                    + Pin Event
+                  </button>
+                </div>
+              </form>
+            </EverydayAddModal>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {events.map((ev) => {
@@ -2031,7 +2356,6 @@ export const GoalsCountdownTab: React.FC = () => {
             <span className="text-zinc-600">Stored locally</span>
           </div>
         </section>
-      </div>
     </div>
   );
 };

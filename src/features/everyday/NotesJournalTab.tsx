@@ -1052,28 +1052,7 @@ export default function NotesJournalTab({ onNavigate, embedded = false }: NotesJ
           {/* Left Notes Sidebar */}
           {!zenMode && (
             <aside className="neu-card lg:col-span-4 xl:col-span-3 lg:sticky lg:top-3 rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden flex flex-col lg:h-[calc(100vh-8rem)] lg:min-h-[460px] lg:max-h-[820px]">
-              <div className="p-3.5 pb-3 border-b border-white/[0.07] bg-[#111115] shrink-0 flex flex-col gap-2.5">
-                <div className="relative flex items-center">
-                  <input
-                    type="search"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search notes or tags..."
-                    aria-label="Search notes"
-                    className="w-full h-9 pl-3 pr-8 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400/45"
-                  />
-                  {search && (
-                    <button
-                      type="button"
-                      onClick={() => setSearch('')}
-                      aria-label="Clear note search"
-                      className="absolute right-2 w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-mono text-zinc-400 hover:text-white hover:bg-white/[0.08] cursor-pointer"
-                    >
-                      ✕
-                    </button>
-                  )}
-                </div>
-
+              <div className="px-3.5 py-2.5 border-b border-white/[0.07] bg-[#111115] shrink-0 flex flex-col gap-2">
                 <div className="flex items-start gap-1.5">
                   <div
                     onWheel={(e) => {

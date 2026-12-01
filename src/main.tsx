@@ -2,6 +2,9 @@ import React, { Suspense, lazy, useEffect, useMemo, useState, useRef, ChangeEven
 import { createRoot } from 'react-dom/client';
 import workspaceData from 'virtual:workspace-packages';
 import { fetchWorkspaceData, fetchProjectsLive, WorkspaceApiResponse } from './services/api';
+import { initLiveLogsCollector } from './services/liveLogsStore';
+
+initLiveLogsCollector();
 
 // 1. Consume @workspace/logger (Universal DevTools & Terminal logging)
 import { consoleLogger } from '@workspace/logger';

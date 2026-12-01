@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { HeroArtworkBackdrop, MiniRadialRing } from '../../components/PortalVisuals';
+import { copyTextSafe } from '../../utils/clipboard';
 
 // ── 1. Health, BMI, Calorie BMR/TDEE & Sleep Cycle Planner Tab ──
 
@@ -27,9 +28,11 @@ export const HealthWellnessTab: React.FC = () => {
   const [age, setAge] = useState<string>('26');
   const [sex, setSex] = useState<'male' | 'female'>('male');
   const [activityFactor, setActivityFactor] = useState<number>(1.55);
+  const [calorieGoal, setCalorieGoal] = useState<'cut' | 'maintain' | 'gain'>('maintain');
 
   const [sleepMode, setSleepMode] = useState<'wakeAt' | 'sleepAt'>('wakeAt');
   const [sleepClock, setSleepClock] = useState<string>('07:00');
+  const [copiedSleepCycle, setCopiedSleepCycle] = useState<number | null>(null);
 
   const effectiveCm =
     unitMode === 'metric'
@@ -58,7 +61,8 @@ export const HealthWellnessTab: React.FC = () => {
     }
     const minHealthyKg = (18.5 * m * m).toFixed(1);
     const maxHealthyKg = (24.9 * m * m).toFixed(1);
-    return { bmi: bmi.toFixed(1), label, tone, minHealthyKg, maxHealthyKg };
+    const markerPct = Math.min(98, Math.max(2, ((bmi - 14) / 22) * 100));
+    return { bmi: bmi.toFixed(1), label, tone, minHealthyKg, maxHealthyKg, markerPct };
   }, [effectiveCm, effectiveKg]);
 
   const calorieStats = useMemo(() => {
@@ -70,11 +74,12 @@ export const HealthWellnessTab: React.FC = () => {
     const maintenance = Math.round(bmr * activityFactor);
     const cut = Math.max(1200, maintenance - 400);
     const gain = maintenance + 300;
-    const proteinGrams = Math.round(effectiveKg * 1.6);
-    const fatGrams = Math.round((maintenance * 0.25) / 9);
-    const carbGrams = Math.max(0, Math.round((maintenance - proteinGrams * 4 - fatGrams * 9) / 4));
-    return { bmr: Math.round(bmr), maintenance, cut, gain, proteinGrams, fatGrams, carbGrams };
-  }, [age, sex, activityFactor, effectiveCm, effectiveKg]);
+    const targetCalories = calorieGoal === 'cut' ? cut : calorieGoal === 'gain' ? gain : maintenance;
+    const proteinGrams = Math.round(effectiveKg * (calorieGoal === 'cut' ? 1.8 : 1.6));
+    const fatGrams = Math.round((targetCalories * 0.25) / 9);
+    const carbGrams = Math.max(0, Math.round((targetCalories - proteinGrams * 4 - fatGrams * 9) / 4));
+    return { bmr: Math.round(bmr), maintenance, cut, gain, targetCalories, proteinGrams, fatGrams, carbGrams };
+  }, [age, sex, activityFactor, effectiveCm, effectiveKg, calorieGoal]);
 
   const sleepWindows = useMemo(() => {
     const [hhRaw, mmRaw] = sleepClock.split(':').map((n) => parseInt(n, 10) || 0);
@@ -187,11 +192,17 @@ export const HealthWellnessTab: React.FC = () => {
                 {bmiStats.label}
               </span>
             </div>
-            <div className="neu-inset w-full h-1.5 rounded-full bg-white/[0.06] overflow-hidden flex">
-              <div className="w-[24%] h-full bg-sky-400/75" />
-              <div className="w-[33%] h-full bg-emerald-400" />
-              <div className="w-[23%] h-full bg-amber-400" />
-              <div className="flex-1 h-full bg-rose-400" />
+            <div className="relative w-full py-1">
+              <div className="neu-inset w-full h-1.5 rounded-full bg-white/[0.06] overflow-hidden flex">
+                <div className="w-[24%] h-full bg-sky-400/75" />
+                <div className="w-[33%] h-full bg-emerald-400" />
+                <div className="w-[23%] h-full bg-amber-400" />
+                <div className="flex-1 h-full bg-rose-400" />
+              </div>
+              <span
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white border-2 border-[#09090c] shadow-[0_0_8px_rgba(255,255,255,0.75)] transition-all duration-300"
+                style={{ left: `${bmiStats.markerPct}%` }}
+              />
             </div>
             <div className="text-[11px] font-mono text-zinc-400">
               Ideal BMI 18.5–24.9 range: <span className="text-white font-semibold">{bmiStats.minHealthyKg}–{bmiStats.maxHealthyKg} kg</span>
@@ -215,8 +226,8 @@ export const HealthWellnessTab: React.FC = () => {
               <p className="text-xs text-zinc-300/90">Mifflin-St Jeor TDEE &amp; macro breakdown.</p>
             </div>
             <div className="neu-tile shrink-0 flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#09090c]/90 border border-emerald-400/25">
-              <MiniRadialRing percent={Math.min(100, Math.round((calorieStats.maintenance / 3500) * 100))} color="#34d399" size={26} />
-              <span className="text-[11px] font-mono font-bold text-white tabular-nums">{calorieStats.maintenance}</span>
+              <MiniRadialRing percent={Math.min(100, Math.round((calorieStats.targetCalories / 3500) * 100))} color="#34d399" size={26} />
+              <span className="text-[11px] font-mono font-bold text-white tabular-nums">{calorieStats.targetCalories}</span>
             </div>
           </div>
         </div>
@@ -261,18 +272,30 @@ export const HealthWellnessTab: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center font-mono">
-            <div className="neu-inset p-2.5 rounded-xl bg-[#09090c] border border-white/[0.08]">
-              <div className="text-[10px] text-zinc-400">Gentle Cut</div>
-              <strong className="text-sm text-sky-300 tabular-nums">{calorieStats.cut}</strong>
-            </div>
-            <div className="neu-tile p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
-              <div className="text-[10px] text-emerald-300">Maintain</div>
-              <strong className="text-sm text-white tabular-nums">{calorieStats.maintenance}</strong>
-            </div>
-            <div className="neu-inset p-2.5 rounded-xl bg-[#09090c] border border-white/[0.08]">
-              <div className="text-[10px] text-zinc-400">Lean Gain</div>
-              <strong className="text-sm text-amber-300 tabular-nums">{calorieStats.gain}</strong>
-            </div>
+            {(
+              [
+                { id: 'cut', label: 'Gentle Cut', val: calorieStats.cut, textCls: 'text-sky-300', activeCls: 'bg-sky-500/15 border-sky-400/45' },
+                { id: 'maintain', label: 'Maintain', val: calorieStats.maintenance, textCls: 'text-emerald-300', activeCls: 'bg-emerald-500/15 border-emerald-400/45' },
+                { id: 'gain', label: 'Lean Gain', val: calorieStats.gain, textCls: 'text-amber-300', activeCls: 'bg-amber-500/15 border-amber-400/45' },
+              ] as const
+            ).map((g) => {
+              const active = calorieGoal === g.id;
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setCalorieGoal(g.id)}
+                  className={`p-2.5 rounded-xl border cursor-pointer transition-all ${
+                    active
+                      ? `neu-tile ${g.activeCls}`
+                      : 'neu-inset bg-[#09090c] border-white/[0.08] hover:border-white/20'
+                  }`}
+                >
+                  <div className={`text-[10px] ${active ? g.textCls : 'text-zinc-400'}`}>{g.label}</div>
+                  <strong className={`text-sm tabular-nums ${active ? 'text-white' : g.textCls}`}>{g.val}</strong>
+                </button>
+              );
+            })}
           </div>
 
           <div className="neu-tile px-3 py-2.5 rounded-xl bg-[#16161c] border border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-zinc-300">
@@ -319,23 +342,50 @@ export const HealthWellnessTab: React.FC = () => {
               onChange={(e) => setSleepClock(e.target.value)}
               className="h-9 px-3 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white"
             />
+            <button
+              type="button"
+              onClick={() => {
+                const d = new Date();
+                setSleepClock(`${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`);
+                setSleepMode('sleepAt');
+              }}
+              className="neu-btn h-9 px-2.5 rounded-xl bg-[#16161c] border border-white/[0.1] hover:border-indigo-400/45 text-[11px] font-mono text-indigo-300 cursor-pointer shrink-0"
+              title="Calculate wake times if sleeping right now"
+            >
+              Now
+            </button>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
             {sleepWindows.map((w) => (
-              <div
+              <button
                 key={w.cycles}
-                className={`p-3 rounded-xl border flex flex-col gap-0.5 ${
+                type="button"
+                onClick={() => {
+                  void copyTextSafe(w.timeLabel).then((ok) => {
+                    if (ok) {
+                      setCopiedSleepCycle(w.cycles);
+                      window.setTimeout(() => setCopiedSleepCycle((p) => (p === w.cycles ? null : p)), 1400);
+                    }
+                  });
+                }}
+                title="Click to copy time"
+                className={`p-3 rounded-xl border flex flex-col gap-0.5 text-left cursor-pointer transition-colors ${
                   w.recommended
-                    ? 'bg-indigo-500/15 border-indigo-400/35 text-white'
-                    : 'bg-[#09090c] border-white/[0.07] text-zinc-300'
+                    ? 'bg-indigo-500/15 border-indigo-400/35 hover:border-indigo-300/60 text-white'
+                    : 'bg-[#09090c] border-white/[0.07] hover:border-white/20 text-zinc-300'
                 }`}
               >
-                <strong className="text-sm font-mono tabular-nums">{w.timeLabel}</strong>
+                <div className="flex items-center justify-between gap-2">
+                  <strong className="text-sm font-mono tabular-nums">{w.timeLabel}</strong>
+                  {copiedSleepCycle === w.cycles && (
+                    <span className="text-[9.5px] font-mono text-emerald-300">Copied ✓</span>
+                  )}
+                </div>
                 <span className="text-[10px] font-mono opacity-80">
                   {w.cycles} cycles ({w.hours}h) {w.recommended ? '★ Ideal' : ''}
                 </span>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -392,7 +442,14 @@ export const MoneyFinanceLabTab: React.FC = () => {
 
   // 50 / 30 / 20 Budget Allocator
   const [income, setIncome] = useState<string>('60000');
+  const [splitPreset, setSplitPreset] = useState<'50/30/20' | '60/20/20' | '40/20/40'>('50/30/20');
   const incNum = Math.max(0, parseFloat(income) || 0);
+  const [needsPct, wantsPct, savePct] =
+    splitPreset === '60/20/20'
+      ? [60, 20, 20]
+      : splitPreset === '40/20/40'
+      ? [40, 20, 40]
+      : [50, 30, 20];
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
@@ -455,6 +512,24 @@ export const MoneyFinanceLabTab: React.FC = () => {
                 className="h-9 px-2 rounded-xl bg-[#09090c] border border-white/[0.1] text-xs font-mono text-white focus:outline-none focus:border-emerald-400/45"
               />
             </label>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono">
+            <span className="text-zinc-500 mr-0.5">Tenure:</span>
+            {['12', '24', '36', '60', '120'].map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setLoanMonths(m)}
+                className={`px-2 py-0.5 rounded-md border cursor-pointer transition-colors ${
+                  loanMonths === m
+                    ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200 font-bold'
+                    : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-white'
+                }`}
+              >
+                {Number(m) >= 12 ? `${Number(m) / 12}y` : `${m}m`}
+              </button>
+            ))}
           </div>
 
           <div className="neu-inset p-3.5 rounded-xl bg-[#09090c] border border-white/[0.08] flex flex-col gap-2">
@@ -529,9 +604,34 @@ export const MoneyFinanceLabTab: React.FC = () => {
             </label>
           </div>
 
+          <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono">
+            <span className="text-zinc-500 mr-0.5">Horizon:</span>
+            {['3', '5', '10', '15', '20'].map((y) => (
+              <button
+                key={y}
+                type="button"
+                onClick={() => setSipYears(y)}
+                className={`px-2 py-0.5 rounded-md border cursor-pointer transition-colors ${
+                  sipYears === y
+                    ? 'bg-sky-500/20 border-sky-400/45 text-sky-200 font-bold'
+                    : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-white'
+                }`}
+              >
+                {y}y
+              </button>
+            ))}
+          </div>
+
           <div className="neu-inset p-3.5 rounded-xl bg-[#09090c] border border-sky-400/25 flex flex-col gap-2">
-            <div className="flex items-baseline justify-between">
-              <span className="text-xs text-zinc-400 font-mono">Projected Corpus</span>
+            <div className="flex items-baseline justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-zinc-400 font-mono">Projected Corpus</span>
+                {sipStats.invested > 0 && (
+                  <span className="px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-400/30 text-[10px] font-mono font-bold text-sky-300">
+                    {(sipStats.futureVal / sipStats.invested).toFixed(2)}×
+                  </span>
+                )}
+              </div>
               <strong className="text-xl font-extrabold font-mono text-sky-300 tabular-nums">
                 {currency}{Math.round(sipStats.futureVal).toLocaleString()}
               </strong>
@@ -563,8 +663,8 @@ export const MoneyFinanceLabTab: React.FC = () => {
               <p className="text-xs text-zinc-300/90">Balance needs, wants &amp; savings targets.</p>
             </div>
             <div className="neu-inset shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#09090c]/90 border border-sky-400/25">
-              <MiniRadialRing percent={20} color="#34d399" size={24} />
-              <span className="text-[10.5px] font-mono font-bold text-emerald-300">20% save</span>
+              <MiniRadialRing percent={savePct} color="#34d399" size={24} />
+              <span className="text-[10.5px] font-mono font-bold text-emerald-300">{savePct}% save</span>
             </div>
           </div>
         </div>
@@ -582,32 +682,50 @@ export const MoneyFinanceLabTab: React.FC = () => {
               />
             </label>
 
+            <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono">
+              <span className="text-zinc-500 mr-0.5">Rule:</span>
+              {(['50/30/20', '60/20/20', '40/20/40'] as const).map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setSplitPreset(preset)}
+                  className={`px-2 py-0.5 rounded-md border cursor-pointer transition-colors ${
+                    splitPreset === preset
+                      ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200 font-bold'
+                      : 'bg-[#16161c] border-white/[0.08] text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+
             <div className="w-full h-2 rounded-full bg-white/[0.06] overflow-hidden flex">
-              <div className="w-[50%] h-full bg-sky-400" />
-              <div className="w-[30%] h-full bg-amber-400" />
-              <div className="w-[20%] h-full bg-emerald-400" />
+              <div className="h-full bg-sky-400 transition-all" style={{ width: `${needsPct}%` }} />
+              <div className="h-full bg-amber-400 transition-all" style={{ width: `${wantsPct}%` }} />
+              <div className="h-full bg-emerald-400 transition-all" style={{ width: `${savePct}%` }} />
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center font-mono">
             <div className="neu-tile p-3 rounded-xl bg-sky-500/12 border border-sky-400/30">
-              <div className="text-[10px] text-sky-300">50% Needs</div>
-              <strong className="text-sm text-white tabular-nums">{currency}{Math.round(incNum * 0.5).toLocaleString()}</strong>
+              <div className="text-[10px] text-sky-300">{needsPct}% Needs</div>
+              <strong className="text-sm text-white tabular-nums">{currency}{Math.round(incNum * (needsPct / 100)).toLocaleString()}</strong>
             </div>
             <div className="neu-tile p-3 rounded-xl bg-amber-500/12 border border-amber-400/30">
-              <div className="text-[10px] text-amber-300">30% Wants</div>
-              <strong className="text-sm text-white tabular-nums">{currency}{Math.round(incNum * 0.3).toLocaleString()}</strong>
+              <div className="text-[10px] text-amber-300">{wantsPct}% Wants</div>
+              <strong className="text-sm text-white tabular-nums">{currency}{Math.round(incNum * (wantsPct / 100)).toLocaleString()}</strong>
             </div>
             <div className="neu-tile p-3 rounded-xl bg-emerald-500/12 border border-emerald-400/30">
-              <div className="text-[10px] text-emerald-300">20% Save</div>
-              <strong className="text-sm text-emerald-300 tabular-nums">{currency}{Math.round(incNum * 0.2).toLocaleString()}</strong>
+              <div className="text-[10px] text-emerald-300">{savePct}% Save</div>
+              <strong className="text-sm text-emerald-300 tabular-nums">{currency}{Math.round(incNum * (savePct / 100)).toLocaleString()}</strong>
             </div>
           </div>
         </div>
 
         <div className="px-5 py-2 border-t border-white/[0.06] bg-[#09090c]/80 flex items-center justify-between text-[10.5px] font-mono text-zinc-500 shrink-0">
           <span>Annual savings</span>
-          <span className="text-emerald-300/80 tabular-nums">{currency}{Math.round(incNum * 0.2 * 12).toLocaleString()} / yr</span>
+          <span className="text-emerald-300/80 tabular-nums">{currency}{Math.round(incNum * (savePct / 100) * 12).toLocaleString()} / yr</span>
         </div>
       </section>
     </div>
