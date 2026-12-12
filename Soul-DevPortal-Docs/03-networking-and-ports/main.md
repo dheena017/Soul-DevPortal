@@ -13,7 +13,7 @@ All applications in the Soul Monorepo operate under a **deterministic, non-overl
 ```mermaid
 graph TD
     subgraph ClientBlock["CLIENT SERVICES BLOCK (:5173 - :5181)"]
-        C1["apexmind-ai (:5173)"]
+        C1["apexmind (:5173)"]
         C2["outpass-system (:5174)"]
         C3["free-api-hub (:5175)"]
         C4["sonikoma (:5176)"]
@@ -29,7 +29,7 @@ graph TD
     end
 
     subgraph ServerBlock["SERVER REST APIs BLOCK (:8000 - :8008)"]
-        S1["apexmind-ai (:8000)"]
+        S1["apexmind (:8000)"]
         S2["outpass-system (:8001)"]
         S3["free-api-hub (:8002)"]
         S4["sonikoma (:8006)"]
@@ -52,7 +52,7 @@ The table below defines the authoritative network allocation across all applicat
 
 | Project Name | Client Port | Client Framework | Server Port | Server Framework | Persistence Layer | Direct GitHub Repository |
 | :--- | :---: | :--- | :---: | :--- | :--- | :--- |
-| **`apexmind-ai`** | **`5173`** | React 19 + Vite 8 + Tailwind v4 | **`8000`** | Python FastAPI + Uvicorn | SQLite (`server/data/apexmind.db`) | [apexmind-ai](https://github.com/dheena017/apexmind-ai) |
+| **`apexmind`** | **`5173`** | React 19 + Vite 8 + Tailwind v4 | **`8000`** | Python FastAPI + Uvicorn | SQLite (`server/data/apexmind.db`) | [apexmind-ai](https://github.com/dheena017/apexmind-ai) |
 | **`outpass-system`** | **`5174`** | React 19 + Vite 8 + Tailwind v4 | **`8001`** | Python FastAPI + Uvicorn | SQLite (`server/data/outpass.db`) | [outpass-system](https://github.com/dheena017/outpass-system) |
 | **`free-api-hub`** | **`5175`** | React 19 + Vite 8 + Tailwind v4 | **`8002`** | Python FastAPI + Uvicorn | SQLite (`server/data/free_api_hub.db`) | [free-api-hub](https://github.com/dheena017/free-api-hub) |
 | **`globalpulse-ai`** | **`5179`** | React 19 + Vite 8 + Tailwind v4 | **`8003`** | Python FastAPI + Uvicorn | SQLite (`server/data/globalpulse.db`) | [globalpulse-ai](https://github.com/dheena017/globalpulse-ai) |
@@ -144,7 +144,7 @@ Every microservice backend must expose standardized probes for observability and
 ```json
 {
   "status": "healthy",
-  "app": "apexmind-ai",
+  "app": "apexmind",
   "timestamp": "2026-11-24T12:00:00.000Z",
   "uptime_seconds": 1840,
   "db_connected": true
@@ -155,7 +155,7 @@ Every microservice backend must expose standardized probes for observability and
 ```json
 {
   "ready": true,
-  "app": "apexmind-ai",
+  "app": "apexmind",
   "checks": {
     "sqlite_wal": "ok",
     "gemini_api": "ok",

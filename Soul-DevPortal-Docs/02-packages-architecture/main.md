@@ -152,7 +152,7 @@ import { workspaceLoggerPlugin } from '@workspace/logger/vite-plugin';
 export default defineConfig({
   plugins: [
     workspaceLoggerPlugin({
-      serviceName: 'APEXMIND STUDIO AI',
+      serviceName: 'APEXMIND',
       version: '1.0.0',
       port: 5173,
     }),
@@ -166,8 +166,8 @@ from fastapi import FastAPI
 from logger.external import get_logger
 from logger.external.middleware import init_app_logger
 
-app = FastAPI(title="ApexMind Studio AI")
-init_app_logger(app, title="APEXMIND STUDIO", port=8000)
+app = FastAPI(title="ApexMind")
+init_app_logger(app, title="APEXMIND", port=8000)
 
 logger = get_logger("API")
 
@@ -219,7 +219,7 @@ Soul-DevPortal-Packages/runner/
 **A. Fullstack Development with Automatic Port Cleanup**:
 ```bash
 # Launch both client and server concurrently with automatic port conflict resolution
-python Soul-DevPortal-Packages/runner/external/run_dev.py --project apexmind-ai --kill-port --open
+python Soul-DevPortal-Packages/runner/external/run_dev.py --project apexmind --kill-port --open
 
 # Or via monorepo npm scripts:
 npm run dev:apexmind

@@ -10,7 +10,7 @@ export const MONOREPO_STANDARD_PORT_RANGES = {
 export const PROJECT_STATUS_REFRESH_INTERVAL_MS = 5000;
 
 export const PROJECT_LOGOS: Record<string, string> = {
-  'apexmind-ai': '/project-logos/apexmind-ai.png',
+  'apexmind': '/project-logos/apexmind.png',
   'outpass-system': '/project-logos/outpass-system.svg',
   'free-api-hub': '/project-logos/free-api-hub.png',
   'sonikoma': '/project-logos/sonikoma.png',
@@ -25,6 +25,7 @@ export const PROJECT_LOGOS: Record<string, string> = {
   'personal-email-assistant': '/project-logos/personal-email-assistant.svg',
   'daily-standup-generator': '/project-logos/daily-standup-generator.svg',
   'github-monitoring': '/project-logos/github-monitoring.svg',
+  'televault': '/project-logos/televault.svg',
   'devportal': '/favicon.svg',
 };
 
@@ -39,8 +40,8 @@ export interface ProjectBrandInfo {
 }
 
 export const PROJECT_BRAND_MAP: Record<string, ProjectBrandInfo> = {
-  'apexmind-ai': {
-    name: 'ApexMind Studio AI',
+  'apexmind': {
+    name: 'ApexMind',
     shortName: 'ApexMind',
     icon: '🧠',
     themeColor: '#a855f7',
@@ -174,6 +175,15 @@ export const PROJECT_BRAND_MAP: Record<string, ProjectBrandInfo> = {
     tag: 'Live GitHub Monitor',
     primaryCapability: 'Real-Time WS Feed, OSINT & Secret Pattern Alerts',
   },
+  'televault': {
+    name: 'TeleVault',
+    shortName: 'TeleVault',
+    icon: '📥',
+    themeColor: '#0ea5e9',
+    accentBg: 'rgba(14, 165, 233, 0.12)',
+    tag: 'Telegram Media Vault',
+    primaryCapability: 'MTProto Bulk Video Downloader, MV3 Extension & Desktop App',
+  },
   'devportal': {
     name: 'Soul Developer Portal',
     shortName: 'DevPortal',
@@ -208,7 +218,7 @@ export function formatProjectTitle(id: string, fallbackTitle?: string): string {
 }
 
 export const PROJECT_DESCRIPTIONS: Record<string, string> = {
-  'apexmind-ai': 'Automated motivational quote video generation, AI scriptwriting, voiceover synthesis with Gemini, and seamless YouTube publishing.',
+  'apexmind': 'Automated motivational quote video generation, AI scriptwriting, voiceover synthesis with Gemini, and seamless YouTube publishing.',
   'sonikoma': 'AI anime character voiceover synthesis, multi-track timeline editor, and video generation studio powered by Gemini AI.',
   'outpass-system': 'Digital hostel student permission, warden gate pass authorization, and leave approval tracking system.',
   'free-api-hub': 'Curated open developer APIs catalog, mock data endpoints, and interactive REST playground.',
@@ -223,10 +233,11 @@ export const PROJECT_DESCRIPTIONS: Record<string, string> = {
   'personal-email-assistant': 'AI-powered inbox copilot with Gemini drafting, smart triage, and offline heuristic fallback.',
   'daily-standup-generator': 'Automated daily stand-up and sprint planner combining Gemini AI summaries with heuristic task tracking.',
   'github-monitoring': '24/7 live GitHub repository monitor with deterministic scoring, WebSocket story feed, OSINT profile tracking, and pattern-only secret alerting.',
+  'televault': 'Bulk Telegram chat and channel video archiver featuring a Telethon MTProto Python CLI, FastAPI + React 19 dashboard, hybrid Chromium MV3 browser extension, and Electron Windows .exe app.',
 };
 
 export const PROJECT_TAGS: Record<string, string[]> = {
-  'apexmind-ai': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'Gemini AI'],
+  'apexmind': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'Gemini AI'],
   'sonikoma': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'Voice AI'],
   'outpass-system': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'SQLite'],
   'free-api-hub': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'REST APIs'],
@@ -241,10 +252,11 @@ export const PROJECT_TAGS: Record<string, string[]> = {
   'personal-email-assistant': ['React 19', 'FastAPI', 'Vite', 'Tailwind v4', 'Gemini AI'],
   'daily-standup-generator': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'Gemini AI'],
   'github-monitoring': ['React 19', 'FastAPI', 'Vite 8', 'Tailwind v4', 'WebSocket'],
+  'televault': ['React 19', 'FastAPI', 'Telethon', 'MV3 Extension', 'Electron'],
 };
 
 export const PROJECT_FEATURES_MAP: Record<string, string[]> = {
-  'apexmind-ai': [
+  'apexmind': [
     'Automated motivational quote script generation powered by Google Gemini AI',
     'High-fidelity voiceover synthesis via Gemini Text-to-Speech audio engine',
     'Media asset catalog with background music and cinematic video clips',
@@ -309,5 +321,12 @@ export const PROJECT_FEATURES_MAP: Record<string, string[]> = {
     'Spatial room & floor valuation tracking with garage fleet service history',
     'Preventive maintenance scheduling, vendor directory, and emergency utility shutoff coordinates',
     'High-performance SQLite WAL persistence across 40+ household API endpoints',
+  ],
+  'televault': [
+    'Shared Telethon MTProto core with 512 KiB aligned .part resume and FloodWait backoff',
+    'Standalone Python CLI (cli/televault.py) with QR/Phone auth, dry-run scan, and JSON manifest export',
+    'FastAPI + SQLite WAL backend (:8013) with real-time WebSocket queue telemetry and deduplication ledger',
+    'Hybrid Chromium MV3 browser extension for web.telegram.org (/k/ and /a/) with direct download & Python bridge',
+    'Packaged Windows Portable & NSIS Desktop .exe (Electron) with native folder picker and Explorer reveal',
   ],
 };

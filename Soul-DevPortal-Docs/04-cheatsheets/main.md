@@ -25,7 +25,7 @@
 
 | Command | Target Application | Client Port | Server Port | Direct Repository Link |
 | :--- | :--- | :---: | :---: | :--- |
-| `npm run dev:apexmind` | ApexMind Studio AI | `:5173` | `:8000` | [apexmind-ai](https://github.com/dheena017/apexmind-ai) |
+| `npm run dev:apexmind` | ApexMind | `:5173` | `:8000` | [apexmind-ai](https://github.com/dheena017/apexmind-ai) |
 | `npm run dev:outpass` | Outpass Management System | `:5174` | `:8001` | [outpass-system](https://github.com/dheena017/outpass-system) |
 | `npm run dev:free-api` | Free API Hub | `:5175` | `:8002` | [free-api-hub](https://github.com/dheena017/free-api-hub) |
 | `npm run dev:sonikoma` | Sonikoma AI Studio | `:5176` | `:8006` | [Sonikoma](https://github.com/dheena017/Sonikoma) |
@@ -60,7 +60,7 @@ When working without npm scripts, execute the direct commands below:
 
 | Project Name | Direct Client Command | Direct Server Command | Build Command | Typecheck Command |
 | :--- | :--- | :--- | :--- | :--- |
-| **`apexmind-ai`** | `npx vite client --port 5173` | `python -m uvicorn server.main:app --port 8000 --reload` | `npm run build` | `npm run typecheck` |
+| **`apexmind`** | `npx vite client --port 5173` | `python -m uvicorn server.main:app --port 8000 --reload` | `npm run build` | `npm run typecheck` |
 | **`outpass-system`** | `npx vite client --port 5174` | `python -m uvicorn server.main:app --port 8001 --reload` | `npm run build` | `npm run typecheck` |
 | **`free-api-hub`** | `npx vite client --port 5175` | `python -m uvicorn server.main:app --port 8002 --reload` | `npm run build` | `npm run typecheck` |
 | **`globalpulse-ai`** | `npx vite client --port 5179` | `python -m uvicorn server.main:app --port 8003 --reload` | `npm run build` | `npm run typecheck` |

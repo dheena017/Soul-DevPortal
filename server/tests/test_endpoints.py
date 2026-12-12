@@ -37,14 +37,14 @@ all_endpoints = [
     # Projects
     ("GET", "/api/projects/navigation"),
     ("GET", "/api/projects/list-all"),
-    ("GET", "/api/projects/apexmind-ai/health"),
-    ("GET", "/api/projects/details/apexmind-ai/overview"),
-    ("GET", "/api/projects/details/apexmind-ai/api"),
-    ("GET", "/api/projects/details/apexmind-ai/database"),
-    ("GET", "/api/projects/details/apexmind-ai/env"),
-    ("GET", "/api/projects/details/apexmind-ai/scripts"),
-    ("GET", "/api/projects/details/apexmind-ai/files"),
-    ("GET", "/api/projects/details/apexmind-ai/readme"),
+    ("GET", "/api/projects/apexmind/health"),
+    ("GET", "/api/projects/details/apexmind/overview"),
+    ("GET", "/api/projects/details/apexmind/api"),
+    ("GET", "/api/projects/details/apexmind/database"),
+    ("GET", "/api/projects/details/apexmind/env"),
+    ("GET", "/api/projects/details/apexmind/scripts"),
+    ("GET", "/api/projects/details/apexmind/files"),
+    ("GET", "/api/projects/details/apexmind/readme"),
     
     # Packages
     ("GET", "/api/packages/navigation"),

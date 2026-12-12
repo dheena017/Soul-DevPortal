@@ -41,7 +41,7 @@ When executing multi-service commands (`dev`, `build`, `lint`), developers must 
 ---
 
 ### 2. Strict Port Isolation during Isolated Micro-App Runs
-When working on an isolated child project (e.g. `Soul-DevPortal-Projects/apexmind-ai`), invoke the standard scripts:
+When working on an isolated child project (e.g. `Soul-DevPortal-Projects/apexmind`), invoke the standard scripts:
 - **Frontend**: `npm run dev:client` (binds strictly to assigned port, e.g. `5173`).
 - **Backend**: `npm run dev:server` (binds strictly to assigned port, e.g. `8000`).
 - **Invariant**: Never alter ports manually in code or command line without updating `projects.json`.

@@ -27,7 +27,7 @@ CLR_CYAN = "\033[96m"
 CLR_WHITE = "\033[97m"
 
 PROJECTS = [
-    ("apexmind-ai", "ApexMind Studio AI", 5173, 8000),
+    ("apexmind", "ApexMind", 5173, 8000),
     ("outpass-system", "Outpass Management System", 5174, 8001),
     ("free-api-hub", "Free API Hub", 5175, 8002),
     ("sonikoma", "Sonikoma AI Studio", 5176, 8006),

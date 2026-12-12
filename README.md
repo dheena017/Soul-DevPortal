@@ -103,7 +103,7 @@ graph TD
     end
 
     subgraph MicroApps["🚀 Connected Micro-Apps (projects/*)"]
-        Apex["apexmind-ai (5173 / 8000)"]
+        Apex["apexmind (5173 / 8000)"]
         Outpass["outpass-system (5174 / 8001)"]
         FreeAPI["free-api-hub (5175 / 8002)"]
         Sonikoma["sonikoma (5176 / 8006)"]
@@ -139,7 +139,7 @@ All 8 workspace projects have **strictly assigned, non-overlapping ports** to en
 
 | Project | Frontend Port | Backend Port | Frontend Stack | Backend Stack | Database / Storage | Status |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| **`apexmind-ai`** | **`5173`** | **`8000`** | React 19 + Vite 8 + Tailwind v4 | Python FastAPI + Uvicorn | Local Media Store | Active |
+| **`apexmind`** | **`5173`** | **`8000`** | React 19 + Vite 8 + Tailwind v4 | Python FastAPI + Uvicorn | Local Media Store | Active |
 | **`outpass-system`** | **`5174`** | **`8001`** | React 18 + Vite + Capacitor 8 | Python FastAPI + Uvicorn | SQLite + SQLAlchemy | Active |
 | **`free-api-hub`** | **`5175`** | **`8002`** | React 18 + Vite + Tailwind CSS | Python FastAPI + Uvicorn | JSON Flat Store | Active |
 | **`sonikoma`** | **`5176`** | **`8006`** | React 19 + Vite 8 + Tailwind v4 | Python FastAPI + Uvicorn | SQLite / Supabase PostgreSQL | Active |
@@ -245,7 +245,7 @@ Soul-DevPortal/
 │   └── config/                                # Central design tokens & tool presets
 │
 ├── Soul-DevPortal-Projects/                   # 8 Distinct Monorepo Micro-Applications
-│   ├── apexmind-ai/                           # React 19 + FastAPI (5173 / 8000)
+│   ├── apexmind/                              # React 19 + FastAPI (5173 / 8000)
 │   ├── outpass-system/                        # React 18 + FastAPI (5174 / 8001)
 │   ├── free-api-hub/                          # React 18 + FastAPI (5175 / 8002)
 │   ├── sonikoma/                              # React 19 + FastAPI (5176 / 8006)
@@ -280,7 +280,7 @@ Soul-DevPortal/
 │       └── workspace_runner/                  # Process supervisor & port resolver
 │
 ├── projects/                                  # 8 Monorepo Applications
-│   ├── apexmind-ai/                           # Port 5173 / 8000
+│   ├── apexmind/                              # Port 5173 / 8000
 │   ├── college-management-system/             # Port 5178 / 8005
 │   ├── free-api-hub/                          # Port 5175 / 8002
 │   ├── globalpulse-ai/                        # Port 5179 / 8003

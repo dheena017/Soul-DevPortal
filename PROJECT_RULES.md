@@ -159,7 +159,7 @@ All projects have **guaranteed unique, non-overlapping ports**.
 
 | Project Name | Client Port | Client Stack | Server Port | Server Stack | Dedicated SQLite Database |
 | :--- | :---: | :--- | :---: | :--- | :--- |
-| **`apexmind-ai`** | **`5173`** | React 19 + Vite 8 + Tailwind v4 | **`8000`** | Python FastAPI + Uvicorn | `server/data/apexmind.db` |
+| **`apexmind`** | **`5173`** | React 19 + Vite 8 + Tailwind v4 | **`8000`** | Python FastAPI + Uvicorn | `server/data/apexmind.db` |
 | **`outpass-system`** | **`5174`** | React 19 + Vite 8 + Tailwind v4 | **`8001`** | Python FastAPI + Uvicorn | `server/data/outpass.db` |
 | **`free-api-hub`** | **`5175`** | React 19 + Vite 8 + Tailwind v4 | **`8002`** | Python FastAPI + Uvicorn | `server/data/free_api_hub.db` |
 | **`sonikoma`** | **`5176`** | React 19 + Vite 8 + Tailwind v4 | **`8006`** | Python FastAPI + Uvicorn | `server/data/sonikoma.db` |
@@ -204,7 +204,7 @@ Developers running processes directly without npm wrappers must follow the singl
 
 | Project | Client Direct CLI Command | Server Direct CLI Command | Build Command | Typecheck Command | Test / Verification Command | Preview Command |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`apexmind-ai`** | `npx vite client --port 5173` | `python -m uvicorn server.app.factory:create_app --factory --port 8000 --reload` | `npm run build` (`vite build client`) | `npm run typecheck` (`tsc --noEmit`) | `npm run test` (`node --test`) | `npm run preview` (`:5173`) |
+| **`apexmind`** | `npx vite client --port 5173` | `python -m uvicorn server.app.factory:create_app --factory --port 8000 --reload` | `npm run build` (`vite build client`) | `npm run typecheck` (`tsc --noEmit`) | `npm run test` (`node --test`) | `npm run preview` (`:5173`) |
 | **`outpass-system`** | `npx vite frontend --port 5174` | `python -m uvicorn backend.main:app --port 8001 --reload` | `npm run build` (`vite build frontend`) | `npm run typecheck` (`tsc --noEmit`) | `npm run test` (offline suite) | `npm run preview` (`:5174`) |
 | **`free-api-hub`** | `npx vite frontend --port 5175` | `python -m uvicorn backend.main:app --port 8002 --reload` | `npm run build` (`vite build frontend`) | `npm run typecheck` (`tsc --noEmit`) | `npm run test` (`pytest -m offline`) | `npm run preview` (`:5175`) |
 | **`sonikoma`** | `npx vite frontend --port 5176` | `python -m uvicorn backend.main:app --port 8006 --reload` | `npm run build` (`vite build frontend`) | `npm run typecheck` (`tsc --noEmit`) | `npm run test` (`playwright test`) | `npm run preview` (`:5176`) |
@@ -262,7 +262,7 @@ Soul-DevPortal-Packages/
 
 | Project | Consumes `@workspace/config` | Consumes `@workspace/logger` | Consumes `@workspace/runner` |
 | :--- | :---: | :---: | :---: |
-| **`apexmind-ai`** | ✅ `tsconfig.json` + `package.json` | ✅ `client/src/main.tsx` + `scripts/` | ✅ `scripts/run-*.py` |
+| **`apexmind`** | ✅ `tsconfig.json` + `package.json` | ✅ `client/src/main.tsx` + `scripts/` | ✅ `scripts/run-*.py` |
 | **`outpass-system`** | ✅ `client/tsconfig.json` + `package.json` | ✅ `client/src/main.tsx` + `scripts/` | ✅ `scripts/run-*.py` |
 | **`free-api-hub`** | ✅ `frontend/tsconfig.json` + `package.json` | ✅ `frontend/src/main.tsx` + `scripts/` | ✅ `scripts/run-*.py` |
 | **`sonikoma`** | ✅ `frontend/tsconfig.json` + `package.json` | ✅ `frontend/src/main.tsx` + `scripts/` | ✅ `scripts/run-*.py` |

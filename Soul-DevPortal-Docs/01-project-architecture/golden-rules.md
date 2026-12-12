@@ -468,7 +468,7 @@ All successful and erroneous responses must adhere to the standard envelope form
 ```json
 {
   "status": "healthy",
-  "app": "apexmind-ai",
+  "app": "apexmind",
   "timestamp": "2026-11-24T12:00:00.000Z",
   "uptime_seconds": 1840,
   "db_connected": true
@@ -756,7 +756,7 @@ class AppSettings(BaseSettings):
 
 | Project ID | Title | Frontend Port | Backend Port | Database File |
 | --- | --- | --- | --- | --- |
-| `apexmind-ai` | ApexMind Studio AI | `:5173` | `:8000` | `apexmind.db` |
+| `apexmind` | ApexMind | `:5173` | `:8000` | `apexmind.db` |
 | `outpass-system` | Outpass Management System | `:5174` | `:8001` | `outpass.db` |
 | `free-api-hub` | Free API Hub | `:5175` | `:8002` | `free_api_hub.db` |
 | `globalpulse-ai` | GlobalPulse AI | `:5179` | `:8003` | `globalpulse.db` |

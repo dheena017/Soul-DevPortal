@@ -13,7 +13,7 @@ The Soul Monorepo enforces a strict mathematical port partitioning topology to g
 ```mermaid
 graph LR
     subgraph ClientBlock["Client Services Block (:5173 - :5181)"]
-        C1["5173: apexmind-ai"]
+        C1["5173: apexmind"]
         C2["5174: outpass-system"]
         C3["5175: free-api-hub"]
         C4["5176: sonikoma"]
@@ -25,7 +25,7 @@ graph LR
     end
 
     subgraph ServerBlock["Server REST APIs Block (:8000 - :8008)"]
-        S1["8000: apexmind-ai (FastAPI)"]
+        S1["8000: apexmind (FastAPI)"]
         S2["8001: outpass-system (FastAPI)"]
         S3["8002: free-api-hub (FastAPI)"]
         S4["8006: sonikoma (FastAPI)"]
@@ -67,7 +67,7 @@ Every project has an assigned, immutable client and server port pair declared in
 
 | Project ID | Title | Client Port | Server Port |
 | :--- | :--- | :---: | :---: |
-| `apexmind-ai` | ApexMind Studio AI | `:5173` | `:8000` |
+| `apexmind` | ApexMind | `:5173` | `:8000` |
 | `outpass-system` | Outpass Management System | `:5174` | `:8001` |
 | `free-api-hub` | Free API Hub | `:5175` | `:8002` |
 | `globalpulse-ai` | GlobalPulse AI | `:5179` | `:8003` |

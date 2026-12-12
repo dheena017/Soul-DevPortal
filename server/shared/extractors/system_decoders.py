@@ -273,7 +273,7 @@ COMMON_PORT_SERVICES: Dict[int, str] = {
     6880: "Proxy Control",
     7680: "Delivery Optimization",
     8000: "Python FastAPI",
-    8005: "ApexMind AI API",
+    8005: "ApexMind API",
     8006: "Sonikoma AI API",
     8007: "Outpass API",
     8008: "Soul-DevPortal API",

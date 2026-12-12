@@ -60,10 +60,10 @@ export const WORKSPACE_SCRIPTS_REGISTRY: ScriptDefinition[] = [
   {
     id: 'dev:apexmind',
     name: 'npm run dev:apexmind',
-    command: 'python Soul-DevPortal-Packages/runner/bin/run-dev.py --project apexmind-ai --kill-port',
-    description: 'Launches ApexMind Studio AI frontend on port :5173 and FastAPI backend on port :8000.',
+    command: 'python Soul-DevPortal-Packages/runner/bin/run-dev.py --project apexmind --kill-port',
+    description: 'Launches ApexMind frontend on port :5173 and FastAPI backend on port :8000.',
     category: 'apps',
-    badge: 'APEXMIND AI',
+    badge: 'APEXMIND',
     badgeClass: 'badge-app',
     ports: ':5173 / :8000',
     isCanonical: true,

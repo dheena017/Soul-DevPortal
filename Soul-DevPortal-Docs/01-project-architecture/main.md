@@ -32,7 +32,7 @@ The Soul Monorepo organizes all assets into three clear top-level domains:
  │  │   └── workspace-runner/   (@workspace/runner)                            │
  │  │                                                                          │
  │  ├── Soul-DevPortal-Projects/                                               │
- │  │   ├── apexmind-ai/                 (:5173 / :8000)                       │
+ │  │   ├── apexmind/                    (:5173 / :8000)                       │
  │  │   ├── outpass-system/              (:5174 / :8001)                       │
  │  │   ├── free-api-hub/                (:5175 / :8002)                       │
  │  │   ├── sonikoma/                    (:5176 / :8006)                       │
@@ -61,7 +61,7 @@ graph TD
     end
 
     subgraph Projects["Autonomous Micro-Applications (Soul-DevPortal-Projects/)"]
-        P1["apexmind-ai (:5173 / :8000)"]
+        P1["apexmind (:5173 / :8000)"]
         P2["outpass-system (:5174 / :8001)"]
         P3["free-api-hub (:5175 / :8002)"]
         P4["globalpulse-ai (:5179 / :8003)"]
@@ -250,7 +250,7 @@ To eliminate tooling fragmentation, maximize developer velocity, and ensure inst
 
 | Application | Client Framework | Server Framework | Persistence | AI Capabilities |
 | --- | --- | --- | --- | --- |
-| **apexmind-ai** | React 19 + Vite 8 + Tailwind 4 (:5173) | FastAPI + Uvicorn (:8000) | SQLite WAL (`apexmind.db`) | Gemini 2.5 Flash + TTS |
+| **apexmind** | React 19 + Vite 8 + Tailwind 4 (:5173) | FastAPI + Uvicorn (:8000) | SQLite WAL (`apexmind.db`) | Gemini 2.5 Flash + TTS |
 | **outpass-system** | React 19 + Vite 8 + Tailwind 4 (:5174) | FastAPI + Uvicorn (:8001) | SQLite WAL (`outpass.db`) | N/A |
 | **free-api-hub** | React 19 + Vite 8 + Tailwind 4 (:5175) | FastAPI + Uvicorn (:8002) | SQLite WAL (`free_api_hub.db`) | Dynamic Mock Engine |
 | **sonikoma** | React 19 + Vite 8 + Tailwind 4 (:5176) | FastAPI + Uvicorn (:8006) | SQLite WAL (`sonikoma.db`) | Gemini Video & Voice |
@@ -834,7 +834,7 @@ async def health_check():
 
 ### 5.5 Streaming & WebSocket Architecture
 
-For AI streaming (e.g. Gemini narrative synthesis in `apexmind-ai` and `globalpulse-ai`), use Server-Sent Events (SSE) or WebSockets under `/api/ws/`:
+For AI streaming (e.g. Gemini narrative synthesis in `apexmind` and `globalpulse-ai`), use Server-Sent Events (SSE) or WebSockets under `/api/ws/`:
 
 ```python
 from fastapi import WebSocket, WebSocketDisconnect
@@ -1003,7 +1003,7 @@ def bootstrap_database(conn: sqlite3.Connection) -> None:
 
 | Project Name | Database File Path | Primary Entities |
 | --- | --- | --- |
-| `apexmind-ai` | `server/data/apexmind.db` | Prompts, Audio Sessions, Transcripts |
+| `apexmind` | `server/data/apexmind.db` | Prompts, Audio Sessions, Transcripts |
 | `outpass-system` | `server/data/outpass.db` | Outpass Requests, Approvals, Students, Wardens |
 | `free-api-hub` | `server/data/free_api_hub.db` | Mock Endpoints, Route Definitions, Schemas |
 | `sonikoma` | `server/data/sonikoma.db` | Video Projects, Voice Syntheses, Timeline Clips |
@@ -1379,7 +1379,7 @@ The Soul Monorepo enforces a strict boundary between public frontend variables a
  │  Client-Exposed Variables (Vite Bundled)    │  Server-Only Private Secrets  │
  │  (Visible in Browser Sources!)              │  (Restricted to Python Runtime│
  │                                             │                               │
- │  VITE_APP_TITLE="ApexMind AI"               │  SERVER_PORT=8000             │
+ │  VITE_APP_TITLE="ApexMind"                  │  SERVER_PORT=8000             │
  │  VITE_API_BASE_URL="/api"                   │  AI_GEMINI_API_KEY="AIzaSy..."│
  │  VITE_ENABLE_ANALYTICS="false"              │  AUTH_JWT_SECRET="c8f1b2..."  │
  │                                             │  DB_BUSY_TIMEOUT=5000         │
@@ -1492,7 +1492,7 @@ Rather than maintaining fragmented template files, all project-specific environm
 
 | Project Name | Required Environment Variables | Default / Fallback Values | Description |
 | --- | --- | --- | --- |
-| **apexmind-ai** | `AI_GEMINI_API_KEY`<br>`AI_MODEL_NAME`<br>`TTS_ENGINE` | `AI_MODEL_NAME=gemini-2.5-flash`<br>`TTS_ENGINE=edge-tts` | Audio speech generation and Google Gemini API keys |
+| **apexmind** | `AI_GEMINI_API_KEY`<br>`AI_MODEL_NAME`<br>`TTS_ENGINE` | `AI_MODEL_NAME=gemini-2.5-flash`<br>`TTS_ENGINE=edge-tts` | Audio speech generation and Google Gemini API keys |
 | **outpass-system** | `AUTH_JWT_SECRET`<br>`AUTH_EXPIRE_MINUTES` | `AUTH_EXPIRE_MINUTES=1440` | Student outpass approval token signing secret |
 | **free-api-hub** | `MAX_MOCK_ROUTES`<br>`MOCK_DELAY_MS` | `MAX_MOCK_ROUTES=500`<br>`MOCK_DELAY_MS=0` | Dynamic API prototyping and mock latency throttling |
 | **sonikoma** | `AI_GEMINI_API_KEY`<br>`VIDEO_TEMP_DIR` | `VIDEO_TEMP_DIR=server/data/media` | Video synthesis and script generation models |
