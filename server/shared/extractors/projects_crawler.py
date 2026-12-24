@@ -9,56 +9,104 @@ from concurrent.futures import ThreadPoolExecutor
 import os
 import socket
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, Iterable, List, Set
+
+import psutil
 
 from shared.extractors.manifest_reader import read_json_manifest
 from shared.extractors.fastapi_inspector import inspect_fastapi_routers
 from shared.extractors.packages_crawler import _get_path_meta
 from shared.paths import WORKSPACE_ROOT
+from shared.project_registry import PORTAL_ID, discover_projects
 
 
 def is_port_live(port: int, host: str = "127.0.0.1", timeout: float = 0.15) -> bool:
-    """Performs non-blocking TCP socket connect to probe port health."""
+    """Checks whether something listens on a port. Vite often binds only to IPv6 localhost, so try both."""
     if not port or port <= 0:
         return False
+    for family, address in ((socket.AF_INET, host), (socket.AF_INET6, "::1")):
+        try:
+            with socket.socket(family, socket.SOCK_STREAM) as s:
+                s.settimeout(timeout)
+                if s.connect_ex((address, port)) == 0:
+                    return True
+        except OSError:
+            continue
+    return False
+
+
+def live_ports(ports: Iterable[int]) -> Set[int]:
+    """
+    Returns which of the ports have a listener on this computer.
+    Reads the system's socket table once; on Windows, connecting to a closed port takes far longer.
+    """
+    wanted = {int(p) for p in ports if p and p > 0}
+    if not wanted:
+        return set()
     try:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            s.settimeout(timeout)
-            return s.connect_ex((host, port)) == 0
-    except Exception:
-        return False
+        local = ("127.", "0.0.0.0", "::")  # "::" also covers "::1"
+        return {
+            c.laddr.port
+            for c in psutil.net_connections(kind="tcp")
+            if c.status == psutil.CONN_LISTEN and c.laddr.port in wanted and c.laddr.ip.startswith(local)
+        }
+    except (psutil.Error, OSError):  # some systems need extra rights for the table
+        ordered = sorted(wanted)
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            return {port for port, live in zip(ordered, pool.map(is_port_live, ordered)) if live}
 
 
-def _crawl_single_project(proj_dir: Path, idx: int, registry: Dict[str, Any]) -> Dict[str, Any]:
-    pid = proj_dir.name
-    spec = registry.get(pid, {})
+_BRAND_KEYS = {
+    "name": "name",
+    "short_name": "shortName",
+    "icon": "icon",
+    "theme_color": "themeColor",
+    "accent_bg": "accentBg",
+    "tag": "tag",
+    "primary_capability": "primaryCapability",
+}
+
+
+def _project_logo(pid: str, spec: Dict[str, Any]) -> str:
+    """The logo named in projects.json, else public/project-logos/<id>.png or .svg, else none."""
+    if spec.get("logo"):
+        return str(spec["logo"])
+    for ext in ("png", "svg"):
+        if (WORKSPACE_ROOT / "public" / "project-logos" / f"{pid}.{ext}").is_file():
+            return f"/project-logos/{pid}.{ext}"
+    return ""
+
+
+def _registry_display(spec: Dict[str, Any]) -> Dict[str, Any]:
+    """How the portal shows a project, from its projects.json entry: tags and brand (name, icon, colours)."""
+    brand = spec.get("brand") or {}
+    return {
+        "tags": list(spec.get("tags") or []),
+        "brand": {out: brand[key] for key, out in _BRAND_KEYS.items() if brand.get(key)} or None,
+    }
+
+
+def _crawl_single_project(pid: str, proj_dir: Path, spec: Dict[str, Any]) -> Dict[str, Any]:
     meta = read_json_manifest(proj_dir / "metadata.json")
     pkg = read_json_manifest(proj_dir / "package.json")
 
-    fe_port = spec["frontend_port"] if "frontend_port" in spec else (5173 + idx)
+    # Unregistered folders get no port: a guessed one could belong to another app
+    fe_port = spec.get("frontend_port")
     has_server_dir = (proj_dir / "server").is_dir()
-    be_port = spec["backend_port"] if "backend_port" in spec else ((8000 + idx) if has_server_dir else None)
+    be_port = spec.get("backend_port")
 
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        fe_future = pool.submit(is_port_live, fe_port)
-        be_future = pool.submit(is_port_live, be_port) if be_port else None
-        fe_live = fe_future.result()
-        be_live = be_future.result() if be_future else False
+    live = live_ports([fe_port or 0, be_port or 0])
+    fe_live = fe_port in live
+    be_live = be_port in live
 
     title = spec.get("title") or meta.get("name") or pid.replace("-", " ").title()
     description = meta.get("description") or spec.get("description", "")
     framework = spec.get("framework") or "React 19 + Vite 8 + Tailwind CSS v4"
-    db_info = spec.get("db_info") or (f"SQLite (server/data/{pid}.db)" if has_server_dir else "Client-Only SPA")
+    db_info = spec.get("db_info") or ("SQLite" if has_server_dir else "Browser storage")
     ai_engine = meta.get("aiEngine") or spec.get("ai_engine") or "N/A"
     version = pkg.get("version") or meta.get("version") or "0.0.0"
 
-    logo = ""
-    png_logo = WORKSPACE_ROOT / "public" / "project-logos" / f"{pid}.png"
-    svg_logo = WORKSPACE_ROOT / "public" / "project-logos" / f"{pid}.svg"
-    if png_logo.is_file():
-        logo = f"/project-logos/{pid}.png"
-    elif svg_logo.is_file():
-        logo = f"/project-logos/{pid}.svg"
+    logo = _project_logo(pid, spec)
 
     # Discover file tree for structure exploration with proper trailing slashes for directories
     file_tree = []
@@ -100,6 +148,8 @@ def _crawl_single_project(proj_dir: Path, idx: int, registry: Dict[str, Any]) ->
     return {
         "id": pid,
         "slug": pid,
+        "kind": spec.get("kind", "app"),
+        "relativePath": proj_dir.relative_to(WORKSPACE_ROOT).as_posix(),
         "name": title,
         "title": title,
         "version": version,
@@ -108,10 +158,11 @@ def _crawl_single_project(proj_dir: Path, idx: int, registry: Dict[str, Any]) ->
         "frontendPort": fe_port,
         "backendPort": be_port,
         "framework": framework,
-        "serverStack": spec.get("server_stack", "Python FastAPI + Uvicorn"),
+        "serverStack": spec.get("server_stack") or ("Python FastAPI + Uvicorn" if has_server_dir else "None (client only)"),
         "dbInfo": db_info,
         "aiEngine": ai_engine,
-        "features": meta.get("features", []),
+        "features": meta.get("features") or spec.get("features", []),
+        **_registry_display(spec),
         "apiEndpoints": api_endpoints,
         "rawEndpoints": ast_endpoints,
         "configuration": meta.get("configuration", []),
@@ -135,34 +186,24 @@ def _crawl_single_project(proj_dir: Path, idx: int, registry: Dict[str, Any]) ->
 def _synthesize_from_registry(registry: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Synthesizes project entries from projects.json when source repos aren't checked out locally."""
     entries: List[Dict[str, Any]] = []
-    specs = list(registry.items())
-    ports: List[int] = []
-    for idx, (_pid, spec) in enumerate(specs):
-        ports.append(int(spec.get("frontend_port") or (5173 + idx)))
-        ports.append(int(spec.get("backend_port") or (8000 + idx)))
+    specs = [(pid, spec) for pid, spec in registry.items() if pid != PORTAL_ID]
+    live = live_ports(spec.get(key) or 0 for _pid, spec in specs for key in ("frontend_port", "backend_port"))
 
-    with ThreadPoolExecutor(max_workers=min(12, max(1, len(ports)))) as pool:
-        live_flags = list(pool.map(is_port_live, ports))
-
-    for idx, (pid, spec) in enumerate(specs):
-        fe_port = ports[idx * 2]
-        be_port = ports[idx * 2 + 1]
-        fe_live = live_flags[idx * 2]
-        be_live = live_flags[idx * 2 + 1]
+    for pid, spec in specs:
+        # An app without a port really has none; a guessed one could belong to another app
+        fe_port = spec.get("frontend_port")
+        be_port = spec.get("backend_port")
+        fe_live = fe_port in live
+        be_live = be_port in live
         title = spec.get("title") or pid.replace("-", " ").title()
-        logo = ""
-        png_logo = WORKSPACE_ROOT / "public" / "project-logos" / f"{pid}.png"
-        svg_logo = WORKSPACE_ROOT / "public" / "project-logos" / f"{pid}.svg"
-        if png_logo.is_file():
-            logo = f"/project-logos/{pid}.png"
-        elif svg_logo.is_file():
-            logo = f"/project-logos/{pid}.svg"
+        logo = _project_logo(pid, spec)
 
         fe_cmd = " ".join(spec.get("frontend_cmd", [])) if isinstance(spec.get("frontend_cmd"), list) else str(spec.get("frontend_cmd") or "")
         be_cmd = " ".join(spec.get("backend_cmd", [])) if isinstance(spec.get("backend_cmd"), list) else str(spec.get("backend_cmd") or "")
         entries.append({
             "id": pid,
             "slug": pid,
+            "kind": spec.get("kind", "app"),
             "name": title,
             "title": title,
             "version": "1.0.0",
@@ -171,10 +212,11 @@ def _synthesize_from_registry(registry: Dict[str, Any]) -> List[Dict[str, Any]]:
             "frontendPort": fe_port,
             "backendPort": be_port,
             "framework": spec.get("framework") or "React 19 + Vite 8 + Tailwind CSS v4",
-            "serverStack": spec.get("server_stack", "Python FastAPI + Uvicorn"),
-            "dbInfo": spec.get("db_info") or f"SQLite (server/data/{pid}.db)",
+            "serverStack": spec.get("server_stack") or ("Python FastAPI + Uvicorn" if be_port else "None (client only)"),
+            "dbInfo": spec.get("db_info") or ("SQLite" if be_port else "Browser storage"),
             "aiEngine": spec.get("ai_engine") or "N/A",
-            "features": [],
+            "features": spec.get("features", []),
+            **_registry_display(spec),
             "apiEndpoints": [],
             "rawEndpoints": [],
             "configuration": [],
@@ -204,17 +246,13 @@ def crawl_projects(projects_root: Path, registry: Dict[str, Any]) -> List[Dict[s
     if not projects_root.is_dir():
         return _synthesize_from_registry(registry) if registry else []
 
-    project_dirs = [
-        proj_dir
-        for proj_dir in sorted(projects_root.iterdir())
-        if proj_dir.is_dir() and not proj_dir.name.startswith(".") and not proj_dir.name.startswith("__")
-    ]
-    if not project_dirs:
+    projects = discover_projects(registry, projects_root)
+    if not projects:
         return _synthesize_from_registry(registry) if registry else []
 
-    with ThreadPoolExecutor(max_workers=min(8, len(project_dirs))) as pool:
+    with ThreadPoolExecutor(max_workers=min(8, len(projects))) as pool:
         futures = [
-            pool.submit(_crawl_single_project, proj_dir, idx, registry)
-            for idx, proj_dir in enumerate(project_dirs)
+            pool.submit(_crawl_single_project, pid, proj_dir, spec)
+            for pid, proj_dir, spec in projects
         ]
         return [fut.result() for fut in futures]

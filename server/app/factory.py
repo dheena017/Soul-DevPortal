@@ -10,11 +10,12 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, APIRouter
+from fastapi import APIRouter, Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from shared.paths import PACKAGES_ROOT
 from shared.config import PORT, APP_VERSION, SERVICE_NAME
+from shared.security import LOCAL_ORIGIN_REGEX, require_local
 
 # Ensure shared packages can be imported
 if str(PACKAGES_ROOT) not in sys.path:
@@ -28,24 +29,36 @@ from features.packages.router import router as packages_router
 from features.docs.router import router as docs_router
 from features.system.router import router as system_router
 from features.workspace_tools.router import router as workspace_tools_router
+from features.drive.router import drive_service, router as drive_router
 from features.terminal.router import router as terminal_router
+from features.laptop.router import router as laptop_router
+from features.github_monitor.router import router as github_router
+from features.media.router import downloads as media_downloads, router as media_router
+from features.api_hub.router import router as api_hub_router
+from features.assistant.router import router as assistant_router
 from features.dashboard.service import DashboardService
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Perform background warm-up scan after HTTP socket bind so :8008 responds immediately
+    # Perform background warm-up scan after HTTP socket bind so the API responds immediately
     import asyncio
     from features.system.sampler import system_sampler
 
     async def _delayed_warmup():
-        await asyncio.sleep(0.25)
-        system_sampler.warm_up_async()
-        svc = DashboardService()
-        await asyncio.to_thread(svc.get_dashboard_overview)
+        try:
+            await asyncio.sleep(0.25)
+            await asyncio.to_thread(DashboardService().get_dashboard_overview, True)
+        finally:
+            # The hardware probes make the project scan several times slower, so they go second
+            system_sampler.allow_probes.set()
+            system_sampler.warm_up_async()
 
-    asyncio.create_task(_delayed_warmup())
+    system_sampler.allow_probes.clear()
+    app.state.warmup = asyncio.create_task(_delayed_warmup())
     yield
+    await media_downloads.shutdown()
+    await drive_service.shutdown()
 
 
 def create_app() -> FastAPI:
@@ -60,7 +73,7 @@ def create_app() -> FastAPI:
     # 1. CORS Middleware
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allow_origin_regex=LOCAL_ORIGIN_REGEX,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -75,13 +88,24 @@ def create_app() -> FastAPI:
 
     # 3. Master /api router
     api_router = APIRouter(prefix="/api")
-    api_router.include_router(dashboard_router)
-    api_router.include_router(portal_router)
-    api_router.include_router(projects_router)
-    api_router.include_router(packages_router)
-    api_router.include_router(docs_router)
-    api_router.include_router(system_router)
-    api_router.include_router(workspace_tools_router)
+    # Notes, tasks, files and system details are private, so only this computer may ask for them
+    for router in (
+        dashboard_router,
+        portal_router,
+        projects_router,
+        packages_router,
+        docs_router,
+        system_router,
+        workspace_tools_router,
+        drive_router,
+        laptop_router,
+        github_router,
+        media_router,
+        api_hub_router,
+        assistant_router,
+    ):
+        api_router.include_router(router, dependencies=[Depends(require_local)])
+    # Guards itself: a refused WebSocket has to be closed, not answered with an HTTP error
     api_router.include_router(terminal_router)
 
     # Global /api/health probe

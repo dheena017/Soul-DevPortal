@@ -5,34 +5,36 @@ Handles projects discovery, navigation tree, socket probes, and granular per-tab
 
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor
 import os
-import threading
-import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from shared.paths import PROJECTS_ROOT, ROOT_PROJECTS_JSON
+from shared.project_registry import discover_projects
+from shared.scan_cache import ScanCache
 from shared.extractors.manifest_reader import read_json_manifest
-from shared.extractors.projects_crawler import crawl_projects, is_port_live
+from shared.extractors.projects_crawler import crawl_projects, is_port_live, live_ports
 from shared.extractors.fastapi_inspector import inspect_fastapi_routers
 from shared.extractors.sqlite_inspector import inspect_sqlite_database
 from shared.extractors.env_inspector import inspect_dual_environment
 from shared.extractors.markdown_parser import parse_markdown_to_blocks
 
 
-_SHARED_CACHE_LOCK = threading.Lock()
-_SHARED_PROJECTS_CACHE: Dict[str, tuple[float, List[Dict[str, Any]]]] = {}
+PROJECT_SCANS = ScanCache("projects")
 
 
 class ProjectService:
-    _CACHE_TTL_SECONDS = 300.0
-
     def __init__(self, projects_root: Path = PROJECTS_ROOT):
         self.projects_root = projects_root
 
     def _get_registry(self) -> Dict[str, Any]:
         return read_json_manifest(ROOT_PROJECTS_JSON)
+
+    def _project_dir(self, project_name: str) -> Path:
+        for pid, folder, _spec in discover_projects(self._get_registry(), self.projects_root):
+            if pid == project_name:
+                return folder
+        return self.projects_root / project_name
 
     def get_navigation(self) -> List[Dict[str, Any]]:
         """Returns the dynamic navigation tree of all projects with their available tabs."""
@@ -51,42 +53,22 @@ class ProjectService:
 
     def get_all_projects(self, force_refresh: bool = False) -> List[Dict[str, Any]]:
         """Returns all consumer projects with shared static AST cache and live TCP port probes."""
-        cache_key = str(self.projects_root.resolve())
-        now = time.monotonic()
-        cached_projects: Optional[List[Dict[str, Any]]] = None
+        projects = PROJECT_SCANS.get(
+            self.projects_root, lambda: crawl_projects(self.projects_root, self._get_registry()), force=force_refresh
+        )
+        live = live_ports(p.get(key) or 0 for p in projects for key in ("frontendPort", "backendPort"))
+        return [
+            {
+                **proj,
+                "frontend": {"port": proj.get("frontendPort"), "isLive": proj.get("frontendPort") in live},
+                "backend": {"port": proj.get("backendPort"), "isLive": proj.get("backendPort") in live},
+            }
+            for proj in projects
+        ]
 
-        with _SHARED_CACHE_LOCK:
-            entry = _SHARED_PROJECTS_CACHE.get(cache_key)
-            if not force_refresh and entry is not None and (now - entry[0]) < self._CACHE_TTL_SECONDS:
-                cached_projects = entry[1]
-
-        if cached_projects is not None:
-            ports: List[int] = []
-            for p in cached_projects:
-                ports.append(p.get("frontendPort") or 0)
-                ports.append(p.get("backendPort") or 0)
-            with ThreadPoolExecutor(max_workers=12) as pool:
-                live_flags = list(pool.map(is_port_live, ports))
-            refreshed: List[Dict[str, Any]] = []
-            for idx, proj in enumerate(cached_projects):
-                fe_live = live_flags[idx * 2]
-                be_live = live_flags[idx * 2 + 1]
-                refreshed.append({
-                    **proj,
-                    "frontend": {"port": proj.get("frontendPort"), "isLive": fe_live},
-                    "backend": {"port": proj.get("backendPort"), "isLive": be_live},
-                })
-            return refreshed
-
-        with _SHARED_CACHE_LOCK:
-            entry = _SHARED_PROJECTS_CACHE.get(cache_key)
-            now = time.monotonic()
-            if not force_refresh and entry is not None and (now - entry[0]) < self._CACHE_TTL_SECONDS:
-                projects = entry[1]
-            else:
-                projects = crawl_projects(self.projects_root, self._get_registry())
-                _SHARED_PROJECTS_CACHE[cache_key] = (time.monotonic(), projects)
-        return projects
+    def get_live_states(self) -> List[Dict[str, Any]]:
+        """Only what changes while the portal is open: which projects exist and which ports answer."""
+        return [{key: p[key] for key in ("id", "frontend", "backend")} for p in self.get_all_projects()]
 
     def get_project_by_id(self, project_name: str) -> Optional[Dict[str, Any]]:
         """Retrieves a single project's top-level metadata."""
@@ -110,7 +92,7 @@ class ProjectService:
 
     def get_tab_content(self, project_name: str, tab: str) -> Dict[str, Any]:
         """Serves specific tab data for a project without hardcoded data."""
-        proj_dir = self.projects_root / project_name
+        proj_dir = self._project_dir(project_name)
         if not proj_dir.is_dir():
             cached_proj = self.get_project_by_id(project_name)
             if not cached_proj:

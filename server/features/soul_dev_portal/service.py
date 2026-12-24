@@ -6,6 +6,7 @@ Serves lifecycle commands from root package.json and server health.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -13,11 +14,31 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from shared.paths import WORKSPACE_ROOT, ROOT_PACKAGE_JSON, DB_PATH
+from shared.paths import DB_PATH, GAMES_ROOT, PROJECTS_ROOT, ROOT_PACKAGE_JSON, ROOT_PROJECTS_JSON, WORKSPACE_ROOT
 from shared.extractors.manifest_reader import read_json_manifest
-from shared.config import PORT, APP_VERSION, SERVICE_NAME
+from shared.config import CLIENT_PORT, PORT, APP_VERSION, SERVICE_NAME, get_repository_url
 
 START_TIME = time.time()
+
+
+def _script_ports(cmd: str, info: Dict[str, Any], registry: Dict[str, Any]) -> Optional[str]:
+    """
+    Ports a script uses, as ":5173 / :8000". Read from projects.json for the app it runs
+    ("--project <id>" in the command, or "app" in its scriptsInfo); else the scriptsInfo "ports" text.
+    """
+    match = re.search(r"--project[ =](\S+)", cmd)
+    app = match.group(1) if match else info.get("app")
+    side = info.get("side") or ("client" if "--client-only" in cmd else "server" if "--server-only" in cmd else None)
+    if app == "devportal":
+        ports = {"client": [CLIENT_PORT], "server": [PORT]}.get(side or "", [CLIENT_PORT, PORT])
+    elif app in registry:
+        spec = registry[app]
+        wanted = {"client": ["frontend_port"], "server": ["backend_port"]}.get(side or "", ["frontend_port", "backend_port"])
+        ports = [spec.get(key) for key in wanted]
+    else:
+        return info.get("ports") or None
+    shown = [f":{port}" for port in ports if port]
+    return " / ".join(shown) or None
 
 
 class SoulDevPortalService:
@@ -26,15 +47,24 @@ class SoulDevPortalService:
         """Reads scripts directly from root package.json."""
         manifest = read_json_manifest(ROOT_PACKAGE_JSON)
         scripts = manifest.get("scripts", {})
+        # What each script is for: "scriptsInfo" next to "scripts" in the same package.json
+        scripts_info = manifest.get("scriptsInfo") or {}
+        registry = read_json_manifest(ROOT_PROJECTS_JSON)
 
         command_list = []
         for name, cmd in scripts.items():
-            category = "apps" if any(p in name for p in ("apexmind", "sonikoma", "outpass", "free-api", "spatial", "college", "globalpulse", "postcraft")) else "orchestration"
+            runs_one_app = any(mark in cmd for mark in ("--project ", f"{PROJECTS_ROOT.name}/", f"{GAMES_ROOT.name}/"))
+            info = scripts_info.get(name) or {}
             command_list.append({
                 "id": name,
                 "name": f"npm run {name}",
                 "command": cmd,
-                "category": category,
+                "category": info.get("category") or ("apps" if runs_one_app else "orchestration"),
+                "description": info.get("description") or "",
+                "badge": info.get("badge") or "",
+                "ports": _script_ports(cmd, info, registry),
+                # Scripts described in scriptsInfo are the ones shown first
+                "isCanonical": bool(info),
             })
 
         return {
@@ -67,6 +97,7 @@ class SoulDevPortalService:
             "version": APP_VERSION,
             "status": "online",
             "port": PORT,
+            "workspaceRoot": str(WORKSPACE_ROOT),
             "docsUrl": "/docs",
             "openapiUrl": "/openapi.json",
             "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -74,8 +105,10 @@ class SoulDevPortalService:
 
     @staticmethod
     def _candidate_release_dirs() -> List[Path]:
-        """Returns unique existing release/ directories to check for Windows executables."""
+        """Returns unique existing electron/release/ directories to check for Windows executables."""
         candidates = [
+            WORKSPACE_ROOT / "electron" / "release",
+            Path(__file__).resolve().parents[3] / "electron" / "release",
             WORKSPACE_ROOT / "release",
             Path(__file__).resolve().parents[3] / "release",
         ]
@@ -121,12 +154,13 @@ class SoulDevPortalService:
         launch_script = cls._resolve_launch_script()
         node_bin = shutil.which("node")
         can_launch = bool(node_bin and launch_script and launch_script.is_file())
+        repository_url = get_repository_url()
         return {
             "available": primary is not None,
             "recommendedVariant": primary["variant"] if primary else None,
             "primaryDownloadUrl": "/api/soul-dev-portal/desktop-download?variant=auto" if primary else None,
             "artifacts": artifacts,
-            "githubReleasesUrl": f"https://github.com/dheena017/Soul-DevPortal/releases/tag/v{APP_VERSION}",
+            "githubReleasesUrl": f"{repository_url}/releases/tag/v{APP_VERSION}" if repository_url else None,
             "buildCommand": "npm run desktop:build",
             "launchCommand": "npm run desktop",
             "shortcutSupported": bool(os.name == "nt" and can_launch),
@@ -203,7 +237,7 @@ class SoulDevPortalService:
             "  $sc.WorkingDirectory = $env:SOUL_WORKDIR; "
             "  if ($env:SOUL_ICON_ICO) { $sc.IconLocation = ($env:SOUL_ICON_ICO + ',0'); } "
             "  $sc.WindowStyle = 7; "
-            "  $sc.Description = 'Soul DevPortal Standalone Desktop App (Embedded UI + Auto FastAPI :8008)'; "
+            "  $sc.Description = 'Soul DevPortal Standalone Desktop App (Embedded UI + Auto FastAPI)'; "
             "  $sc.Save(); "
             "}"
         )
@@ -328,6 +362,101 @@ class SoulDevPortalService:
         ampm = "AM" if dt.hour < 12 else "PM"
         return f"{hour:02d}:{dt.minute:02d} {ampm}"
 
+    _commits_cache: Optional[tuple] = None
+
+    @classmethod
+    def _read_commits(cls, git_bin: str, repo_root: Path, limit: int, today_key: str) -> List[Dict[str, Any]]:
+        """Commit history with per-file line counts. Slow to read, so it is kept until HEAD moves."""
+        head = subprocess.run(
+            [git_bin, "rev-parse", "HEAD"], cwd=str(repo_root), capture_output=True, text=True, timeout=10, check=False
+        ).stdout.strip()
+        key = (str(repo_root), head, limit, today_key)  # the labels say "Today", so the date matters
+        if head and cls._commits_cache and cls._commits_cache[0] == key:
+            return cls._commits_cache[1]
+
+        commits_list: List[Dict[str, Any]] = []
+        log_fmt = "@@@COMMIT@@@%H|%h|%aI|%an|%s"
+        log_proc = subprocess.run(
+            [
+                git_bin,
+                "-c",
+                "core.quotepath=false",
+                "log",
+                f"-n{limit}",
+                "--date=iso-strict",
+                "--numstat",
+                f"--format={log_fmt}",
+            ],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=30,
+            check=False,
+        )
+        if log_proc.returncode == 0 and log_proc.stdout:
+            current_commit: Optional[Dict[str, Any]] = None
+            for raw_line in log_proc.stdout.splitlines():
+                line = raw_line.strip()
+                if not line:
+                    continue
+                if line.startswith("@@@COMMIT@@@"):
+                    if current_commit is not None:
+                        commits_list.append(current_commit)
+                    meta = line[len("@@@COMMIT@@@") :].split("|", 4)
+                    full_hash = meta[0] if len(meta) > 0 else ""
+                    short_hash = meta[1] if len(meta) > 1 else full_hash[:7]
+                    iso_date = meta[2] if len(meta) > 2 else ""
+                    author = meta[3] if len(meta) > 3 else "developer"
+                    subject = meta[4] if len(meta) > 4 else ""
+                    date_key = iso_date[:10] if len(iso_date) >= 10 else today_key
+                    time_12h = ""
+                    try:
+                        parsed_dt = datetime.fromisoformat(iso_date).astimezone()
+                        date_key = parsed_dt.strftime("%Y-%m-%d")
+                        time_12h = cls._format_time_12h(parsed_dt)
+                    except Exception:
+                        time_12h = ""
+                    current_commit = {
+                        "hash": full_hash,
+                        "shortHash": short_hash,
+                        "isoDate": iso_date,
+                        "dateKey": date_key,
+                        "dateLabel": cls._format_date_label(date_key),
+                        "timeLabel": time_12h,
+                        "author": author,
+                        "subject": subject,
+                        "surfaces": [],
+                        "files": [],
+                        "totalFiles": 0,
+                        "totalAdditions": 0,
+                        "totalDeletions": 0,
+                    }
+                elif current_commit is not None:
+                    parts = raw_line.split("\t")
+                    if len(parts) == 3:
+                        add_str, del_str, file_path = parts
+                        adds = int(add_str) if add_str.isdigit() else 0
+                        dels = int(del_str) if del_str.isdigit() else 0
+                        surf = cls._infer_update_surface(file_path)
+                        if surf not in current_commit["surfaces"]:
+                            current_commit["surfaces"].append(surf)
+                        current_commit["files"].append({
+                            "path": file_path.strip(),
+                            "additions": adds,
+                            "deletions": dels,
+                            "surface": surf,
+                        })
+                        current_commit["totalFiles"] += 1
+                        current_commit["totalAdditions"] += adds
+                        current_commit["totalDeletions"] += dels
+            if current_commit is not None:
+                commits_list.append(current_commit)
+        if commits_list:
+            cls._commits_cache = (key, commits_list)
+        return commits_list
+
     @classmethod
     def get_code_updates(cls, limit: int = 80) -> Dict[str, Any]:
         """Discovers live working-tree modifications and git commit history grouped by date."""
@@ -342,85 +471,8 @@ class SoulDevPortalService:
 
         if git_bin and (repo_root / ".git").exists():
             # 1. Read git commit history with per-file numstat
-            log_fmt = "@@@COMMIT@@@%H|%h|%aI|%an|%s"
             try:
-                log_proc = subprocess.run(
-                    [
-                        git_bin,
-                        "-c",
-                        "core.quotepath=false",
-                        "log",
-                        f"-n{safe_limit}",
-                        "--date=iso-strict",
-                        "--numstat",
-                        f"--format={log_fmt}",
-                    ],
-                    cwd=str(repo_root),
-                    capture_output=True,
-                    text=True,
-                    encoding="utf-8",
-                    errors="replace",
-                    timeout=8,
-                    check=False,
-                )
-                if log_proc.returncode == 0 and log_proc.stdout:
-                    current_commit: Optional[Dict[str, Any]] = None
-                    for raw_line in log_proc.stdout.splitlines():
-                        line = raw_line.strip()
-                        if not line:
-                            continue
-                        if line.startswith("@@@COMMIT@@@"):
-                            if current_commit is not None:
-                                commits_list.append(current_commit)
-                            meta = line[len("@@@COMMIT@@@") :].split("|", 4)
-                            full_hash = meta[0] if len(meta) > 0 else ""
-                            short_hash = meta[1] if len(meta) > 1 else full_hash[:7]
-                            iso_date = meta[2] if len(meta) > 2 else ""
-                            author = meta[3] if len(meta) > 3 else "developer"
-                            subject = meta[4] if len(meta) > 4 else ""
-                            date_key = iso_date[:10] if len(iso_date) >= 10 else today_key
-                            time_12h = ""
-                            try:
-                                parsed_dt = datetime.fromisoformat(iso_date).astimezone()
-                                date_key = parsed_dt.strftime("%Y-%m-%d")
-                                time_12h = cls._format_time_12h(parsed_dt)
-                            except Exception:
-                                time_12h = ""
-                            current_commit = {
-                                "hash": full_hash,
-                                "shortHash": short_hash,
-                                "isoDate": iso_date,
-                                "dateKey": date_key,
-                                "dateLabel": cls._format_date_label(date_key),
-                                "timeLabel": time_12h,
-                                "author": author,
-                                "subject": subject,
-                                "surfaces": [],
-                                "files": [],
-                                "totalFiles": 0,
-                                "totalAdditions": 0,
-                                "totalDeletions": 0,
-                            }
-                        elif current_commit is not None:
-                            parts = raw_line.split("\t")
-                            if len(parts) == 3:
-                                add_str, del_str, file_path = parts
-                                adds = int(add_str) if add_str.isdigit() else 0
-                                dels = int(del_str) if del_str.isdigit() else 0
-                                surf = cls._infer_update_surface(file_path)
-                                if surf not in current_commit["surfaces"]:
-                                    current_commit["surfaces"].append(surf)
-                                current_commit["files"].append({
-                                    "path": file_path.strip(),
-                                    "additions": adds,
-                                    "deletions": dels,
-                                    "surface": surf,
-                                })
-                                current_commit["totalFiles"] += 1
-                                current_commit["totalAdditions"] += adds
-                                current_commit["totalDeletions"] += dels
-                    if current_commit is not None:
-                        commits_list.append(current_commit)
+                commits_list = cls._read_commits(git_bin, repo_root, safe_limit, today_key)
             except Exception:
                 source_mode = "filesystem"
 
@@ -433,7 +485,7 @@ class SoulDevPortalService:
                     text=True,
                     encoding="utf-8",
                     errors="replace",
-                    timeout=6,
+                    timeout=30,
                     check=False,
                 )
                 if status_proc.returncode == 0 and status_proc.stdout:
@@ -481,7 +533,7 @@ class SoulDevPortalService:
 
         # Fallback mtime scan when running outside a .git repository
         if source_mode == "filesystem" and not commits_list and not working_files:
-            scan_roots = ["src", "server", "electron"]
+            scan_roots = ["client", "server", "electron"]
             candidates: List[tuple[float, str]] = []
             for sub in scan_roots:
                 base = repo_root / sub

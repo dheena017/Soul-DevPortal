@@ -1040,7 +1040,7 @@ def get_static_hardware_specs() -> Dict[str, Any]:
 
     pagefile_info = (
         {
-            "path": str(pagefile_raw.get("Name") or "C:\\pagefile.sys").strip(),
+            "path": str(pagefile_raw.get("Name") or os.environ.get("SystemDrive", "C:") + "\\pagefile.sys").strip(),
             "allocatedMB": int(pagefile_raw.get("AllocatedBaseSize") or 0),
             "currentMB": int(pagefile_raw.get("CurrentUsage") or 0),
             "peakMB": int(pagefile_raw.get("PeakUsage") or 0),

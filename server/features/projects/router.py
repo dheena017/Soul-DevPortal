@@ -5,8 +5,10 @@ Granular navigation, list-all, live socket health, and per-tab detail endpoints.
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from features.projects.launcher import LaunchError, project_launcher
 from features.projects.service import ProjectService
+from shared.security import require_local
 
 router = APIRouter(prefix="/projects", tags=["Pillar 1: Projects"])
 service = ProjectService()
@@ -20,7 +22,7 @@ def get_projects_navigation():
 
 @router.get("/list-all")
 def get_projects_list_all():
-    """Lists all 8 micro-applications with real-time TCP socket probes and assigned ports."""
+    """Lists every workspace app and game with real-time TCP socket probes and assigned ports."""
     return service.get_all_projects()
 
 
@@ -28,6 +30,43 @@ def get_projects_list_all():
 def get_projects_alias():
     """Alias for list-all."""
     return service.get_all_projects()
+
+
+@router.get("/live")
+def get_projects_live():
+    """Small answer for frequent polling: project ids and whether their ports answer."""
+    return service.get_live_states()
+
+
+@router.get("/runtime")
+def get_projects_runtime():
+    """Real state (running, starting, failed, stopped) of every registered project."""
+    return project_launcher.status_all()
+
+
+def _launcher_call(action, project_name: str):
+    try:
+        return action(project_name)
+    except LaunchError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@router.post("/{project_name}/start", dependencies=[Depends(require_local)])
+def start_project(project_name: str):
+    """Starts a project's client and server with the commands from projects.json."""
+    return _launcher_call(project_launcher.start, project_name)
+
+
+@router.post("/{project_name}/stop", dependencies=[Depends(require_local)])
+def stop_project(project_name: str):
+    """Stops the processes the portal started for a project."""
+    return _launcher_call(project_launcher.stop, project_name)
+
+
+@router.get("/{project_name}/logs", dependencies=[Depends(require_local)])
+def get_project_logs(project_name: str):
+    """Returns recent output of a project started from the portal."""
+    return _launcher_call(project_launcher.logs, project_name)
 
 
 @router.get("/{project_name}/health")

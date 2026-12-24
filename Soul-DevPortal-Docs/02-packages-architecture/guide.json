@@ -1,0 +1,31 @@
+{
+  "id": "packages-architecture",
+  "slug": "packages-architecture",
+  "title": "Packages Architecture",
+  "breadcrumb": "Soul Workspace / Packages Architecture",
+  "description": "Architectural specification, package authoring guidelines, and verification rules for shared libraries (@workspace/logger, @workspace/runner, @workspace/config).",
+  "icon": "📦",
+  "category": "design",
+  "badge": "PACKAGE BLUEPRINT",
+  "version": "2.1.0",
+  "targetAudience": "Core Library Contributors & Maintainers",
+  "aliases": [
+    "design",
+    "packages-design",
+    "guide",
+    "02-packages-architecture"
+  ],
+  "topics": [
+    "Dual-Runtime Support (TS/Python)",
+    "Subpath Exports Registry",
+    "Zero-Config Integration",
+    "Terminal Logger Styling",
+    "CLI Runner Protocol"
+  ],
+  "keyHighlights": [
+    "Dual-runtime support: ESM & CommonJS for Node.js, pyproject.toml modules for Python",
+    "2-tier internal/external separation with clean public facades and snake_case internals",
+    "Shared logger, runner, and config libraries with zero cyclical dependencies"
+  ],
+  "complianceStatus": "Production Ready"
+}

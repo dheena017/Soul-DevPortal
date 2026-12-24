@@ -14,11 +14,26 @@
     <title>Soul DevPortal — Workspace Architecture & Packages Hub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <style>
+      html.soul-overlay-mode,
+      html.soul-overlay-mode body,
+      html.soul-overlay-mode #root {
+        background: transparent !important;
+        overflow: hidden !important;
+        width: 100%;
+        height: 100%;
+        user-select: none;
+      }
+      html.soul-overlay-mode #soul-splash { display: none !important; }
+    </style>
+    <script>
+      if (/[?&]overlay=/.test(location.search)) document.documentElement.classList.add('soul-overlay-mode');
+    </script>
   </head>
   <body style="margin: 0; background-color: #070708; color: #e4e4e7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
     <div id="root">
-      <div style="position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background-color: #070708; color: #ffffff; user-select: none;">
+      <div id="soul-splash" style="position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background-color: #070708; color: #ffffff; user-select: none;">
         <div style="width: 64px; height: 64px; border-radius: 16px; background-color: #121216; border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center;">
           <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
             <defs>
@@ -34,6 +49,6 @@
         <span style="font-size: 12px; font-family: monospace; color: #71717a; letter-spacing: 0.08em; text-transform: uppercase;">Loading Soul DevPortal...</span>
       </div>
     </div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/client/main.tsx"></script>
   </body>
 </html>

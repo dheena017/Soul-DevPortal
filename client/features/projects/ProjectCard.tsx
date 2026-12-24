@@ -1,0 +1,179 @@
+import React from 'react';
+import { ProjectLogoImage } from '../../components/PortalVisuals';
+import ProjectRunControls, { ProjectPortBadges } from '../../components/ProjectRunControls';
+import { ProjectData } from '../../types';
+import { formatProjectTitle } from './projectsConstants';
+
+function getTagColor(tag: string): string {
+  const lower = tag.toLowerCase();
+  if (lower.includes('typescript') || lower.includes('ts')) return '#3178c6';
+  if (lower.includes('python') || lower.includes('py')) return '#3572A5';
+  if (lower.includes('javascript') || lower.includes('js')) return '#f1e05a';
+  if (lower.includes('react')) return '#61dafb';
+  if (lower.includes('fastapi')) return '#009688';
+  if (lower.includes('tailwind')) return '#38bdf8';
+  if (lower.includes('vite')) return '#bd34fe';
+  if (lower.includes('next')) return '#ffffff';
+  if (lower.includes('sqlite')) return '#003b57';
+  if (lower.includes('supabase') || lower.includes('postgres')) return '#3ecf8e';
+  if (lower.includes('gemini') || lower.includes('ai') || lower.includes('google')) return '#4285f4';
+  if (lower.includes('youtube')) return '#ff0000';
+  if (lower.includes('pwa') || lower.includes('capacitor')) return '#5a0fc8';
+  return '#848d97';
+}
+
+export interface ProjectCardProps {
+  key?: React.Key;
+  project: ProjectData;
+  onSelectProject?: (projectId: string) => void;
+}
+
+export default function ProjectCard({ project, onSelectProject }: ProjectCardProps) {
+  const formattedTitle = formatProjectTitle(project);
+  const logoSrc = project.logo;
+  const brand = project.brand || {
+    name: project.title,
+    shortName: project.id,
+    icon: '⚡',
+    themeColor: '#3b82f6',
+    accentBg: 'rgba(59, 130, 246, 0.12)',
+    tag: 'Web App',
+    primaryCapability: project.framework || 'Fullstack Application',
+  };
+  const description = project.description || brand.primaryCapability;
+  const tags = project.tags || [];
+
+  const handleCardClick = () => {
+    if (onSelectProject) {
+      onSelectProject(project.id);
+    }
+  };
+
+  return (
+    <article className="group flex flex-col justify-between p-5 rounded-2xl neu-card neu-card-interactive bg-[#121216] border border-white/[0.07] gap-4 h-full min-w-0">
+      {/* Card Header: Brand, Meta, Ports */}
+        <div
+          className="flex flex-col gap-3.5 min-w-0 flex-1"
+          onClick={handleCardClick}
+          style={{ cursor: onSelectProject ? 'pointer' : 'default' }}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div
+                className="neu-inset w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border overflow-hidden portal-emblem-hover"
+                style={{
+                  borderColor: `${brand.themeColor}40`,
+                  background: `${brand.themeColor}15`,
+                }}
+              >
+                <ProjectLogoImage
+                  src={logoSrc}
+                  alt={`${formattedTitle} logo`}
+                  fallbackIcon={brand.icon || '⚡'}
+                  className="w-full h-full object-cover"
+                  fallbackClassName="text-base"
+                />
+              </div>
+
+              <div className="flex flex-col min-w-0 gap-0.5">
+                <code className="text-xs font-mono font-bold text-zinc-100 truncate">{project.id}</code>
+                {project.relativeTime && (
+                  <span className="text-[10px] font-mono text-zinc-400">Updated {project.relativeTime}{/^\d+\w+$/.test(project.relativeTime) ? ' ago' : ''}</span>
+                )}
+              </div>
+            </div>
+
+            <ProjectPortBadges project={project} />
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-base font-bold text-white group-hover:text-white transition-colors truncate">
+              {formattedTitle}
+            </h3>
+            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#16161c] text-zinc-300 border border-white/[0.08] shrink-0">
+              {project.kind === 'game' ? 'Game' : brand.tag}
+            </span>
+          </div>
+
+          {/* Description */}
+          <p
+            className="text-xs text-zinc-300 line-clamp-2 leading-relaxed min-h-[36px]"
+            title={description}
+          >
+            {description}
+          </p>
+        </div>
+
+        {/* Card Specs Matrix */}
+        <div
+          className="flex flex-col gap-2 p-3 rounded-xl bg-[#09090c] border border-white/[0.08] text-xs"
+          onClick={handleCardClick}
+          style={{ cursor: onSelectProject ? 'pointer' : 'default' }}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-zinc-500 flex items-center gap-1.5 shrink-0">
+              <span>⚡</span>
+              <span>Stack</span>
+            </span>
+            <span className="text-zinc-200 font-mono text-[11px] truncate">
+              {project.framework ? project.framework.split('+').slice(0, 2).join(' + ') : 'Unknown'}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-zinc-500 flex items-center gap-1.5 shrink-0">
+              <span>🗄️</span>
+              <span>Database</span>
+            </span>
+            <span className="text-zinc-200 font-mono text-[11px] truncate">
+              {project.dbInfo || 'None'}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-zinc-500 flex items-center gap-1.5 shrink-0">
+              <span>{project.aiEngine && project.aiEngine !== 'N/A' ? '✨' : '🚀'}</span>
+              <span>{project.aiEngine && project.aiEngine !== 'N/A' ? 'AI Engine' : 'Capability'}</span>
+            </span>
+            <span className="text-zinc-200 font-mono text-[11px] font-medium truncate">
+              {project.aiEngine && project.aiEngine !== 'N/A'
+                ? project.aiEngine.split('+')[0].trim()
+                : brand.primaryCapability}
+            </span>
+          </div>
+        </div>
+
+        {/* GitHub Language Dots Tags Row */}
+        <div className="flex flex-wrap items-center gap-2">
+          {tags.slice(0, 4).map((tag) => {
+            const dotColor = getTagColor(tag);
+            return (
+              <span
+                key={tag}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16161c] border border-white/[0.08] text-[11px] font-mono text-zinc-300"
+              >
+                <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: dotColor }} aria-hidden="true" />
+                <span>{tag}</span>
+              </span>
+            );
+          })}
+        </div>
+
+        {/* Card Footer: Action Buttons (Launch & Details) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.06]">
+          <ProjectRunControls project={project} />
+          {onSelectProject && (
+            <button
+              type="button"
+              className="neu-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-bold bg-white text-zinc-950 hover:bg-zinc-200 transition-all"
+              onClick={handleCardClick}
+              title={`Open deep detail view for ${formattedTitle}`}
+            >
+              <span>Details</span>
+              <span>→</span>
+            </button>
+          )}
+        </div>
+      </article>
+  );
+}

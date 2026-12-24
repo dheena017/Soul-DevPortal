@@ -8,13 +8,13 @@
 
 ## Architecture Topology Overview
 
-The Soul Monorepo centralizes all reusable functionality into `Soul-DevPortal-Packages/` (hosted in its own repository at `https://github.com/dheena017/Soul-DevPortal-Packages.git` and linked locally into `Soul-DevPortal`). These **78** packages are consumed polyglot across both TypeScript (via NPM workspaces) and Python (via pip editable packages):
+The Soul Monorepo centralizes all reusable functionality into `Soul-DevPortal-Packages/` (hosted in its own repository at `https://github.com/dheena017/Soul-DevPortal-Packages.git` and linked locally into `Soul-DevPortal`). These **3** packages are consumed polyglot across both TypeScript (via NPM workspaces) and Python (via pip editable packages):
 
 ```mermaid
 graph TD
     subgraph Root["Soul Monorepo Root"]
         Packages["Soul-DevPortal-Packages/"]
-        Projects["Soul-DevPortal-Projects/ (9 Micro-Apps)"]
+        Projects["Soul-DevPortal-Projects/ + Games (20 Apps)"]
         DevPortal["DevPortal Hub (:5181 / :8008)"]
     end
 
@@ -46,23 +46,39 @@ graph TD
 ```text
 Soul-DevPortal-Packages/config/
 ├── package.json                   # NPM manifest with subpath exports
-├── pyproject.toml                 # PEP 621 Python manifest
-├── setup.py                       # Legacy setuptools build compatibility
+├── pyproject.toml                 # PEP 621 Python manifest (workspace-config)
+├── setup.py                       # Setuptools build compatibility
 ├── README.md                      # Package documentation
-├── index.js                       # JavaScript/TypeScript design tokens & Tailwind preset
+├── workspace_config.py            # Consumer compatibility facade
+├── __init__.py                    # Root package re-exports
+├── index.js                       # ESM entrypoint (tokens & Tailwind preset)
+├── index.d.ts                     # TypeScript declarations for root export
+├── bin/
+│   └── soul-ports.js              # `soul-ports` CLI launcher
+├── Preview/                       # Interactive / --demo / --json / --health
+│   ├── preview.json
+│   ├── run_config.py
+│   ├── sample-tsconfig.json
+│   └── USAGE.md
 ├── internal/                      # Tier 1: Core engines (ports, tokens, env)
-│   ├── ports_integrity.py        # Port matrix verification and JSON sync
-│   └── token_definitions.ts       # Shared theme variables
+│   ├── __init__.py
+│   ├── env.py                     # Workspace root & project .env loader
+│   ├── ports.py                   # 21-project registry + IPv4/IPv6 probing
+│   └── tokens.py                  # Python design tokens
 ├── external/                      # Tier 2: Public facade, run_ports.py & presets/
-│   ├── run_ports.py               # Active TCP port conflict auditor CLI
-│   └── presets/                   # Presets for tsconfig, tailwind, prettier, eslint
-│       ├── tsconfig/react.json    # React 19 + Vite tsconfig preset
-│       ├── tsconfig/node.json     # Node.js backend tsconfig preset
-│       └── tailwind/preset.js     # Shared design system theme preset
+│   ├── __init__.py
+│   ├── run_ports.py               # Active IPv4/IPv6 TCP port conflict auditor CLI
+│   └── presets/                   # Presets for tsconfig, tailwind, prettier, eslint, python
+│       ├── eslint/                # base.js, react.js, next.js
+│       ├── prettier/              # index.json, .prettierignore
+│       ├── python/                # pytest.ini, ruff.toml
+│       ├── tailwind/              # preset.js, tokens.js
+│       └── tsconfig/              # base, library, next, node, react, test
 └── tests/                         # Tier 3: Verification suite
-    ├── test_ports_integrity.py    # Automated port matrix test
+    ├── __init__.py
+    ├── test_ports_integrity.py    # Uniqueness, range & projects.json parity tests
     ├── test_internal.py           # Unit tests for internal logic
-    └── test_external.py           # Unit tests for public CLI runners
+    └── test_external.py           # Facade, ESM & Preview runner tests
 ```
 
 #### Consumption Patterns
@@ -115,21 +131,39 @@ Soul-DevPortal-Packages/logger/
 ├── setup.py
 ├── README.md
 ├── tsconfig.json
-├── client/                        # TypeScript browser logger & Vite HMR bridge
-│   ├── index.ts                   # Public browser consoleLogger export
-│   ├── vite-plugin.ts             # Workspace dev server banner Vite plugin
-│   └── types.ts                   # LogLevel and LoggerOptions interfaces
+├── workspace_logger.py            # Consumer compatibility facade
+├── __init__.py
+├── Preview/
+│   ├── preview.json
+│   ├── run_logger.py
+│   ├── sample-output.txt
+│   └── USAGE.md
 ├── internal/                      # Tier 1: Core ANSI formatters, sanitizer, box renderer
-│   ├── sanitizer.py               # Automated PII & secret regex masking engine
-│   ├── formatter.py               # 5-column ANSI layout generator
-│   └── box_renderer.py            # Unicode CLI banner frame renderer
-├── external/                      # Tier 2: Public server_logger, middleware, banners
-│   ├── __init__.py                # Root facade exporting get_logger, server_logger
+│   ├── __init__.py
+│   ├── box_renderer.py            # Unicode CLI banner frame renderer
+│   ├── colors.py                  # ANSI palette & Windows VT setup
+│   ├── formatter.py               # 5-column ANSI layout generator & Uvicorn filter
+│   ├── network.py                 # LAN IP & TCP port probing
+│   ├── sanitizer.py               # Secret, JWT, GitHub/AWS/Slack & dict masking
+│   └── supervisor.py              # Process lifecycle engine
+├── external/                      # Tier 2: Public Python facade & TS client/vite/server
+│   ├── __init__.py                # Root facade exporting all public APIs
+│   ├── ai_logger.py               # AI/LLM telemetry
+│   ├── banners.py                 # Fullstack / client / server banners
+│   ├── db_logger.py               # SQL query telemetry & slow warnings
+│   ├── json_logger.py             # Structured cloud JSON formatter
 │   ├── middleware.py              # FastAPI / Starlette logging middleware
-│   └── server_logger.py           # Universal server-side logging class
+│   ├── server_logger.py           # Universal 5-column server logging
+│   ├── supervisor.py              # Port & process helpers
+│   └── client/                    # TypeScript browser, Node & Vite HMR bridge
+│       ├── index.ts               # Root TS re-exports
+│       ├── client.ts              # Browser consoleLogger
+│       ├── server.ts              # Node.js / Express 5-column middleware
+│       └── vite-plugin.ts         # Workspace dev server banner Vite plugin
 └── tests/                         # Tier 3: Unit tests
-    ├── test_internal.py           # Tests sanitizer and formatters
-    └── test_external.py           # Tests middleware and facade re-exports
+    ├── __init__.py
+    ├── test_internal.py           # Tests sanitizer, dict masking and formatters
+    └── test_external.py           # Tests middleware, facade & Preview runner
 ```
 
 #### Consumption Patterns
@@ -147,7 +181,7 @@ consoleLogger.error('API', 'Payment gateway timeout', new Error('Gateway Timeout
 **B. Vite HMR Dev Server Banner (`client/vite.config.ts`)**:
 ```typescript
 import { defineConfig } from 'vite';
-import { workspaceLoggerPlugin } from '@workspace/logger/vite-plugin';
+import { workspaceLoggerPlugin } from '@workspace/logger/vite';
 
 export default defineConfig({
   plugins: [
@@ -197,21 +231,57 @@ async def get_sessions():
 Soul-DevPortal-Packages/runner/
 ├── package.json
 ├── pyproject.toml
+├── pyrightconfig.json
 ├── setup.py
 ├── README.md
-├── internal/                      # Tier 1: Supervisor, controller, sandboxing, ports
-│   ├── supervisor.py              # Master multi-process coordinator
-│   ├── job_objects.py             # Windows Job Object kernel sandboxing
-│   ├── socket_prober.py           # Non-blocking TCP readiness prober
-│   └── hotkeys.py                 # Interactive terminal hotkey listener
-├── external/                      # Tier 2: Public CLI runners
-│   ├── run_dev.py                 # Fullstack dev runner with port-kill
+├── workspace_runner.py            # Consumer compatibility facade
+├── __init__.py
+├── bin/
+│   ├── soul-dev.js                # `soul-dev` CLI launcher
+│   └── soul-runner.js             # `soul-runner` multi-command CLI
+├── Preview/
+│   ├── preview.json
+│   ├── run_runner.py
+│   ├── supervisor-banner.txt
+│   └── USAGE.md
+├── internal/                      # Tier 1: Core supervision, tree & doctor engines
+│   ├── __init__.py
+│   ├── builder.py
+│   ├── controller.py
+│   ├── dashboard.py
+│   ├── doctor.py                  # Toolchain, manifest, import & port checks
+│   ├── env.py                     # Cascading .env loader
+│   ├── formatting.py
+│   ├── healthcheck.py             # Non-blocking HTTP/TCP readiness prober
+│   ├── installer.py
+│   ├── linter.py
+│   ├── orchestrator.py
+│   ├── ports.py
+│   ├── registry.py
+│   ├── sandboxing.py              # Windows Job Objects & POSIX process groups
+│   ├── stats.py
+│   ├── supervisor.py              # Unified dual-supervisor coordinator
+│   ├── tree.py                    # Unicode / Markdown / JSON directory tree builder
+│   └── typechecker.py
+├── external/                      # Tier 2: Public CLI runners & developer tools
+│   ├── __init__.py
+│   ├── run_all.py                 # Master multi-app orchestrator
+│   ├── run_build.py               # Production build runner
 │   ├── run_client.py              # Standalone frontend client launcher
+│   ├── run_dev.py                 # Fullstack dev runner with port-kill
+│   ├── run_doctor.py              # Workspace health & parity doctor CLI
+│   ├── run_install.py             # Dual-stack npm/pip installer
+│   ├── run_lint.py                # Lint & syntax checker
 │   ├── run_server.py              # Standalone backend server launcher
-│   └── run_ports.py               # Port scanner CLI
+│   ├── run_tree.py                # Noise-free directory tree CLI
+│   └── run_typecheck.py           # TypeScript static typechecker
 └── tests/                         # Tier 3: Unit tests
+    ├── __init__.py
+    ├── test_external.py           # Preview runner tests
     ├── test_registry.py           # Projects registry validator
-    └── test_supervisor.py         # Supervisor lifecycle tests
+    ├── test_supervisor.py         # Supervisor lifecycle tests
+    ├── test_tree_and_doctor.py    # Directory tree & doctor tests
+    └── test_visual_len.py         # ANSI visual width padding tests
 ```
 
 #### Consumption Patterns
@@ -228,7 +298,13 @@ npm run dev:apexmind
 **B. Launching All 9 Applications Concurrently**:
 ```bash
 # Boots the full monorepo stack with managed supervisor
-npx @workspace/runner all
+soul-runner all --kill-port
+
+# Print a clean, noise-free directory tree of all shared packages
+soul-runner tree --packages
+
+# Run health, manifest parity, import, and port diagnostics
+soul-runner doctor
 ```
 
 ---
@@ -292,7 +368,7 @@ def calculate_metric(data: list[float]) -> float:
 ### Step 4: Expose Public Facade (`external/__init__.py`)
 ```python
 # Soul-DevPortal-Packages/<name>/external/__init__.py
-from internal.engine import calculate_metric
+from ..internal.engine import calculate_metric
 
 __all__ = ["calculate_metric"]
 ```
@@ -330,9 +406,11 @@ version = "2.0.0"
 description = "Shared package in Soul monorepo"
 authors = [{ name = "Soul Team" }]
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["internal*", "external*"]
+[tool.setuptools]
+py-modules = ["workspace_<name_snake>"]
+packages = ["<name_snake>", "<name_snake>.internal", "<name_snake>.external"]
+package-dir = { <name_snake> = "." }
+include-package-data = true
 ```
 
 **C. `setup.py`**:
@@ -387,37 +465,6 @@ python scripts/test_all_packages.py
 
 ---
 
-## 6. Complete 78-Package Studio & AI Ecosystem Map
-
-Across the three workspace infrastructure packages (`config`, `logger`, `runner`) and **75 modular studio & AI packages** (**78 total**), `Soul-DevPortal-Packages/` is tailored to **React 19 + Vite 8 + Tailwind 4** (Frontend) and **FastAPI + Uvicorn + SQLite WAL** (Backend):
-
-### Layer 0 & Layer 1 — Core Foundation & AI Orchestration (4 Packages)
-
-| Folder | NPM Scope | Frontend (React 19 + Vite 8) | Backend (FastAPI + SQLite WAL) | Purpose |
-| :--- | :--- | :--- | :--- | :--- |
-| `core/` | `@workspace/core` | `react` (19), `vite` (8), `tailwindcss` (4), `@tanstack/react-query`, `zustand`, `react-router`, `lucide-react`, `openapi-fetch` | `fastapi[standard]`, `uvicorn[standard]`, `sqlalchemy[asyncio]`, `aiosqlite` (WAL), `alembic`, `pydantic-settings`, `httpx`, `ffmpeg` | Base app shell, SQLite WAL engine, Vite 8 FFmpeg/WASM preset |
-| `ai-agents/` | `@workspace/ai-agents` | `@ai-sdk/react`, `EventSource` (SSE) | `pydantic-ai`, `google-genai`, `openai`, `anthropic` | Scriptwriting, shot lists, prompt enhancement, structured JSON |
-| `ai-router/` | `@workspace/ai-router` | `@tanstack/react-query` | `litellm`, `fal-client`, `replicate` | Unified routing between Cloud APIs & local GPUs |
-| `ai-local/` | `@workspace/ai-local` | `@huggingface/transformers` (WebGPU/WASM) | `diffusers`, `transformers`, `torch`, `onnxruntime-gpu` | Local GPU & browser WebGPU inference for open-weight models |
-
-### Layer 2 — 13 Studio Domains (71 Category Packages)
-
-| # | Domain | Count | Packages | Key Stack |
-| :--- | :--- | :---: | :--- | :--- |
-| **1** | Video & Film | 9 | `movie-maker`, `video-editor`, `motion-2d`, `vfx-engine`, `color-luts`, `subtitles`, `screen-recorder`, `gif-clipper`, `video-transcoder` | `faster-whisper`, `whisperx`, `Qwen3-ASR`, `NVIDIA Nemotron 3.5 ASR`, `ffmpeg` |
-| **2** | Image & Design | 6 | `image-maker`, `image-editor`, `vector-draw`, `bg-remover`, `image-upscaler`, `whiteboard` | `FLUX.1`, `SDXL`, `comfyui`, `pyvips`, `rembg`, `realesrgan`, `tldraw`, `excalidraw` |
-| **3** | Audio & Music | 6 | `audio-maker`, `audio-editor`, `audio-cleanup`, `stem-splitter`, `podcast-studio`, `audio-analyzer` | `Kokoro 82M`, `ACE-Step 1.5`, `wavesurfer.js`, `pedalboard`, `deepfilternet`, `demucs`, `librosa` |
-| **4** | 3D & Spatial | 3 | `scene-3d`, `render-3d`, `viewer-3d` | `three`, `@react-three/fiber`, `bpy`, `trimesh`, `cadquery`, `@google/model-viewer` |
-| **5** | Publishing, Live & Management | 4 | `pdf-decks`, `live-stream`, `dam-search`, `media-info` | `@react-pdf/renderer`, `weasyprint`, `@livekit/components-react`, `hls.js`, `sqlite-vec`, `ffprobe` |
-| **6** | Generative AI & Avatars | 7 | `ai-video`, `ai-avatars`, `ai-dubbing`, `text-video-edit`, `ai-inpaint`, `ai-rigging`, `ai-3d` | `LTX-2.5`, `Veo 3.1`, `Wan 3.0`, `Kling 4.0`, `MuseTalk`, `sam2`, `triposr`, `hunyuan3d` |
-| **7** | Brand, Marketing & E-Commerce | 6 | `brand-kits`, `batch-render`, `mockups-tryon`, `auto-reframe`, `watermark-qr`, `stock-media` | `Tailwind 4 @theme`, `fonttools`, `remotion`, `huey`, `ultralytics`, `mediapipe`, `segno` |
-| **8** | Spatial, Interactive & Data Media | 5 | `splats-3d`, `spatial-xr`, `branch-video`, `data-charts`, `code-video` | `nerfstudio`, `gsplat`, `@react-three/xr`, `d3`, `recharts`, `manim`, `shiki-magic-move` |
-| **9** | Studio Workflow & Delivery | 8 | `scriptwriter`, `frame-review`, `version-history`, `node-pipelines`, `media-proxy`, `render-queue`, `c2pa-sign`, `social-publish` | `WebSocket`, `@xyflow/react`, `networkx`, `huey` (`SqliteHuey`), `c2pa-python`, `apscheduler` |
-| **10** | Design Systems & UI Export | 5 | `ui-tokens`, `ui-prototype`, `ui-studio`, `ui-export`, `a11y-audit` | Design tokens, WCAG 2.1, React/HTML export |
-| **11** | Game Dev & Physics | 4 | `game-2d`, `physics-3d`, `shader-graph`, `npc-ai` | 2D/3D simulation, shaders, behavior trees |
-| **12** | Security, Auth & Metering | 4 | `auth-rbac`, `ai-credits`, `media-drm`, `audit-logs` | RBAC, token metering, DRM licensing, audit trails |
-| **13** | Testing, Telemetry & Eval | 4 | `ai-evals`, `media-qc`, `dataset-studio`, `telemetry` | EBU-R128 QC, LLM evals, datasets, telemetry |
-
-### Critical Stack Configuration Notes
+## 6. Stack Configuration Notes
 1. **Vite 8 + FFmpeg.wasm**: `vite.config.js` excludes `@ffmpeg/ffmpeg` and `@ffmpeg/util` from `optimizeDeps` and supports `Cross-Origin-Opener-Policy: same-origin` + `Cross-Origin-Embedder-Policy: require-corp` when `VITE_ENABLE_SHARED_ARRAY_BUFFER=true`.
 2. **SQLite WAL + Background Jobs**: Use `huey` (`SqliteHuey`) or `tinyjobs` for render queues, batch jobs, and scheduled social posts directly on SQLite WAL without Redis or RabbitMQ.

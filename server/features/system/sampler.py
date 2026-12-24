@@ -12,10 +12,13 @@ from __future__ import annotations
 
 from collections import deque
 import datetime
+import json
 import threading
 import time
 from typing import Any, Deque, Dict, Optional
 
+from shared.extractors.manifest_reader import read_json_manifest
+from shared.paths import DATA_DIR
 from shared.extractors.system_inspector import (
     _evaluate_health_posture,
     collect_fast_telemetry,
@@ -23,6 +26,9 @@ from shared.extractors.system_inspector import (
     get_static_hardware_specs,
     prime_process_cpu_times,
 )
+
+
+SPECS_CACHE_FILE = DATA_DIR / "hardware-specs.json"
 
 
 class SystemTelemetrySampler:
@@ -49,6 +55,9 @@ class SystemTelemetrySampler:
         self._warmup_started = False
         self._slow_in_flight = False
         self._proc_cache: Dict[Any, Any] = {}
+        # Cleared while the first project scan runs: background probes would slow it down
+        self.allow_probes = threading.Event()
+        self.allow_probes.set()
 
     def _refresh_slow_once(self) -> None:
         """Refreshes slow telemetry in background without blocking the 1s fast sampler loop."""
@@ -120,10 +129,31 @@ class SystemTelemetrySampler:
                 with self._lock:
                     if self._static_specs is not None:
                         return self._static_specs
-            specs = get_static_hardware_specs()
-            with self._lock:
-                self._static_specs = specs
-            return specs
+            # The full probe takes over 20s, so show the last saved result and update it in the background
+            saved = None if force_refresh else read_json_manifest(SPECS_CACHE_FILE)
+            if saved:
+                with self._lock:
+                    self._static_specs = saved
+                threading.Thread(target=self._refresh_specs, daemon=True, name="sys-specs-refresh").start()
+                return saved
+            return self._probe_specs()
+
+    def _refresh_specs(self) -> None:
+        self.allow_probes.wait(timeout=60)
+        self._probe_specs()
+
+    def _probe_specs(self) -> Dict[str, Any]:
+        """Probes the hardware, then updates both the in-memory and the saved copy."""
+        specs = get_static_hardware_specs()
+        with self._lock:
+            self._static_specs = specs
+        try:
+            tmp = SPECS_CACHE_FILE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(specs), encoding="utf-8")
+            tmp.replace(SPECS_CACHE_FILE)
+        except (OSError, TypeError):
+            pass  # the saved copy only speeds up the next start
+        return specs
 
     def _record_fast_tick(self, min_interval_sec: float = 0.12) -> Dict[str, Any]:
         with self._fast_lock:
@@ -195,7 +225,8 @@ class SystemTelemetrySampler:
             except Exception:
                 pass
 
-            if (now_mono - last_slow) >= self.SLOW_REFRESH_SECONDS and not self._slow_in_flight:
+            due = (now_mono - last_slow) >= self.SLOW_REFRESH_SECONDS
+            if due and self.allow_probes.is_set() and not self._slow_in_flight:
                 threading.Thread(target=self._refresh_slow_once, daemon=True, name="sys-slow-refresh").start()
 
             time.sleep(self.FAST_INTERVAL_SECONDS)

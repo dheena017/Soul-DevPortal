@@ -1,0 +1,34 @@
+{
+  "id": "project-architecture",
+  "slug": "project-architecture",
+  "title": "Project Architecture",
+  "breadcrumb": "Soul Workspace / Project Architecture",
+  "description": "Master blueprint specification and golden architectural invariants for all workspace applications: layout hierarchy, framework invariants, API patterns, SQLite standards, and security boundaries.",
+  "icon": "🏛️",
+  "category": "rules",
+  "badge": "SPEC & RULES",
+  "version": "1.0.0",
+  "targetAudience": "All Workspace Developers & Leads",
+  "aliases": [
+    "rules",
+    "projects-rules",
+    "techstack",
+    "tech-stack",
+    "01-project-architecture"
+  ],
+  "topics": [
+    "Unified Three-Pillar Standard",
+    "Feature-Slice Architecture (FSD)",
+    "Vite Reverse Proxying (/api)",
+    "SQLite WAL Isolation (server/data/)",
+    "metadata.json Manifest Parity",
+    "Zero-Secret Governance"
+  ],
+  "keyHighlights": [
+    "Strict Three-Pillar Standard: React 19 + Vite 8 + Python 3.11+ FastAPI + SQLite WAL",
+    "Strict Feature-Slice Co-Location with Public Facades (index.ts) and clean boundaries",
+    "Zero CORS drift via Vite reverse proxying (/api -> localhost:800x) in dev and prod",
+    "Dedicated SQLite persistence per service with mandatory WAL pragmas and foreign keys"
+  ],
+  "complianceStatus": "100% Monorepo Compliant"
+}

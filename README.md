@@ -162,8 +162,8 @@ The root `package.json` provides 5 canonical command contracts governing fullsta
 | **`npm run dev`** | Starts interactive DevPortal development server | `vite` | DevPortal Frontend (:5173) |
 | **`npm run build`** | Builds production distribution assets with minification | `vite build` | Production Assets (`dist/`) |
 | **`npm run typecheck`** | Validates TypeScript static types across codebase | `tsc --noEmit` | Static Type Analysis Engine |
-| **`npm run dev:client`** | Concurrently boots client frontends with port-conflict guards | `python runner/bin/run-client.py` | Client Ecosystem (:5173–:5181) |
-| **`npm run dev:server`** | Concurrently boots backend APIs with port-conflict guards | `python runner/bin/run-server.py` | Server Ecosystem (:8000–:8008) |
+| **`npm run dev:client`** | Concurrently boots client frontends with port-conflict guards | `python runner/external/run_client.py` | Client Ecosystem (:5173–:5181) |
+| **`npm run dev:server`** | Concurrently boots backend APIs with port-conflict guards | `python runner/external/run_server.py` | Server Ecosystem (:8000–:8008) |
 
 ### Additional Platform Scripts
 - **`npm run dev:all`**: Concurrently boots all 8 applications (clients + servers) via `@workspace/runner`.

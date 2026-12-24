@@ -24,6 +24,7 @@ server/
 │   ├── soul_dev_portal/  # GET /api/soul-dev-portal/commands, /health, /overview
 │   ├── projects/         # /api/projects/navigation, list-all, {name}/health, details/{name}/{tab}
 │   ├── packages/         # /api/packages/navigation, list-all, details/{name}/{tab}
+│   ├── drive/            # /api/drive/* (Telegram Drive, see docs/TELEGRAM_DRIVE.md)
 │   └── docs/             # /api/docs/navigation, list-all, details/{category}/{topic}/{tab}
 ├── database/             # SQLite WAL connection factory, schema.sql, repository
 ├── data/                 # SQLite database storage (workspace.db)

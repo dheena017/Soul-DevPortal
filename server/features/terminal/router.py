@@ -9,14 +9,15 @@ import asyncio
 import json
 from typing import Optional
 
-from fastapi import APIRouter, Query, WebSocket, WebSocketDisconnect
+from fastapi import Depends, APIRouter, Query, WebSocket, WebSocketDisconnect
 
 from features.terminal.service import PtySession, TerminalService
+from shared.security import is_local_connection, require_local
 
 router = APIRouter(prefix="/terminal", tags=["Workspace Terminal"])
 
 
-@router.get("/info")
+@router.get("/info", dependencies=[Depends(require_local)])
 def get_terminal_info():
     """Returns workspace root, available shell profiles, PTY support, and quick directories."""
     return TerminalService.get_info()
@@ -31,6 +32,9 @@ async def terminal_websocket(
     rows: int = Query(default=30, ge=2, le=500),
 ):
     """Live interactive PTY WebSocket session backed by pywinpty ConPTY."""
+    if not is_local_connection(websocket):
+        await websocket.close(code=1008, reason="The terminal is only available on this computer.")
+        return
     await websocket.accept()
 
     session: Optional[PtySession] = None

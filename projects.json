@@ -8,7 +8,26 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/apexmind.db)",
-    "ai_engine": "Google Gemini 2.5 Flash + Text-to-Speech Engine"
+    "ai_engine": "Google Gemini 2.5 Flash + Text-to-Speech Engine",
+    "description": "Automated motivational quote video generation, AI scriptwriting, voiceover synthesis with Gemini, and seamless YouTube publishing.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "Gemini AI"],
+    "features": [
+      "Automated motivational quote script generation powered by Google Gemini AI",
+      "High-fidelity voiceover synthesis via Gemini Text-to-Speech audio engine",
+      "Media asset catalog with background music and cinematic video clips",
+      "Direct YouTube channel OAuth connection and automated video upload pipeline",
+      "Quote memory persistence and deduplication datastore in SQLite",
+      "Real-time WebSocket notification hub for video rendering progress"
+    ],
+    "brand": {
+      "name": "ApexMind",
+      "short_name": "ApexMind",
+      "icon": "🧠",
+      "theme_color": "#a855f7",
+      "accent_bg": "rgba(168, 85, 247, 0.12)",
+      "tag": "Quote Video AI",
+      "primary_capability": "Gemini 2.5 Flash + TTS Voice"
+    }
   },
   "outpass-system": {
     "title": "OUTPASS MANAGEMENT SYSTEM",
@@ -19,7 +38,26 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/outpass.db)",
-    "ai_engine": "N/A"
+    "ai_engine": "N/A",
+    "description": "Digital hostel student permission, warden gate pass authorization, and leave approval tracking system.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "SQLite"],
+    "features": [
+      "Student digital gate pass and leave request submission portal with mobile PWA",
+      "Warden administrative review, parent SMS verification, and approval workflow",
+      "Dynamic QR-code generation for security guard exit and entry validation",
+      "Real-time student status tracking (In Campus / On Leave / Overdue Alert)",
+      "Full SQLite relational persistence with SQLAlchemy 2.0 ORM models",
+      "Automated audit logs capturing all gate entries and warden decisions"
+    ],
+    "brand": {
+      "name": "Outpass Management System",
+      "short_name": "Outpass",
+      "icon": "🎫",
+      "theme_color": "#06b6d4",
+      "accent_bg": "rgba(6, 182, 212, 0.12)",
+      "tag": "Hostel Gate Pass",
+      "primary_capability": "QR Pass Authorization & Tracking"
+    }
   },
   "free-api-hub": {
     "title": "FREE API HUB",
@@ -30,7 +68,25 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/free_api_hub.db)",
-    "ai_engine": "N/A"
+    "ai_engine": "N/A",
+    "description": "Curated open developer APIs catalog, mock data endpoints, and interactive REST playground.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "REST APIs"],
+    "features": [
+      "Curated catalog of 50+ open developer APIs organized by category",
+      "Interactive in-browser REST API testing playground with live response inspector",
+      "Embedded mock data server for rapid local frontend prototyping",
+      "Zero-configuration endpoints with CORS pre-configured for browser calls",
+      "Docker containerization support for local team deployment"
+    ],
+    "brand": {
+      "name": "Free API Hub",
+      "short_name": "API Hub",
+      "icon": "🔌",
+      "theme_color": "#10b981",
+      "accent_bg": "rgba(16, 185, 129, 0.12)",
+      "tag": "Developer APIs",
+      "primary_capability": "50+ Open REST APIs & Mock Server"
+    }
   },
   "sonikoma": {
     "title": "SONIKOMA AI STUDIO",
@@ -41,7 +97,26 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/sonikoma.db)",
-    "ai_engine": "Gemini AI Video & Voice"
+    "ai_engine": "Gemini AI Video & Voice",
+    "description": "AI anime character voiceover synthesis, multi-track timeline editor, and video generation studio powered by Gemini AI.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "Voice AI"],
+    "features": [
+      "Universal comic & webtoon automated chapter scraper across major portals",
+      "Dual-core OpenCV contour clustering + YOLOv8 neural panel segmentation",
+      "Speech bubble detection, OCR extraction, and character dialogue assignment",
+      "Multilingual character voice dubbing with Edge-TTS, ElevenLabs, and Gemini Audio",
+      "Professional multi-track timeline video editor with Remotion, Fabric.js, and Three.js",
+      "Automated 9:16 vertical Shorts and 16:9 cinematic video export presets"
+    ],
+    "brand": {
+      "name": "Sonikoma AI Studio",
+      "short_name": "Sonikoma",
+      "icon": "🎙️",
+      "theme_color": "#ec4899",
+      "accent_bg": "rgba(236, 72, 153, 0.12)",
+      "tag": "Anime Voice AI",
+      "primary_capability": "Gemini AI Video & Multitrack Dub"
+    }
   },
   "spatial-dimensions": {
     "title": "SPATIAL DIMENSIONS",
@@ -52,7 +127,25 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/spatial_dimensions.db)",
-    "ai_engine": "N/A"
+    "ai_engine": "N/A",
+    "description": "Interactive 3D web spatial canvas with motion dimensions and reactive sound engine.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "3D Web"],
+    "features": [
+      "Interactive 3D WebGL spatial canvas with physics-based animations",
+      "Fluid camera orbit, pan, and perspective depth navigation",
+      "Custom procedural shaders with dynamic lighting reflections",
+      "Reactive audio engine synchronized with canvas interactions",
+      "JSONL inquiries datastore for client communication captures"
+    ],
+    "brand": {
+      "name": "Spatial Dimensions",
+      "short_name": "Spatial 3D",
+      "icon": "🌐",
+      "theme_color": "#14b8a6",
+      "accent_bg": "rgba(20, 184, 166, 0.12)",
+      "tag": "3D Web Canvas",
+      "primary_capability": "WebGL Shaders & Spatial Audio"
+    }
   },
   "college-management-system": {
     "title": "COLLEGE MANAGEMENT SYSTEM",
@@ -63,7 +156,25 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/college_management.db)",
-    "ai_engine": "N/A"
+    "ai_engine": "N/A",
+    "description": "Campus hostel management, student attendance, room allocation directory, and billing workflows.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "SQLite"],
+    "features": [
+      "Campus hostel block and room allocation directory with capacity counters",
+      "Student check-in, digital attendance verification, and biometric registry",
+      "Mess meal schedule management and automated monthly billing statements",
+      "Role-based dashboard for Wardens, Caretakers, and Department Administrators",
+      "Ultra-fast embedded SQLite persistence powered by better-sqlite3"
+    ],
+    "brand": {
+      "name": "College Management System",
+      "short_name": "College ERP",
+      "icon": "🎓",
+      "theme_color": "#f59e0b",
+      "accent_bg": "rgba(245, 158, 11, 0.12)",
+      "tag": "Campus ERP",
+      "primary_capability": "Hostel Rooms, Mess & Biometrics"
+    }
   },
   "globalpulse-ai": {
     "title": "GLOBALPULSE AI",
@@ -74,7 +185,26 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/globalpulse.db)",
-    "ai_engine": "Gemini AI News Synthesizer"
+    "ai_engine": "Gemini AI News Synthesizer",
+    "path": "Soul-DevPortal-Projects/globalpulse",
+    "description": "Real-time international news aggregator and breaking alerts synthesizer powered by Gemini AI.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "Gemini AI"],
+    "features": [
+      "Real-time international news wire aggregator across 12 topic categories",
+      "Gemini AI news synthesis, multi-source fact cross-referencing, and TL;DR summaries",
+      "Breaking news alert notifications and sentiment trend scoring",
+      "Persistent offline cache powered by Python aiosqlite",
+      "Modern React 19 + Vite 8 + Tailwind CSS v4 layout with client routing"
+    ],
+    "brand": {
+      "name": "GlobalPulse AI",
+      "short_name": "GlobalPulse",
+      "icon": "📡",
+      "theme_color": "#3b82f6",
+      "accent_bg": "rgba(59, 130, 246, 0.12)",
+      "tag": "News Synthesizer",
+      "primary_capability": "Gemini Breaking News & TL;DR"
+    }
   },
   "postcraft-ai": {
     "title": "POSTCRAFT AI",
@@ -85,7 +215,26 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/postcraft.db)",
-    "ai_engine": "Integrated GenAI"
+    "ai_engine": "Integrated GenAI",
+    "path": "Soul-DevPortal-Projects/postcraft",
+    "description": "Multi-platform social media post generation, smart publishing scheduler, and AI marketing assistant.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "GenAI"],
+    "features": [
+      "AI marketing copy generator optimized for Twitter/X, LinkedIn, and Instagram",
+      "Multi-platform character limit validation and hashtag recommendations",
+      "Smart publishing calendar with scheduled queue management",
+      "Visual post preview card mimicking actual social platform layouts",
+      "Unified React 19 + Vite 8 + Tailwind CSS v4 architecture with dedicated API server"
+    ],
+    "brand": {
+      "name": "PostCraft AI",
+      "short_name": "PostCraft",
+      "icon": "✍️",
+      "theme_color": "#f97316",
+      "accent_bg": "rgba(249, 115, 22, 0.12)",
+      "tag": "Social Copy GenAI",
+      "primary_capability": "Integrated Multi-Platform GenAI"
+    }
   },
   "home-management": {
     "title": "HOME MANAGEMENT SYSTEM",
@@ -96,7 +245,25 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/paperless.db)",
-    "ai_engine": "Household & Inventory Engine"
+    "ai_engine": "Household & Inventory Engine",
+    "description": "Unified household document vault, warranty lifecycle tracker, spatial room inventory, maintenance logs, and utility telemetry OS.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "SQLite"],
+    "features": [
+      "Automated document indexing, metadata extraction, and ASN assignment",
+      "Warranty lifecycle countdowns, expiration alerts, and 1-click insurance claim packets",
+      "Spatial room & floor valuation tracking with garage fleet service history",
+      "Preventive maintenance scheduling, vendor directory, and emergency utility shutoff coordinates",
+      "High-performance SQLite WAL persistence across 40+ household API endpoints"
+    ],
+    "brand": {
+      "name": "Home Management System",
+      "short_name": "HomeManager",
+      "icon": "🏡",
+      "theme_color": "#10b981",
+      "accent_bg": "rgba(16, 185, 129, 0.12)",
+      "tag": "Household & Belongings ERP",
+      "primary_capability": "Home Inventory, Warranties, Groceries & Tasks"
+    }
   },
   "indikart": {
     "title": "INDIKART SUPER-APP",
@@ -107,7 +274,18 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4 (Client-Only)",
     "server_stack": "Client-Only SPA (localStorage)",
     "db_info": "Browser localStorage",
-    "ai_engine": "Client-Side AI Shopping Concierge"
+    "ai_engine": "Client-Side AI Shopping Concierge",
+    "description": "Localized e-commerce super-app featuring a client-side AI shopping concierge, cart persistence, and instant storefront discovery.",
+    "tags": ["React 19", "Vite 8", "Tailwind v4", "localStorage", "Client-Only"],
+    "brand": {
+      "name": "IndiKart Super-App",
+      "short_name": "IndiKart",
+      "icon": "🛍️",
+      "theme_color": "#f59e0b",
+      "accent_bg": "rgba(245, 158, 11, 0.12)",
+      "tag": "E-Commerce SPA",
+      "primary_capability": "Client-Side AI Shopping Concierge"
+    }
   },
   "blogs": {
     "title": "BLOGS STUDIO",
@@ -118,7 +296,18 @@
     "framework": "React 19 + Vite + Tailwind CSS v4 (Client-Only)",
     "server_stack": "Client-Only SPA (localStorage)",
     "db_info": "Browser localStorage",
-    "ai_engine": "Client-Side Niche & Idea Generator"
+    "ai_engine": "Client-Side Niche & Idea Generator",
+    "description": "Personal and editorial publishing platform with a client-side niche and article idea generator.",
+    "tags": ["React 19", "Vite", "Tailwind v4", "localStorage", "Client-Only"],
+    "brand": {
+      "name": "Blogs Studio",
+      "short_name": "Blogs",
+      "icon": "📝",
+      "theme_color": "#38bdf8",
+      "accent_bg": "rgba(56, 189, 248, 0.12)",
+      "tag": "Editorial Platform",
+      "primary_capability": "Client-Side Niche & Idea Generator"
+    }
   },
   "personal-email-assistant": {
     "title": "PERSONAL EMAIL ASSISTANT",
@@ -129,7 +318,18 @@
     "framework": "React 19 + Vite + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/email_assistant.db)",
-    "ai_engine": "Gemini AI + Smart Offline Fallback"
+    "ai_engine": "Gemini AI + Smart Offline Fallback",
+    "description": "AI-powered inbox copilot with Gemini drafting, smart triage, and offline heuristic fallback.",
+    "tags": ["React 19", "FastAPI", "Vite", "Tailwind v4", "Gemini AI"],
+    "brand": {
+      "name": "Personal Email Assistant",
+      "short_name": "Email AI",
+      "icon": "✉️",
+      "theme_color": "#06b6d4",
+      "accent_bg": "rgba(6, 182, 212, 0.12)",
+      "tag": "Inbox Copilot",
+      "primary_capability": "Gemini AI + Smart Offline Fallback"
+    }
   },
   "daily-standup-generator": {
     "title": "DAILY STAND-UP GENERATOR",
@@ -140,18 +340,40 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/standup.db)",
-    "ai_engine": "Gemini AI + Heuristic Stand-Up & Sprint Planner"
+    "ai_engine": "Gemini AI + Heuristic Stand-Up & Sprint Planner",
+    "description": "Automated daily stand-up and sprint planner combining Gemini AI summaries with heuristic task tracking.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "Gemini AI"],
+    "brand": {
+      "name": "Daily Stand-Up Generator",
+      "short_name": "StandUp AI",
+      "icon": "📋",
+      "theme_color": "#10b981",
+      "accent_bg": "rgba(16, 185, 129, 0.12)",
+      "tag": "Sprint Planner",
+      "primary_capability": "Gemini AI + Heuristic Stand-Up Planner"
+    }
   },
   "aether-dimension": {
     "title": "AETHER DIMENSION",
     "frontend_port": 5187,
     "backend_port": null,
-    "frontend_cmd": ["npm", "run", "dev", "--", "--port", "5187"],
+    "frontend_cmd": ["npx", "vite", "--port", "5187", "--strictPort"],
     "backend_cmd": [],
     "framework": "React 19 + Vite 6 + Three.js",
     "server_stack": "Client-Only 3D WebGL SPA",
     "db_info": "Client-Only (No Database)",
-    "ai_engine": "3D Interactive Canvas & Telemetry"
+    "ai_engine": "3D Interactive Canvas & Telemetry",
+    "description": "Interactive 3D spatial web engine built with React Three Fiber, GSAP motion choreography, and real-time telemetry.",
+    "tags": ["React 19", "Three.js", "Vite 6", "WebGL", "Client-Only"],
+    "brand": {
+      "name": "Aether Dimension",
+      "short_name": "Aether",
+      "icon": "🌌",
+      "theme_color": "#8b5cf6",
+      "accent_bg": "rgba(139, 92, 246, 0.12)",
+      "tag": "Spatial Web Engine",
+      "primary_capability": "3D Interactive Canvas & Telemetry"
+    }
   },
   "github-monitoring": {
     "title": "GITHUB LIVE REPOSITORY MONITOR",
@@ -162,7 +384,18 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
     "db_info": "SQLite (server/data/github_monitor.db)",
-    "ai_engine": "Deterministic Repo Scoring + OSINT & Secret Pattern Engine"
+    "ai_engine": "Deterministic Repo Scoring + OSINT & Secret Pattern Engine",
+    "description": "24/7 live GitHub repository monitor with deterministic scoring, WebSocket story feed, OSINT profile tracking, and pattern-only secret alerting.",
+    "tags": ["React 19", "FastAPI", "Vite 8", "Tailwind v4", "WebSocket"],
+    "brand": {
+      "name": "GitHub Live Repository Monitor",
+      "short_name": "RepoPulse",
+      "icon": "🔭",
+      "theme_color": "#3b82f6",
+      "accent_bg": "rgba(59, 130, 246, 0.12)",
+      "tag": "Live GitHub Monitor",
+      "primary_capability": "Real-Time WS Feed, OSINT & Secret Pattern Alerts"
+    }
   },
   "televault": {
     "title": "TELEVAULT",
@@ -173,7 +406,122 @@
     "framework": "React 19 + Vite 8 + Tailwind CSS v4 + MV3 Extension + Electron",
     "server_stack": "Python FastAPI + Uvicorn + Telethon MTProto",
     "db_info": "SQLite (server/data/televault.db)",
-    "ai_engine": "MTProto Concurrent Streamer + Web K/A DOM Bridge"
+    "ai_engine": "MTProto Concurrent Streamer + Web K/A DOM Bridge",
+    "description": "Bulk Telegram chat and channel video archiver featuring a Telethon MTProto Python CLI, FastAPI + React 19 dashboard, hybrid Chromium MV3 browser extension, and Electron Windows .exe app.",
+    "tags": ["React 19", "FastAPI", "Telethon", "MV3 Extension", "Electron"],
+    "features": [
+      "Shared Telethon MTProto core with 512 KiB aligned .part resume and FloodWait backoff",
+      "Standalone Python CLI (cli/televault.py) with QR/Phone auth, dry-run scan, and JSON manifest export",
+      "FastAPI + SQLite WAL backend (:8013) with real-time WebSocket queue telemetry and deduplication ledger",
+      "Hybrid Chromium MV3 browser extension for web.telegram.org (/k/ and /a/) with direct download & Python bridge",
+      "Packaged Windows Portable & NSIS Desktop .exe (Electron) with native folder picker and Explorer reveal"
+    ],
+    "brand": {
+      "name": "TeleVault",
+      "short_name": "TeleVault",
+      "icon": "📥",
+      "theme_color": "#0ea5e9",
+      "accent_bg": "rgba(14, 165, 233, 0.12)",
+      "tag": "Telegram Media Vault",
+      "primary_capability": "MTProto Bulk Video Downloader, MV3 Extension & Desktop App"
+    }
+  },
+  "oddspot": {
+    "title": "ODDSPOT STUDIO",
+    "frontend_port": 5190,
+    "backend_port": null,
+    "frontend_cmd": ["npm", "run", "dev"],
+    "backend_cmd": [],
+    "env": {
+      "PORT": "5190"
+    },
+    "framework": "React 19 + Vite 8 + Tailwind CSS v4",
+    "server_stack": "Node.js Express (serves the client)",
+    "db_info": "Firebase Firestore",
+    "ai_engine": "Google Gemini",
+    "description": "Daily \"find the odd one out\" puzzle video studio with scheduling and instant video export.",
+    "tags": ["React 19", "Express", "Vite 8", "Gemini AI"],
+    "brand": {
+      "name": "OddSpot Studio",
+      "short_name": "OddSpot",
+      "icon": "🔍",
+      "theme_color": "#06b6d4",
+      "accent_bg": "rgba(6, 182, 212, 0.12)",
+      "tag": "Puzzle Videos",
+      "primary_capability": "Daily puzzle video studio"
+    }
+  },
+  "goblin-vault": {
+    "title": "GOBLIN VAULT",
+    "kind": "game",
+    "path": "Soul-DevPortal-games/Goblin-Vault",
+    "frontend_port": 5191,
+    "backend_port": null,
+    "frontend_cmd": ["npx", "vite", "--port", "5191", "--strictPort"],
+    "backend_cmd": [],
+    "framework": "React 19 + Vite 8 + Tailwind CSS v4",
+    "server_stack": "None (browser game)",
+    "db_info": "Browser localStorage",
+    "ai_engine": "N/A",
+    "description": "Run an underground dungeon: place traps, hire goblins and defeat invading heroes.",
+    "tags": ["React 19", "Vite 8", "Canvas"],
+    "brand": {
+      "name": "Goblin Vault",
+      "short_name": "Goblin Vault",
+      "icon": "👺",
+      "theme_color": "#84cc16",
+      "accent_bg": "rgba(132, 204, 22, 0.12)",
+      "tag": "Game",
+      "primary_capability": "Dungeon management game"
+    }
+  },
+  "green-valley": {
+    "title": "GREEN VALLEY",
+    "kind": "game",
+    "path": "Soul-DevPortal-games/green-valley",
+    "frontend_port": 5192,
+    "backend_port": null,
+    "frontend_cmd": ["npx", "vite", "--port", "5192", "--strictPort"],
+    "backend_cmd": [],
+    "framework": "React 19 + Vite 8 + Tailwind CSS v4",
+    "server_stack": "None (browser game)",
+    "db_info": "Browser localStorage",
+    "ai_engine": "N/A",
+    "description": "Cozy pixel-art farming, animal care, crafting and village restoration.",
+    "tags": ["React 19", "Vite 8", "Pixel art"],
+    "brand": {
+      "name": "Green Valley",
+      "short_name": "Green Valley",
+      "icon": "🌾",
+      "theme_color": "#22c55e",
+      "accent_bg": "rgba(34, 197, 94, 0.12)",
+      "tag": "Game",
+      "primary_capability": "Farming and exploration game"
+    }
+  },
+  "neon-pulse": {
+    "title": "NEON PULSE",
+    "kind": "game",
+    "path": "Soul-DevPortal-games/neon-pulse",
+    "frontend_port": 5193,
+    "backend_port": null,
+    "frontend_cmd": ["npx", "vite", "--port", "5193", "--strictPort"],
+    "backend_cmd": [],
+    "framework": "React 19 + Vite 8 + Tailwind CSS v4",
+    "server_stack": "None (browser game)",
+    "db_info": "Browser localStorage",
+    "ai_engine": "N/A",
+    "description": "Fast arcade dodge-and-collect game on HTML5 Canvas.",
+    "tags": ["React 19", "Vite 8", "Canvas"],
+    "brand": {
+      "name": "Neon Pulse",
+      "short_name": "Neon Pulse",
+      "icon": "🎮",
+      "theme_color": "#d946ef",
+      "accent_bg": "rgba(217, 70, 239, 0.12)",
+      "tag": "Game",
+      "primary_capability": "Arcade dodge-and-collect game"
+    }
   },
   "devportal": {
     "title": "Soul Developer Portal",
@@ -183,7 +531,17 @@
     "backend_cmd": ["python", "server/main.py", "--port", "8008", "--reload"],
     "framework": "React 19 + Vite 8 + Tailwind CSS v4",
     "server_stack": "Python FastAPI + Uvicorn",
-    "db_info": "SQLite (backend/data/workspace.db)",
-    "ai_engine": "Gemini 2.5 Flash + AST Extractor"
+    "db_info": "SQLite (server/data/workspace.db)",
+    "ai_engine": "Gemini 2.5 Flash + AST Extractor",
+    "brand": {
+      "name": "Soul Developer Portal",
+      "short_name": "DevPortal",
+      "icon": "🚀",
+      "theme_color": "#6366f1",
+      "accent_bg": "rgba(99, 102, 241, 0.12)",
+      "tag": "Command Center",
+      "primary_capability": "FastAPI Runtime & AST Topology"
+    },
+    "logo": "/favicon.svg"
   }
 }

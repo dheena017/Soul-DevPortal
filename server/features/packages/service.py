@@ -5,23 +5,19 @@ Handles shared packages discovery, AST symbols, manifests, and playgrounds.
 
 from __future__ import annotations
 
-import threading
-import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from shared.paths import PACKAGES_ROOT
+from shared.scan_cache import ScanCache
 from shared.extractors.packages_crawler import crawl_packages
 from shared.extractors.markdown_parser import parse_markdown_to_blocks
 
 
-_SHARED_PKG_LOCK = threading.Lock()
-_SHARED_PACKAGES_CACHE: Dict[str, tuple[float, List[Dict[str, Any]]]] = {}
+PACKAGE_SCANS = ScanCache("packages")
 
 
 class PackageService:
-    _CACHE_TTL_SECONDS = 300.0
-
     def __init__(self, packages_root: Path = PACKAGES_ROOT):
         self.packages_root = packages_root
 
@@ -41,15 +37,7 @@ class PackageService:
 
     def get_all_packages(self, force_refresh: bool = False) -> List[Dict[str, Any]]:
         """Returns live list of all shared packages with shared thread-safe TTL cache."""
-        cache_key = str(self.packages_root.resolve())
-        with _SHARED_PKG_LOCK:
-            entry = _SHARED_PACKAGES_CACHE.get(cache_key)
-            now = time.monotonic()
-            if not force_refresh and entry is not None and (now - entry[0]) < self._CACHE_TTL_SECONDS:
-                return entry[1]
-            packages = crawl_packages(self.packages_root)
-            _SHARED_PACKAGES_CACHE[cache_key] = (time.monotonic(), packages)
-            return packages
+        return PACKAGE_SCANS.get(self.packages_root, lambda: crawl_packages(self.packages_root), force=force_refresh)
 
     def get_package_by_id(self, package_name: str) -> Optional[Dict[str, Any]]:
         """Retrieves a single package's complete metadata and AST."""
@@ -106,22 +94,26 @@ class PackageService:
             if package_name == "logger":
                 snippets = [
                     {"lang": "ts", "title": "Client Logging", "code": 'import { consoleLogger } from "@workspace/logger";\nconsoleLogger.success("APP", "Connected to Soul Workspace");'},
-                    {"lang": "python", "title": "FastAPI Middleware", "code": "from logger.external import RequestLoggingMiddleware\napp.add_middleware(RequestLoggingMiddleware)"},
+                    {"lang": "python", "title": "FastAPI Middleware", "code": "from workspace_logger import RequestLoggingMiddleware, setup_colored_logging\nsetup_colored_logging()\napp.add_middleware(RequestLoggingMiddleware)"},
+                    {"lang": "python", "title": "Secret Masking", "code": 'from workspace_logger import mask_sensitive_text, sanitize_dict\nprint(mask_sensitive_text("Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig"))'},
                 ]
             elif package_name == "runner":
                 snippets = [
                     {"lang": "bash", "title": "Run Monorepo", "code": "soul-runner all --kill-port"},
-                    {"lang": "python", "title": "Port Clearance", "code": "from runner.internal.ports import ensure_port_free\nensure_port_free(8000)"},
+                    {"lang": "bash", "title": "Directory Tree & Doctor", "code": "soul-runner tree --packages\nsoul-runner doctor"},
+                    {"lang": "python", "title": "Port Clearance", "code": "from workspace_runner import ensure_port_free\nensure_port_free(8000)"},
                 ]
             elif package_name == "config":
                 snippets = [
-                    {"lang": "ts", "title": "Tailwind Preset", "code": 'import workspacePreset from "@workspace/config/tailwind/preset";\nexport default { presets: [workspacePreset] };'},
+                    {"lang": "ts", "title": "Tailwind Preset", "code": 'import { tokens, preset } from "@workspace/config";\nexport default { presets: [preset] };'},
+                    {"lang": "python", "title": "Port Registry", "code": 'from workspace_config import get_project_ports, load_live_port_registry\nclient_port, server_port = get_project_ports("apexmind")'},
+                    {"lang": "bash", "title": "Port Audit CLI", "code": "soul-ports --busy-only"},
                 ]
             else:
                 py_mod = package_name.replace("-", "_")
                 snippets = [
-                    {"lang": "ts", "title": "React / Vite Facade", "code": f'import {{ getPackageMeta }} from "@workspace/{package_name}";\nconst meta = getPackageMeta();'},
-                    {"lang": "python", "title": "FastAPI Router", "code": f"from {py_mod}.external import router, get_capabilities\napp.include_router(router)"},
+                    {"lang": "ts", "title": "TypeScript Import", "code": f'import * as pkg from "@workspace/{package_name}";'},
+                    {"lang": "python", "title": "Python Import", "code": f"import {py_mod}"},
                 ]
             return {
                 "id": package_name,

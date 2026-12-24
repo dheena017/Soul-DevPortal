@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-basalt: #141210;
+  --color-stone: #1d1a17;
+  --color-ashlar: #26221e;
+  --color-iron: #3a332c;
+  --color-parchment: #f4efe6;
+  --color-limestone: #a89f91;
+  --color-gold: #e5a93b;
+  --color-gold-bright: #f5c768;
+  --color-ember: #d94a38;
+  --color-emerald-loot: #2ea06b;
+  --color-amethyst: #9b6bff;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #141210;
+    color: #f4efe6;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom polished warm dark scrollbars for dungeon, modals, and management docks */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141210;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3A332C;
+  border-radius: 4px;
+  border: 1px solid #1D1A17;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E5A93B;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes titleBackdropBreathe {
+  0%,
+  100% {
+    transform: scale(1.01);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(18px, -180px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-title-breathe {
+  animation: titleBackdropBreathe 24s ease-in-out infinite;
+}
+
+.animate-ember-rise {
+  animation: emberRise var(--ember-dur, 7s) ease-out infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

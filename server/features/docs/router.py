@@ -18,6 +18,12 @@ def get_docs_navigation():
     return service.get_navigation()
 
 
+@router.get("/guides")
+def get_docs_guides():
+    """The guides the portal lists, with their titles, icons and topics, read from each folder's guide.json."""
+    return service.get_guides()
+
+
 @router.get("/list-all")
 def get_docs_list_all():
     """Recursively auto-discovers every markdown file across all 4 categories."""

@@ -26,16 +26,14 @@ CLR_YELLOW = "\033[93m"
 CLR_CYAN = "\033[96m"
 CLR_WHITE = "\033[97m"
 
+REGISTRY = json.loads((_ROOT / "projects.json").read_text(encoding="utf-8"))
+PORTAL = REGISTRY.get("devportal", {})
 PROJECTS = [
-    ("apexmind", "ApexMind", 5173, 8000),
-    ("outpass-system", "Outpass Management System", 5174, 8001),
-    ("free-api-hub", "Free API Hub", 5175, 8002),
-    ("sonikoma", "Sonikoma AI Studio", 5176, 8006),
-    ("spatial-dimensions", "Spatial Dimensions", 5177, 8007),
-    ("college-management-system", "College Management System", 5178, 8005),
-    ("globalpulse-ai", "GlobalPulse AI", 5179, 8003),
-    ("postcraft-ai", "PostCraft AI Studio", 5180, 8004),
+    (pid, spec.get("title") or pid, spec.get("frontend_port"), spec.get("backend_port"))
+    for pid, spec in REGISTRY.items()
+    if pid != "devportal"
 ]
+PORT_COUNT = sum(bool(spec.get(key)) for spec in REGISTRY.values() for key in ("frontend_port", "backend_port"))
 
 
 def clear_screen():
@@ -61,7 +59,7 @@ def run_cmd(cmd_list):
 def select_project():
     print(f"\n{CLR_BOLD}Select a Project to Launch:{CLR_RESET}\n")
     for i, (pid, title, fe, be) in enumerate(PROJECTS, 1):
-        print(f"  {CLR_CYAN}[{i}]{CLR_RESET} {title:<28} {CLR_DIM}(FE :{fe} / BE :{be}){CLR_RESET}")
+        print(f"  {CLR_CYAN}[{i}]{CLR_RESET} {title:<28} {CLR_DIM}(FE :{fe or '—'} / BE :{be or '—'}){CLR_RESET}")
     print(f"  {CLR_DIM}[0] Back to main menu{CLR_RESET}")
 
     choice = input(f"\n{CLR_BOLD}Enter choice [1-{len(PROJECTS)}]: {CLR_RESET}").strip()
@@ -92,15 +90,15 @@ def main():
         clear_screen()
         print_banner()
         print(f"{CLR_BOLD}Primary Workflows:{CLR_RESET}")
-        print(f"  {CLR_GREEN}[1]{CLR_RESET}  🚀 Start All Applications ({CLR_DIM}dev:all — 8 apps + Portal Hub{CLR_RESET})")
-        print(f"  {CLR_GREEN}[2]{CLR_RESET}  💻 Start DevPortal Hub Only ({CLR_DIM}client :5181 + server :8008{CLR_RESET})")
-        print(f"  {CLR_CYAN}[3]{CLR_RESET}  🎯 Start a Single Project ({CLR_DIM}select from 8 consumer apps{CLR_RESET})")
-        print(f"  {CLR_YELLOW}[4]{CLR_RESET}  🎨 Start All Clients Only ({CLR_DIM}ports 5173 - 5181{CLR_RESET})")
-        print(f"  {CLR_YELLOW}[5]{CLR_RESET}  ⚙️  Start All Servers Only ({CLR_DIM}ports 8000 - 8008{CLR_RESET})")
+        print(f"  {CLR_GREEN}[1]{CLR_RESET}  🚀 Start All Applications ({CLR_DIM}dev:all — {len(PROJECTS)} apps + Portal Hub{CLR_RESET})")
+        print(f"  {CLR_GREEN}[2]{CLR_RESET}  💻 Start DevPortal Hub Only ({CLR_DIM}client :{PORTAL.get('frontend_port')} + server :{PORTAL.get('backend_port')}{CLR_RESET})")
+        print(f"  {CLR_CYAN}[3]{CLR_RESET}  🎯 Start a Single Project ({CLR_DIM}select from {len(PROJECTS)} apps{CLR_RESET})")
+        print(f"  {CLR_YELLOW}[4]{CLR_RESET}  🎨 Start All Clients Only")
+        print(f"  {CLR_YELLOW}[5]{CLR_RESET}  ⚙️  Start All Servers Only")
 
         print(f"\n{CLR_BOLD}Diagnostics & Management:{CLR_RESET}")
-        print(f"  {CLR_CYAN}[6]{CLR_RESET}  🔌 View Port Matrix ({CLR_DIM}inspect 18 monorepo ports{CLR_RESET})")
-        print(f"  {CLR_RED}[7]{CLR_RESET}  🧹 Kill All Monorepo Ports ({CLR_DIM}free all 18 ports{CLR_RESET})")
+        print(f"  {CLR_CYAN}[6]{CLR_RESET}  🔌 View Port Matrix ({CLR_DIM}inspect {PORT_COUNT} monorepo ports{CLR_RESET})")
+        print(f"  {CLR_RED}[7]{CLR_RESET}  🧹 Kill All Monorepo Ports ({CLR_DIM}free all {PORT_COUNT} ports{CLR_RESET})")
         print(f"  {CLR_CYAN}[8]{CLR_RESET}  🩺 Probe Health of Backend APIs ({CLR_DIM}/api/health check{CLR_RESET})")
 
         print(f"\n{CLR_BOLD}Packages & Maintenance:{CLR_RESET}")

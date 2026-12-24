@@ -9,11 +9,11 @@ import importlib
 import os
 import shutil
 import sys
-import sysconfig
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from shared.paths import DOCS_ROOT, PACKAGES_ROOT, PROJECTS_ROOT, WORKSPACE_ROOT
+from shared.paths import DOCS_ROOT, GAMES_ROOT, PACKAGES_ROOT, PROJECTS_ROOT, WORKSPACE_ROOT
+from shared.process_env import build_workspace_env
 
 
 def _get_winpty_process() -> Any:
@@ -126,11 +126,18 @@ class TerminalService:
 
     @staticmethod
     def _find_git_bash() -> Optional[str]:
-        candidates = [
-            shutil.which("bash"),
-            r"C:\Program Files\Git\bin\bash.exe",
-            r"C:\Program Files (x86)\Git\bin\bash.exe",
-        ]
+        # Git can be installed on any drive or only for one user, so ask Windows for the folders
+        git_bin = shutil.which("git")
+        git_roots = [parent for parent in Path(git_bin).resolve().parents[:3]] if git_bin else []
+        for variable, folder in (
+            ("ProgramFiles", "Git"),
+            ("ProgramW6432", "Git"),
+            ("ProgramFiles(x86)", "Git"),
+            ("LOCALAPPDATA", "Programs/Git"),
+        ):
+            if os.environ.get(variable):
+                git_roots.append(Path(os.environ[variable]) / folder)
+        candidates = [shutil.which("bash"), *(str(root / "bin" / "bash.exe") for root in git_roots)]
         for candidate in candidates:
             if candidate and Path(candidate).is_file():
                 # Avoid WSL bash.exe in System32 if Git Bash is available, unless it's the only one
@@ -243,23 +250,7 @@ class TerminalService:
         profile = cls.resolve_profile(profile_id)
         argv = [profile["command"], *profile.get("args", [])]
 
-        env = os.environ.copy()
-        extra_paths = [
-            str(WORKSPACE_ROOT / "node_modules" / ".bin"),
-            str(Path(sys.executable).parent),
-            str(Path(sys.executable).parent / "Scripts"),
-        ]
-        scripts_dir = sysconfig.get_path("scripts")
-        if scripts_dir:
-            extra_paths.append(scripts_dir)
-        existing_path = env.get("PATH", "")
-        env["PATH"] = os.pathsep.join([p for p in extra_paths if p and Path(p).is_dir()] + ([existing_path] if existing_path else []))
-        env["TERM"] = "xterm-256color"
-        env["COLORTERM"] = "truecolor"
-        env["FORCE_COLOR"] = "1"
-        env["PYTHONUNBUFFERED"] = "1"
-        env["PYTHONIOENCODING"] = "utf-8"
-        env["PYTHONUTF8"] = "1"
+        env = build_workspace_env({"TERM": "xterm-256color", "COLORTERM": "truecolor", "FORCE_COLOR": "1"})
 
         safe_rows = max(2, min(int(rows), 500))
         safe_cols = max(10, min(int(cols), 500))
@@ -285,6 +276,16 @@ class TerminalService:
                             "label": f"Project · {child.name}",
                             "path": str(child.resolve()),
                             "relativePath": f"Soul-DevPortal-Projects/{child.name}",
+                        }
+                    )
+        if GAMES_ROOT.is_dir():
+            for child in sorted(GAMES_ROOT.iterdir()):
+                if child.is_dir() and not child.name.startswith("."):
+                    directories.append(
+                        {
+                            "label": f"Game · {child.name}",
+                            "path": str(child.resolve()),
+                            "relativePath": f"Soul-DevPortal-games/{child.name}",
                         }
                     )
         if PACKAGES_ROOT.is_dir():

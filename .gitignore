@@ -25,6 +25,7 @@ dist/
 dist-ssr/
 dist-electron/
 release/
+electron/release/
 build/
 **/build/
 build-release/
@@ -197,3 +198,10 @@ Thumbs.db
 
 # Separate Repository
 Soul-DevPortal-Packages/
+
+# Portal runtime data (database, logs, saved hardware scan)
+server/data/*
+!server/data/.gitkeep
+
+# Third-party repos kept locally for ideas (each has its own license)
+Soul-DevPortal-Reference-Repos/

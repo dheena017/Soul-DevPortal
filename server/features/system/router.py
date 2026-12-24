@@ -22,6 +22,8 @@ from features.system.service import SystemService
 router = APIRouter(prefix="/system", tags=["Computer & Performance Monitor"])
 service = SystemService()
 
+_LIVE_LISTS = {"processes", "activeConnections", "activePorts", "history", "topDiskIo", "topMemory", "topCpu"}
+
 
 @router.get("/specs")
 def get_system_specs():
@@ -30,9 +32,12 @@ def get_system_specs():
 
 
 @router.get("/live")
-def get_system_live(window_sec: int = Query(default=60, ge=30, le=900)):
-    """Returns instant live performance telemetry + windowed history ring buffer."""
-    return service.get_live(window_sec=window_sec)
+def get_system_live(window_sec: int = Query(default=60, ge=30, le=900), summary: bool = False):
+    """Returns live performance telemetry; `summary` leaves out the process, port and history lists."""
+    data = service.get_live(window_sec=window_sec)
+    if summary:
+        return {key: value for key, value in data.items() if key not in _LIVE_LISTS}
+    return data
 
 
 @router.get("/stream")

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from shared.paths import DOCS_ROOT
-from shared.extractors.docs_crawler import crawl_docs_hierarchy
+from shared.extractors.docs_crawler import crawl_doc_guides, crawl_docs_hierarchy
 from shared.extractors.markdown_parser import parse_markdown_to_blocks
 
 
@@ -20,6 +20,10 @@ class DocService:
     def get_navigation(self) -> List[Dict[str, Any]]:
         """Returns the 4 main navigation categories, their topics, and available tabs."""
         return crawl_docs_hierarchy(self.docs_root)
+
+    def get_guides(self) -> List[Dict[str, Any]]:
+        """The guides the portal lists: one per docs folder with a guide.json."""
+        return crawl_doc_guides(self.docs_root)
 
     def get_all_docs(self) -> List[Dict[str, Any]]:
         """Recursively flattens all discovered markdown files across all 4 categories."""

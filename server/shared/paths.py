@@ -17,6 +17,7 @@ WORKSPACE_ROOT = Path(_env_workspace).resolve() if _env_workspace else SERVER_DI
 
 # Core monorepo directories
 PROJECTS_ROOT = WORKSPACE_ROOT / "Soul-DevPortal-Projects"
+GAMES_ROOT = WORKSPACE_ROOT / "Soul-DevPortal-games"
 PACKAGES_ROOT = WORKSPACE_ROOT / "Soul-DevPortal-Packages"
 DOCS_ROOT = WORKSPACE_ROOT / "Soul-DevPortal-Docs"
 

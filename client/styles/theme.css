@@ -1,0 +1,139 @@
+/* ==========================================================================
+   SOUL DEVELOPER PORTAL - THEME & TAILWIND CSS ENGINE
+   🌑 Sonikoma Dark Palette System & Universal Design Tokens
+   ========================================================================== */
+
+@import "tailwindcss" source(none);
+@source "../../index.html";
+@source "../**/*.{js,ts,jsx,tsx}";
+
+:root {
+  /* ── Core Obsidian Dark Palette ── */
+  --page-bg: #070708;
+  --surface-inset: #09090c;
+  --surface-card: #111115;
+  --surface: #151519;
+  --surface-raised: #16161c;
+  --surface-hover: #1c1c21;
+  --surface-active: #212126;
+
+  /* ── Borders ── */
+  --border: #212126;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-muted: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-active: #ffffff;
+
+  /* ── Typography Colors ── */
+  --text-primary: #ffffff;
+  --text-secondary: #babbc3;
+  --text-muted: #98989a;
+
+  /* ── Accent & Pillar Colors ── */
+  --accent-sky: #38bdf8;
+  --accent-indigo: #818cf8;
+  --accent-purple: #a855f7;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #ef4444;
+  --accent-neutral: #ffffff;
+
+  /* ── Radii (matches Tailwind CSS v4 standard sharp scale) ── */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+}
+
+/* ── Universal Reset & Base Styles ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* ── Selection & Focus ── */
+::selection {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid rgba(244, 244, 245, 0.7);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Universal WebKit Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--page-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #33333d;
+}
+
+/* ── Custom Scrollbar Utility ── */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #33333d;
+}
+
+/* ── Floating Electron Overlay Mode (Zero-Flash Transparency) ── */
+html.soul-overlay-mode,
+html.soul-overlay-mode body,
+html.soul-overlay-mode #root {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  overflow: hidden !important;
+  width: 100%;
+  height: 100%;
+}

@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -36,7 +37,7 @@ def _format_relative_time(dt: datetime) -> str:
 def _get_path_meta(target_path: Path) -> Dict[str, Any]:
     try:
         out = subprocess.check_output(
-            ["git", "log", "-n", "1", "--pretty=format:%cI|%cr|%h", "--", str(target_path)],
+            ["git", "-C", str(target_path), "log", "-n", "1", "--pretty=format:%cI|%cr|%h", "--", "."],
             text=True,
             stderr=subprocess.DEVNULL,
             timeout=2.0,
@@ -116,10 +117,13 @@ def crawl_packages(packages_root: Path) -> List[Dict[str, Any]]:
     if not packages_root.is_dir():
         return packages
 
-    for pkg_dir in sorted(packages_root.iterdir()):
-        if not pkg_dir.is_dir() or pkg_dir.name.startswith(".") or pkg_dir.name.startswith("__"):
-            continue
+    pkg_dirs = [d for d in sorted(packages_root.iterdir()) if d.is_dir() and not d.name.startswith((".", "__"))]
 
+    # One git process per package is slow in sequence, so run them in parallel
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        git_meta_by_dir = {d: pool.submit(_get_path_meta, d) for d in pkg_dirs}
+
+    for pkg_dir in pkg_dirs:
         pkg_id = pkg_dir.name
         npm_manifest = read_json_manifest(pkg_dir / "package.json")
         py_manifest = read_pyproject_toml(pkg_dir / "pyproject.toml")
@@ -165,7 +169,7 @@ def crawl_packages(packages_root: Path) -> List[Dict[str, Any]]:
             {"id": "playground", "label": "Playground", "hasData": True},
         ]
 
-        git_meta = _get_path_meta(pkg_dir)
+        git_meta = git_meta_by_dir[pkg_dir].result()
 
         readme_path = pkg_dir / "README.md"
         readme_blocks = (
@@ -195,8 +199,8 @@ def crawl_packages(packages_root: Path) -> List[Dict[str, Any]]:
         ]
         py_module = py_dirs[0] if py_dirs else None
         preview_data = _load_package_preview(pkg_dir)
-        if preview_data.get("hasPreview") and "preview" not in tabs:
-            tabs.append("preview")
+        if preview_data.get("hasPreview") :
+            tabs.append({"id": "preview", "label": "Preview", "hasData": True})
 
         packages.append({
             "id": pkg_id,
@@ -205,6 +209,8 @@ def crawl_packages(packages_root: Path) -> List[Dict[str, Any]]:
             "version": version,
             "license": npm_manifest.get("license") or "MIT",
             "description": description,
+            # How the portal shows the package (icon, colour theme, role, tags, scope): "portal" in its package.json
+            "portal": npm_manifest.get("portal") or None,
             "relativePath": f"Soul-DevPortal-Packages/{pkg_id}",
             "language": "Python + TypeScript" if py_manifest.get("name") else "TypeScript",
             "hasNpmManifest": bool(npm_manifest),

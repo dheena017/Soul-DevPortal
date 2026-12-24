@@ -1,0 +1,31 @@
+{
+  "id": "networking-and-ports",
+  "slug": "port-architecture",
+  "title": "Port Architecture & Networking",
+  "breadcrumb": "Soul Workspace / Port Architecture",
+  "description": "Complete network topology, strict non-overlapping port allocation matrix (client :5173+ / server :8000+), reverse proxy architecture, and socket management runbooks.",
+  "icon": "🌐",
+  "category": "ports",
+  "badge": "PORT MATRIX",
+  "version": "1.4.0",
+  "targetAudience": "Full-Stack Developers & DevOps",
+  "aliases": [
+    "ports",
+    "port-architecture",
+    "ports-guide",
+    "03-networking-and-ports"
+  ],
+  "topics": [
+    "Client Ports :5173+",
+    "Server Ports :8000+",
+    "Vite Reverse Proxy Rules",
+    "Socket Prober Architecture",
+    "Process Concurrency"
+  ],
+  "keyHighlights": [
+    "Dedicated static port assignments ensuring concurrent execution of all applications",
+    "Standardized proxy routing: /api -> localhost:800x with zero CORS issues in development",
+    "Kernel-level non-blocking socket probing and automated force-termination CLI"
+  ],
+  "complianceStatus": "Fully Orchestrated"
+}

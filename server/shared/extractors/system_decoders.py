@@ -8,6 +8,11 @@ import platform
 import re
 from typing import Any, Dict, List, Optional
 
+from shared.config import CLIENT_PORT, PORT
+from shared.extractors.manifest_reader import read_json_manifest
+from shared.paths import ROOT_PROJECTS_JSON
+from shared.project_registry import PORTAL_ID
+
 JEDEC_RAM_VENDORS: Dict[str, str] = {
     "802C": "Micron Technology",
     "01BA": "Crucial / Micron",
@@ -257,14 +262,6 @@ COMMON_PORT_SERVICES: Dict[int, str] = {
     5040: "Connected Devices",
     5050: "Device Sync / UDP",
     5173: "Vite Dev Client",
-    5174: "Vite Dev Client",
-    5175: "Vite Dev Client",
-    5176: "Sonikoma AI Client",
-    5177: "Outpass Client",
-    5178: "Free API Hub Client",
-    5179: "Spatial Client",
-    5180: "College Portal Client",
-    5181: "Soul-DevPortal Client",
     5353: "mDNS / Bonjour",
     5355: "LLMNR Discovery",
     5432: "PostgreSQL",
@@ -273,10 +270,6 @@ COMMON_PORT_SERVICES: Dict[int, str] = {
     6880: "Proxy Control",
     7680: "Delivery Optimization",
     8000: "Python FastAPI",
-    8005: "ApexMind API",
-    8006: "Sonikoma AI API",
-    8007: "Outpass API",
-    8008: "Soul-DevPortal API",
     8080: "HTTP Proxy / Server",
     8881: "Local HTTP / Service",
     8884: "Windows Local Listener",
@@ -284,8 +277,19 @@ COMMON_PORT_SERVICES: Dict[int, str] = {
     27017: "MongoDB",
 }
 
-SOUL_PORTAL_PORTS = {5181, 8008}
-WORKSPACE_APP_PORTS = {5173, 5174, 5175, 5176, 5177, 5178, 5179, 5180, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007}
+SOUL_PORTAL_PORTS = {CLIENT_PORT, PORT}
+WORKSPACE_APP_PORTS: set[int] = set()
+
+# Workspace apps name their own ports in projects.json
+for _pid, _spec in read_json_manifest(ROOT_PROJECTS_JSON).items():
+    if _pid == PORTAL_ID:
+        continue
+    _title = str(_spec.get("title") or _pid.replace("-", " ")).title()
+    for _key, _kind in (("frontend_port", "Client"), ("backend_port", "API")):
+        if _spec.get(_key):
+            WORKSPACE_APP_PORTS.add(_spec[_key])
+            COMMON_PORT_SERVICES[_spec[_key]] = f"{_title} {_kind}"
+COMMON_PORT_SERVICES.update({CLIENT_PORT: "Soul-DevPortal Client", PORT: "Soul-DevPortal API"})
 
 INTEL_MODEL_MAP: Dict[int, str] = {
     126: "Ice Lake (10th Gen)",

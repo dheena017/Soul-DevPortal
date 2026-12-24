@@ -1,0 +1,30 @@
+{
+  "id": "cheatsheets",
+  "slug": "compliance-cheatsheet",
+  "title": "Compliance Cheatsheet & Runbooks",
+  "breadcrumb": "Soul Workspace / Compliance Cheatsheet",
+  "description": "Quick-reference operational checklists, master scripts, single-template direct CLI commands, pre-commit audit gates, and SQLite WAL emergency runbooks.",
+  "icon": "⚡",
+  "category": "cheatsheet",
+  "badge": "OPERATIONAL RUNBOOKS",
+  "version": "1.0.0",
+  "targetAudience": "All Developers, Architects & DevOps",
+  "aliases": [
+    "cheatsheet",
+    "compliance-cheatsheet",
+    "04-cheatsheets"
+  ],
+  "topics": [
+    "Master Root Scripts",
+    "Direct CLI Project Launchers",
+    "Pre-Commit Compliance Checklist",
+    "SQLite WAL Emergency Commands",
+    "Socket Conflict Termination"
+  ],
+  "keyHighlights": [
+    "Root workspace execution over fragmented sub-directory commands",
+    "Strict pre-commit zero-drift compliance audit gate across all micro-apps",
+    "Instant socket cleanup and process termination CLI runbooks"
+  ],
+  "complianceStatus": "100% Monorepo Compliant"
+}

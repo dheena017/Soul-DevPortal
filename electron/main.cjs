@@ -19,14 +19,22 @@ const os = require('node:os');
 const path = require('node:path');
 
 const BACKEND_HOST = '127.0.0.1';
-const DEV_BACKEND_PORT = 8008;
-const DEV_VITE_PORT = 5181;
+const APP_ROOT = path.resolve(__dirname, '..');
+// Same order as server/shared/config.py: environment first, then projects.json, then the defaults
+const portalSpec = readJsonFile(path.join(APP_ROOT, 'projects.json')).devportal || {};
+const DEV_BACKEND_PORT = Number(process.env.SOUL_SERVER_PORT || portalSpec.backend_port || 8008);
+const DEV_VITE_PORT = Number(process.env.SOUL_CLIENT_PORT || portalSpec.frontend_port || 5181);
+const REPOSITORY_URL = String(readJsonFile(path.join(APP_ROOT, 'package.json')).repository?.url || '')
+  .replace(/^git\+/, '')
+  .replace(/\.git$/, '');
 const DESKTOP_CLIENT_PORT_START = 5281;
 const DESKTOP_CLIENT_PORT_END = 5299;
 const DESKTOP_BACKEND_PORT_START = 18008;
 const DESKTOP_BACKEND_PORT_END = 18025;
-const IS_DEV = process.argv.includes('--dev') || process.env.SOUL_DESKTOP_DEV === '1';
 const IS_SMOKE = process.argv.includes('--smoke');
+// From a checkout the app is a window on the website itself: the same pages, backend and data as `npm run dev`, so a
+// change to the website is a change here too. Only the installed .exe and the smoke test use the built copy in dist/.
+const IS_DEV = !app.isPackaged && !IS_SMOKE;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -71,6 +79,16 @@ if (IS_SMOKE) {
   }
 }
 
+function readJsonFile(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8')) || {};
+  } catch {
+    return {};
+  }
+}
+
+const getSettingsPath = () => path.join(app.getPath('userData'), 'settings.json');
+
 function isFullWorkspaceDir(dir) {
   try {
     return (
@@ -102,15 +120,23 @@ function resolveWorkspaceRoot() {
     return path.resolve(envRoot);
   }
 
-  const devRoot = path.resolve(__dirname, '..');
-  if (isFullWorkspaceDir(devRoot)) {
+  // Folder picked from the menu on this computer; ignored once it is moved or deleted
+  const savedRoot = readJsonFile(getSettingsPath()).workspaceRoot;
+  if (app.isPackaged && savedRoot && (isFullWorkspaceDir(savedRoot) || isStandaloneWorkspaceDir(savedRoot))) {
+    return path.resolve(savedRoot);
+  }
+
+  // Started from a checkout: that checkout is the workspace, even when no projects are cloned yet
+  const devRoot = APP_ROOT;
+  if (!app.isPackaged || isFullWorkspaceDir(devRoot)) {
     return devRoot;
   }
 
   const probeStarts = [
+    process.env.PORTABLE_EXECUTABLE_DIR, // the portable .exe unpacks to a temp folder; this is where it really is
     path.dirname(app.getPath('exe')),
     process.cwd(),
-  ];
+  ].filter(Boolean);
   for (const startDir of probeStarts) {
     let cur = startDir;
     for (let i = 0; i < 6; i += 1) {
@@ -152,6 +178,33 @@ function resolveWorkspaceRoot() {
   return process.resourcesPath && fs.existsSync(path.join(process.resourcesPath, 'server', 'main.py'))
     ? process.resourcesPath
     : devRoot;
+}
+
+async function chooseWorkspaceFolder() {
+  const picked = await dialog.showOpenDialog({
+    title: 'Choose the Soul DevPortal workspace folder',
+    defaultPath: activeWorkspaceRoot || app.getPath('home'),
+    properties: ['openDirectory'],
+  });
+  const folder = picked.filePaths[0];
+  if (picked.canceled || !folder) return;
+  if (!isFullWorkspaceDir(folder) && !isStandaloneWorkspaceDir(folder)) {
+    dialog.showErrorBox(
+      'Not a Soul DevPortal workspace',
+      `${folder}\n\nChoose the folder that contains projects.json and Soul-DevPortal-Projects.`
+    );
+    return;
+  }
+  try {
+    const settings = { ...readJsonFile(getSettingsPath()), workspaceRoot: folder };
+    fs.writeFileSync(getSettingsPath(), JSON.stringify(settings, null, 2), 'utf8');
+  } catch (err) {
+    dialog.showErrorBox('Could not save the workspace folder', err?.message || String(err));
+    return;
+  }
+  app.relaunch(process.env.PORTABLE_EXECUTABLE_FILE ? { execPath: process.env.PORTABLE_EXECUTABLE_FILE } : undefined);
+  isQuitting = true;
+  app.quit();
 }
 
 function resolveServerDir(workspaceRoot) {
@@ -324,8 +377,7 @@ function spawnPythonBackend(workspaceRoot, serverDir, targetPort) {
   const env = {
     ...process.env,
     PYTHONUNBUFFERED: '1',
-    PORT: String(targetPort),
-    HOST: BACKEND_HOST,
+    SOUL_SERVER_PORT: String(targetPort),
     SOUL_WORKSPACE_ROOT: workspaceRoot,
     SOUL_DATA_DIR: dataDir,
     SOUL_PACKAGE_JSON: packageJsonPath,
@@ -423,7 +475,7 @@ function spawnViteDevServer(workspaceRoot, targetPort = DEV_VITE_PORT) {
     [viteBin, '--port', String(targetPort), '--strictPort', '--host', BACKEND_HOST],
     {
       cwd: workspaceRoot,
-      env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+      env: { ...process.env, ELECTRON_RUN_AS_NODE: '1', SOUL_SERVER_PORT: String(activeBackendPort) },
       windowsHide: true,
       stdio: ['ignore', 'pipe', 'pipe'],
     }
@@ -548,6 +600,9 @@ function startStaticAppServer(distDir) {
             res.end(content);
           });
         });
+
+        // Node's 5-minute limit would cut off large Drive uploads
+        server.requestTimeout = 0;
 
         server.on('upgrade', (req, socket, head) => {
           if (!req.url || !(req.url === '/api' || req.url.startsWith('/api/'))) {
@@ -839,6 +894,7 @@ function toggleAlwaysOnTop() {
 }
 
 async function restartBackend() {
+  const restarted = Boolean(spawnedBackend); // the one started by `npm run dev` is restarted there, with [r]
   if (spawnedBackend) {
     killChildTree(spawnedBackend);
     spawnedBackend = null;
@@ -846,7 +902,7 @@ async function restartBackend() {
   if (activeWorkspaceRoot && activeServerDir) {
     await ensureBackend(activeWorkspaceRoot, activeServerDir);
   }
-  return { restarted: true, port: activeBackendPort };
+  return { restarted, port: activeBackendPort };
 }
 
 function openInVSCode(targetPath) {
@@ -937,6 +993,8 @@ function buildAppMenu() {
         { label: 'Everyday Utilities: Notes & Journal', accelerator: 'CmdOrCtrl+8', click: () => navigateWindow('everyday/notes') },
         { label: 'Everyday Utilities: Focus Timer & Breathing', accelerator: 'CmdOrCtrl+9', click: () => navigateWindow('everyday/focus') },
         { type: 'separator' },
+        // Run from a checkout, the app always uses that checkout
+        ...(app.isPackaged ? [{ label: 'Choose Workspace Folder…', click: () => void chooseWorkspaceFolder() }] : []),
         {
           label: 'Open Workspace in Explorer',
           click: () => activeWorkspaceRoot && shell.openPath(activeWorkspaceRoot),
@@ -1008,7 +1066,8 @@ function buildAppMenu() {
       submenu: [
         {
           label: 'Open GitHub Repository',
-          click: () => shell.openExternal('https://github.com/dheena017/Soul-DevPortal'),
+          visible: Boolean(REPOSITORY_URL),
+          click: () => shell.openExternal(REPOSITORY_URL),
         },
         {
           label: 'Open FastAPI Swagger',
@@ -1220,11 +1279,11 @@ async function createMainWindow() {
       }
     }
   } else {
-    const distDir = path.resolve(__dirname, '..', 'dist');
+    const distDir = path.resolve(__dirname, '..', 'client', 'dist');
     if (!fs.existsSync(path.join(distDir, 'index.html'))) {
       dialog.showErrorBox(
         'Soul DevPortal Build Missing',
-        'dist/index.html was not found. Run "npm run build" or "npm run desktop" first.'
+        'client/dist/index.html was not found. Run "npm run build" or "npm run desktop" first.'
       );
       app.quit();
       return;
@@ -1252,8 +1311,7 @@ async function createMainWindow() {
           let hasPortalHeading = false;
           for (let i = 0; i < 20; i += 1) {
             await wait(200);
-            const txt = document.body.innerText || '';
-            if (txt.includes('Developer Hub & Platform Consoles') || txt.includes('Developer Portal Hub')) {
+            if (document.querySelector('main h1')?.textContent === 'Developer Hub') {
               hasPortalHeading = true;
               break;
             }
@@ -1289,7 +1347,7 @@ async function createMainWindow() {
               }
               hasDesktopActionBtn =
                 modalText.includes('Download App (.exe)') ||
-                modalText.includes('Download v0.0.1 (.exe)') ||
+                /Download v[\\d.]+ \\(\\.exe\\)/.test(modalText) ||
                 modalText.includes('Open Desktop App') ||
                 modalText.includes('Desktop Shortcut') ||
                 modalText.includes('Shortcut Ready');
@@ -1331,16 +1389,16 @@ async function createMainWindow() {
           let canAddTask = false;
           if (hasTasksPage) {
             const origTasksRes = await fetch('/api/workspace-tools/state/tasks').then((r) => r.json()).catch(() => null);
+            // The form opens in a dialog, so press the page's own button first
+            Array.from(document.querySelectorAll('main button')).find((b) => (b.innerText || '').trim().startsWith('Add Task'))?.click();
+            await wait(300);
             const taskInput = document.querySelector('input[aria-label="New task title"]');
-            const addTaskBtn = Array.from(document.querySelectorAll('button[type="submit"]')).find((b) =>
-              (b.innerText || '').includes('Add Task')
-            );
-            if (taskInput && addTaskBtn) {
+            if (taskInput?.form) {
               const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
               setter.call(taskInput, 'Smoke Verify Task');
               taskInput.dispatchEvent(new Event('input', { bubbles: true }));
               await wait(60);
-              addTaskBtn.click();
+              taskInput.form.requestSubmit();
               await wait(220);
               canAddTask = (document.body.innerText || '').includes('Smoke Verify Task');
               if (origTasksRes && origTasksRes.exists) {
@@ -1352,7 +1410,7 @@ async function createMainWindow() {
               }
             }
           }
-          const hasChangelogPage = await checkRoute('changelog', 'Track new features, improvements, and bug fixes');
+          const hasChangelogPage = await checkRoute('changelog', 'improvements & fixes');
           const hasNotesPage = await checkRoute('notes', 'Notes & Journal');
           const hasToolsPage = await checkRoute('tools', 'Everyday Utilities');
           let clockPopoverFitsViewport = false;
@@ -1569,7 +1627,9 @@ if (!gotSingleInstanceLock) {
     return false;
   });
 
-  app.whenReady().then(createMainWindow);
+  app.whenReady().then(() => {
+    createMainWindow();
+  });
 
   app.on('before-quit', () => {
     isQuitting = true;

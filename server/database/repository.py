@@ -29,6 +29,14 @@ class DatabaseRepository:
             conn.executescript(sql)
             conn.commit()
 
+    @staticmethod
+    def _delete_missing(conn: sqlite3.Connection, table: str, ids: List[str]) -> None:
+        """Removes scan rows whose project, package or doc no longer exists on disk."""
+        if not ids:
+            return  # an empty scan means the folder was unavailable, not that everything was deleted
+        marks = ",".join("?" * len(ids))
+        conn.execute(f"DELETE FROM {table} WHERE id NOT IN ({marks})", ids)
+
     def save_projects(self, projects: List[Dict[str, Any]]) -> None:
         """Upserts all projects into the projects table."""
         now = datetime.now(timezone.utc).isoformat()
@@ -76,6 +84,7 @@ class DatabaseRepository:
                         now,
                     ),
                 )
+            self._delete_missing(conn, "projects", [p["id"] for p in projects])
             conn.commit()
 
     def save_packages(self, packages: List[Dict[str, Any]]) -> None:
@@ -147,6 +156,7 @@ class DatabaseRepository:
                             json.dumps(sym.get("methods", [])),
                         ),
                     )
+            self._delete_missing(conn, "packages", [p["id"] for p in packages])
             conn.commit()
 
     def save_docs(self, docs: List[Dict[str, Any]]) -> None:
@@ -184,6 +194,7 @@ class DatabaseRepository:
                         doc.get("lastModified", now),
                     ),
                 )
+            self._delete_missing(conn, "docs", [d["id"] for d in docs])
             conn.commit()
 
     def record_telemetry(self, stats: Dict[str, Any]) -> None:

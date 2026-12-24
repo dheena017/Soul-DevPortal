@@ -9,6 +9,12 @@ import re
 from typing import Any, Dict, List, Tuple
 
 
+def _depth(line: str) -> Dict[str, int]:
+    """How deep a list item sits inside other items; nothing for the outer level."""
+    depth = min(4, (len(line) - len(line.lstrip())) // 2)
+    return {"depth": depth} if depth else {}
+
+
 def parse_markdown_to_blocks(markdown: str) -> List[Dict[str, Any]]:
     """Converts raw markdown into structured heading, code, table, and list blocks."""
     if not markdown:
@@ -137,6 +143,7 @@ def parse_markdown_to_blocks(markdown: str) -> List[Dict[str, Any]]:
             blocks.append({
                 "type": "list",
                 "text": bullet_match.group(1).strip(),
+                **_depth(line),
             })
             index += 1
             continue
@@ -148,6 +155,7 @@ def parse_markdown_to_blocks(markdown: str) -> List[Dict[str, Any]]:
                 "type": "ordered",
                 "number": int(ordered_match.group(1)),
                 "text": ordered_match.group(2).strip(),
+                **_depth(line),
             })
             index += 1
             continue
