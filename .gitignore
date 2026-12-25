@@ -1,207 +1,92 @@
-# ==============================================================================
-# Soul Workspace Monorepo - Comprehensive .gitignore
-# Covering: Root DevPortal, Soul-DevPortal-Packages, Soul-DevPortal-Projects, Backend
-# ==============================================================================
+# Folders that start with "/" match only at the top of the workspace.
+# Without it, "projects/" would also hide client/features/projects and server/features/projects.
 
-# ------------------------------------------------------------------------------
-# Dependencies & Package Managers
-# ------------------------------------------------------------------------------
-node_modules/
-**/node_modules/
-.pnpm-store/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-*.log
-**/*.log
-
-# ------------------------------------------------------------------------------
-# Production Builds, Bundles & Artifacts
-# ------------------------------------------------------------------------------
-dist/
-**/dist/
-dist-ssr/
-dist-electron/
-release/
-electron/release/
-build/
-**/build/
-build-release/
-**/build-release/
-logs/
-**/logs/
-.next/
-**/.next/
-out/
-**/.turbo/
-.turbo/
-.vite/
-**/.vite/
-*.backup.css
-.vercel/
-**/.vercel/
-
-# ------------------------------------------------------------------------------
-# Python Cache, Bytecode & Environments
-# ------------------------------------------------------------------------------
-__pycache__/
-**/__pycache__/
-*.py[cod]
-*$py.class
-*.pyo
-*.pyd
-*.so
-.Python
-*.egg-info/
-**/*.egg-info/
-*.egg
-.eggs/
-develop-eggs/
-downloads/
-eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-.installed.cfg
-MANIFEST
-
-# Virtual Environments
-.venv/
-**/.venv/
-env/
-**/env/
-venv/
-**/venv/
-ENV/
-env.bak/
-venv.bak/
-
-# Python Testing & Linters
-.pytest_cache/
-**/.pytest_cache/
-.ruff_cache/
-**/.ruff_cache/
-.mypy_cache/
-**/.mypy_cache/
-.coverage
-htmlcov/
-.tox/
-.nox/
-
-# ------------------------------------------------------------------------------
-# TypeScript, Linters & Diagnostics
-# ------------------------------------------------------------------------------
-*.tsbuildinfo
-**/*.tsbuildinfo
-.eslintcache
-**/.eslintcache
-.cache/
-**/.cache/
-.parcel-cache/
-
-# ------------------------------------------------------------------------------
-# Environment Variables & Secrets
-# ------------------------------------------------------------------------------
+# --- Secrets ---------------------------------------------------------------
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
 *.env
-**/*.env
-**/.env.*
+!.env.example
 !*.env.example
-!**/*.env.example
 
-# ------------------------------------------------------------------------------
-# Databases & Local Storage
-# ------------------------------------------------------------------------------
-*.sqlite
-*.sqlite3
+# --- Separate repositories and local-only folders --------------------------
+/projects/
+/games/
+/DevPortal-Packages/
+/archive/
+# Third-party repos kept for ideas (each has its own license)
+/reference-repos/
+
+# --- Portal runtime data (database, logs, saved hardware scan) -------------
+/server/data/*
+!/server/data/.gitkeep
+
+# --- Databases -------------------------------------------------------------
 *.db
 *.db-journal
-*.db-wal
 *.db-shm
-**/*.sqlite
-**/*.sqlite3
-**/*.db
-**/*.db-journal
-**/*.db-wal
-**/*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
 
-# ------------------------------------------------------------------------------
-# Monorepo Sub-projects & Packages (Tracked/published independently)
-# ------------------------------------------------------------------------------
-Soul-DevPortal-Projects/
-**/Soul-DevPortal-Projects/
-Soul-DevPortal-Packages/
-**/Soul-DevPortal-Packages/
+# --- Node dependencies and caches ------------------------------------------
+node_modules/
+.cache/
+.eslintcache
+.turbo/
+.vite/
+*.tsbuildinfo
 
-# ------------------------------------------------------------------------------
-# Standby Prototypes, Local Archives & Large Binaries
-# ------------------------------------------------------------------------------
-standby/
-**/standby/
-*.zip
+# --- Build output ----------------------------------------------------------
+dist/
+build/
+build-release/
+release/
+out/
+.next/
+.vercel/
+
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+.coverage
+htmlcov/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# --- Logs ------------------------------------------------------------------
+logs/
+*.log
+*.log.*
+
+# --- Archives, backups and temporary files ---------------------------------
+*.7z
+*.rar
 *.tar
 *.tar.gz
 *.tgz
-*.rar
-*.7z
-
-# ------------------------------------------------------------------------------
-# Backups & Temporary Files
-# ------------------------------------------------------------------------------
-*.backup
-*.backup.*
+*.zip
 *.backup*
-**/*.backup*
 *.bak
-**/*.bak
-*.tmp
-**/*.tmp
-*.temp
-**/*.temp
-*~
-*.swp
 *.swo
+*.swp
+*.temp
+*.tmp
+*~
 
-# ------------------------------------------------------------------------------
-# Operating System & IDE Files
-# ------------------------------------------------------------------------------
+# --- Operating system and editors ------------------------------------------
 .DS_Store
-.DS_Store?
 ._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
-
-# Visual Studio Code & JetBrains IDE
+.idea/
 .vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
 !.vscode/settings.json
 !.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-.idea/
-**/.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-
-# Separate Repository
-Soul-DevPortal-Packages/
-
-# Portal runtime data (database, logs, saved hardware scan)
-server/data/*
-!server/data/.gitkeep
-
-# Third-party repos kept locally for ideas (each has its own license)
-Soul-DevPortal-Reference-Repos/

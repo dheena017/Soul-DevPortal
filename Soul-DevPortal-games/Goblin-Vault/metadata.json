@@ -1,6 +1,0 @@
-{
-  "name": "Goblin Vault Inc.",
-  "description": "Manage a torchlit underground dungeon—install synergistic traps, hire goblin crews, defeat invading heroes and bosses, collect relics, and prestige for Vault Gems.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
